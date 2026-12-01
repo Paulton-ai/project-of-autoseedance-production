@@ -183,8 +183,6 @@ export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostLis
       <section className="rounded-3xl border border-border bg-card p-7 text-center md:p-10">
         <Lightbulb className="mx-auto size-7 text-primary" /><h2 className="mt-3 font-display text-2xl md:text-3xl font-bold">Ready to try your first prompt?</h2><p className="mx-auto mt-3 max-w-2xl text-muted-foreground">Pick a model, write one clear sentence and generate. Refine from there.</p><Button asChild className="mt-6 btn-gradient text-white border-0"><a href="#top">Start generating <ArrowRight className="ml-2 size-4" /></a></Button>
       </section>
-
-      <footer className="border-t border-border pt-6 pb-2"><nav aria-label="Policy links" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground"><Link to="/terms" className="hover:text-foreground">Terms of Service</Link><Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link><Link to="/contact" className="hover:text-foreground">Contact</Link><a href="/about" className="hover:text-foreground">About Auto Seedance</a></nav></footer>
     </div>
   );
 }
