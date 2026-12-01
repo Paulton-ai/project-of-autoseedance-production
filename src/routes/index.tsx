@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PostCard } from "@/components/blog/PostCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -64,7 +63,7 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { posts: initialPosts } = Route.useLoaderData();
   const { data: posts = initialPosts } = useQuery({ queryKey: ["sanity", "posts", "home"], queryFn: fetchAllPosts, initialData: initialPosts, staleTime: 60_000 });
-  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} /><FAQ /><CTA /><Footer /></div>;
+  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} /><FAQ /><CTA /></div>;
 }
 
 function Hero() {
