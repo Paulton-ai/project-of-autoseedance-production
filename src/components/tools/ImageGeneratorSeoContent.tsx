@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { PostListItem } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
+import type { LucideIcon } from "lucide-react";
 
 const styles = [
   { name: "Realistic Photo", description: "Photographic lighting, textures and natural detail.", className: "from-stone-200 to-stone-500" },
@@ -37,7 +38,7 @@ const guides = [
   ["Spend credits wisely", "Advanced", "Change one thing at a time, save good prompts, and download results you like right away because outputs are not repeatable."],
 ];
 
-const featureCards = [
+const featureCards: Array<[LucideIcon, string, string]> = [
   [WandSparkles, "Three image models", "Choose Seedream 4.5, GPT Image 2.5 Flare or GPT Image 2.5 Sunburst."],
   [Palette, "Seven visual styles", "Switch between photo, illustration, vector, 3D, anime, oil painting and watercolor."],
   [Images, "Reference image input", "Add up to 10 reference images by uploading files or using image URLs."],
@@ -48,7 +49,7 @@ const featureCards = [
   [ShieldCheck, "Browser-based workflow", "Use the tool in your browser without installing image-generation software."],
 ];
 
-const uses = [
+const uses: Array<[LucideIcon, string, string]> = [
   [Camera, "Social media and thumbnails", "Test visual ideas before you spend time on a final design."],
   [Sparkles, "Marketing and ad concepts", "Explore campaign directions and product settings before a photo shoot."],
   [ImageIcon, "Art, illustration and concept work", "Compare moods, palettes and characters across styles."],
