@@ -19,7 +19,7 @@ const HERO_VIDEO = "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/s
 export const Route = createFileRoute("/")({
   loader: async () => {
     const posts = await fetchAllPosts();
-    const popularPosts = await fetchPopularBlogPosts(posts, 12).catch(() => []);
+    const popularPosts = await fetchPopularBlogPosts(posts, 30).catch(() => []);
     return { posts, popularPosts };
   },
   component: Landing,
