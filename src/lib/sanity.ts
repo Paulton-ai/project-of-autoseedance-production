@@ -1,4 +1,5 @@
 import { createClient, type SanityClient } from "@sanity/client";
+import { supabase } from "@/integrations/supabase/client";
 import imageUrlBuilder from "@sanity/image-url";
 import type { PortableTextBlock } from "@portabletext/react";
 
@@ -148,6 +149,14 @@ export const POSTS_COUNT_QUERY = /* groq */ `count(*[_type == "post" && defined(
 
 export async function fetchAllPosts(): Promise<PostListItem[]> {
   return sanityClient.fetch<PostListItem[]>(POSTS_LIST_QUERY);
+}
+
+export async function fetchPopularBlogPosts(posts: PostListItem[], limit = 12): Promise<PostListItem[]> {
+  if (posts.length === 0) return [];
+  const { data, error } = await supabase.rpc("get_popular_blog_posts", { p_days: 30, p_limit: limit });
+  if (error || !data?.length) return [];
+  const bySlug = new Map(posts.map((post) => [post.slug.current, post]));
+  return data.map((item) => bySlug.get(item.slug)).filter((post): post is PostListItem => Boolean(post)).slice(0, limit);
 }
 
 export async function fetchPostBySlug(slug: string): Promise<PostDetail | null> {
