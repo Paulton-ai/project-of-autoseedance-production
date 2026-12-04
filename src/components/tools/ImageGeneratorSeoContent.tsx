@@ -7,13 +7,13 @@ import { urlFor } from "@/lib/sanity";
 import type { LucideIcon } from "lucide-react";
 
 const styles = [
-  { name: "Realistic Photo", description: "Photographic lighting, textures and natural detail.", className: "from-stone-200 to-stone-500" },
-  { name: "Digital Illustration", description: "Illustrated scenes with a designed, expressive finish.", className: "from-amber-200 to-orange-500" },
-  { name: "Vector Art", description: "Clean shapes, crisp edges and simplified forms.", className: "from-cyan-200 to-blue-500" },
-  { name: "3D Render", description: "Dimensional objects, materials and studio-style scenes.", className: "from-violet-200 to-indigo-500" },
-  { name: "Anime/Manga", description: "Anime-inspired character and environment styling.", className: "from-pink-200 to-fuchsia-500" },
-  { name: "Oil Painting", description: "Painterly texture and traditional fine-art character.", className: "from-rose-200 to-red-500" },
-  { name: "Watercolor", description: "Soft washes, delicate edges and translucent colour.", className: "from-emerald-200 to-teal-500" },
+  { name: "Realistic Photo", description: "Photographic lighting, textures and natural detail.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/realistic-photo.webp" },
+  { name: "Digital Illustration", description: "Illustrated scenes with a designed, expressive finish.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/digital-illustration.webp" },
+  { name: "Vector Art", description: "Clean shapes, crisp edges and simplified forms.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/vector-art.webp" },
+  { name: "3D Render", description: "Dimensional objects, materials and studio-style scenes.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/3d-render.webp" },
+  { name: "Anime/Manga", description: "Anime-inspired character and environment styling.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/anime-manga.webp" },
+  { name: "Oil Painting", description: "Painterly texture and traditional fine-art character.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/oil-painting.webp" },
+  { name: "Watercolor", description: "Soft washes, delicate edges and translucent colour.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/watercolor.webp" },
 ];
 
 const faqs = [
@@ -114,9 +114,8 @@ export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostLis
       <section>
         <SectionTitle title="See how one prompt looks across seven styles">Every tile uses the same prompt: “A golden retriever in a yellow raincoat walking on a city street.” Only the style setting changes.</SectionTitle>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {styles.map((style, index) => <div key={style.name} className="overflow-hidden rounded-2xl border border-border bg-card"><div className={`relative aspect-square bg-gradient-to-br ${style.className} p-4 flex items-end`}><span className="rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white">{style.name}</span><span className="absolute right-3 top-3 text-white/80 text-xs">0{index + 1}</span></div><div className="p-3"><p className="text-xs leading-5 text-muted-foreground">{style.description}</p></div></div>)}
+          {styles.map((style, index) => <div key={style.name} className="overflow-hidden rounded-2xl border border-border bg-card"><div className="relative aspect-[4/5] bg-muted"><img src={style.imageUrl} alt={`${style.name} AI image style example`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /><span className="absolute left-3 bottom-3 rounded-full bg-black/65 px-2.5 py-1 text-xs font-medium text-white">{style.name}</span><span className="absolute right-3 top-3 rounded-full bg-black/45 px-2 py-1 text-xs text-white">0{index + 1}</span></div><div className="p-3"><p className="text-xs leading-5 text-muted-foreground">{style.description}</p></div></div>)}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">Style labels describe the available settings; example artwork can be added after real outputs are generated and checked.</p>
       </section>
 
       <section>
