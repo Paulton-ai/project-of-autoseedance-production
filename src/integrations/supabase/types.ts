@@ -675,6 +675,14 @@ export type Database = {
             Args: { _email?: string; _raw_meta?: Json; _user_id: string }
             Returns: undefined
           }
+      get_popular_blog_posts: {
+        Args: { p_days?: number; p_limit?: number }
+        Returns: { slug: string; views: number }[]
+      }
+      record_blog_post_view: {
+        Args: { p_slug: string }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
