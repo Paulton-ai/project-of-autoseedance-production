@@ -174,7 +174,7 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
   const anchorCategories = new Set(anchors.map((post) => post.category?.trim().toLowerCase()).filter(Boolean));
   const anchorTags = new Set(anchors.flatMap((post) => post.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean));
   const dayKey = new Date().toISOString().slice(0, 10);
-  const dailyRelated = posts
+  const relatedPool = posts
     .filter((post) => !excludedIds.has(post._id))
     .map((post) => {
       const categoryMatch = post.category && anchorCategories.has(post.category.trim().toLowerCase()) ? 3 : 0;
@@ -184,8 +184,10 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
       return { post, relevance: categoryMatch + tagMatches * 2, completeness, dailyOrder: hash };
     })
     .sort((a, b) => b.relevance - a.relevance || b.completeness - a.completeness || a.dailyOrder - b.dailyOrder)
-    .slice(0, 6)
-    .map(({ post }) => post);
+    .slice(0, 18);
+  const dayNumber = Math.floor(Date.parse(dayKey + "T00:00:00Z") / 86400000);
+  const relatedStart = relatedPool.length ? dayNumber % relatedPool.length : 0;
+  const dailyRelated = Array.from({ length: Math.min(6, relatedPool.length) }, (_, index) => relatedPool[(relatedStart + index) % relatedPool.length].post);
 
   const renderGrid = (items: PostListItem[]) => (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
