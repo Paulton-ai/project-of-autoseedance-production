@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PostCard } from "@/components/blog/PostCard";
-import { fetchAllPosts } from "@/lib/sanity";
+import { fetchAllPosts, type PostListItem } from "@/lib/sanity";
 
-const SITE_URL = "https://autoseedance.site";
+const SITE_URL = "https://www.autoseedance.site";
 
 export const Route = createFileRoute("/blog/search")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    search: typeof search.search === "string" ? search.search.trim() : "",
-  }),
+  validateSearch: (search: Record<string, unknown>): { search?: string } =>
+    typeof search.search === "string" && search.search.trim()
+      ? { search: search.search.trim() }
+      : {},
   loader: async ({ location }) => ({
     posts: await fetchAllPosts(),
     query: new URLSearchParams(location.searchStr).get("search")?.trim() || "",
@@ -25,10 +25,12 @@ export const Route = createFileRoute("/blog/search")({
 });
 
 function BlogSearch() {
-  const { posts, query } = Route.useLoaderData();
+  const { posts, query: loaderQuery } = Route.useLoaderData();
+  const { search: searchQuery } = Route.useSearch();
+  const query = searchQuery || loaderQuery || "";
   const normalized = query.toLowerCase();
   const results = normalized
-    ? posts.filter((post) =>
+    ? (posts as PostListItem[]).filter((post: PostListItem) =>
         [post.title, post.excerpt, post.category, post.author]
           .filter(Boolean)
           .some((value) => String(value).toLowerCase().includes(normalized)),
@@ -55,7 +57,7 @@ function BlogSearch() {
 
           {results.length > 0 && (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((post) => <PostCard key={post._id} post={post} />)}
+              {results.map((post: PostListItem) => <PostCard key={post._id} post={post} />)}
             </div>
           )}
 
@@ -67,7 +69,6 @@ function BlogSearch() {
           )}
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

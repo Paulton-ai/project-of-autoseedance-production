@@ -11,6 +11,28 @@ import { headingId } from "./BlogTableOfContents";
  * readers. The sanitizer keeps the supported editorial markup while removing
  * executable or unsafe HTML.
  */
+const BROKEN_INTERNAL_REDIRECTS: Record<string, string> = {
+  "/blog/why-ai-character-consistency-is-broken": "/blog/ai-character-consistency-problem-2026",
+  "/blog/chatgpt-sketch-feature-drawing-to-ai-image-gpt-image-2-5": "/blog/chatgpt-images-2-5-ai-photo-editing-guide",
+  "/tools/ai-auto-captions-generator": "/tools/reel-studio",
+};
+
+function normalizeArticleHref(rawHref: string): string {
+  const trimmed = rawHref.trim();
+  if (!trimmed) return "#";
+
+  let normalized = trimmed.replace(/^https?:\/\/(www\.)?autoseedance\.site/i, "https://www.autoseedance.site");
+  for (const [brokenPath, targetPath] of Object.entries(BROKEN_INTERNAL_REDIRECTS)) {
+    if (normalized === brokenPath || normalized === `https://www.autoseedance.site${brokenPath}`) {
+      normalized = normalized.startsWith("https://")
+        ? `https://www.autoseedance.site${targetPath}`
+        : targetPath;
+      break;
+    }
+  }
+  return normalized;
+}
+
 function sanitizeArticleHtml(html: string): string {
   let safe = html
     .replace(/<!--[\s\S]*?-->/g, "")
@@ -47,7 +69,8 @@ function sanitizeArticleHtml(html: string): string {
       if (name === "href" || name === "src") {
         const normalized = value.trim().toLowerCase();
         if (normalized.startsWith("javascript:") || normalized.startsWith("vbscript:") || normalized.startsWith("data:text/html")) continue;
-        safeAttrs.push(`${name}="${escapeHtmlAttribute(value)}"`);
+        const resolvedValue = name === "href" ? normalizeArticleHref(value) : value;
+        safeAttrs.push(`${name}="${escapeHtmlAttribute(resolvedValue)}"`);
         continue;
       }
 
@@ -218,8 +241,8 @@ const components: PortableTextComponents = {
   },
   marks: {
     link: ({ value, children }) => {
-      const href: string = value?.href || "#";
-      const isExternal = href.startsWith("http");
+      const href = normalizeArticleHref(value?.href || "#");
+      const isExternal = href.startsWith("http") && !href.startsWith("https://www.autoseedance.site");
       return (
         <a
           href={href}

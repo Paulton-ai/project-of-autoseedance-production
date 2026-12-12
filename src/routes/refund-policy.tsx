@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 const SITE_URL = "https://www.autoseedance.site";
 
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/refund-policy")({
       { property: "og:description", content: "Review the refund and cancellation terms that apply to Auto Seedance purchases." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/refund-policy` },
-      { property: "og:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/refund-policy` }],
@@ -61,7 +60,6 @@ function RefundPolicyPage() {
           </div>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

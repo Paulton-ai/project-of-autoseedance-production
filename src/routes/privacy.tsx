@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
@@ -11,13 +10,13 @@ export const Route = createFileRoute("/privacy")({
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Privacy Policy | Auto Seedance" },
       { property: "og:description", content: "How Auto Seedance handles account, generation, technical, cookie, and advertising information." },
-      { property: "og:url", content: "https://autoseedance.site/privacy" },
+      { property: "og:url", content: "https://www.autoseedance.site/privacy" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Privacy Policy | Auto Seedance" },
       { name: "twitter:description", content: "How Auto Seedance handles information and protects user privacy." },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/privacy" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/privacy" }],
   }),
 });
 
@@ -26,7 +25,7 @@ function PrivacyPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <section className="pt-40 pb-24">
-        <article className="mx-auto max-w-3xl px-4 prose prose-invert prose-sm md:prose-base">
+        <article className="mx-auto max-w-3xl px-4">
           <h1 className="font-display text-4xl font-bold">Privacy Policy</h1>
           <p className="text-xs text-muted-foreground">Last updated: August 25, 2026</p>
 
@@ -180,7 +179,6 @@ function PrivacyPage() {
           </p>
         </article>
       </section>
-      <Footer />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { Sparkles, Image as ImageIcon, Video, Film, Users, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -12,10 +11,15 @@ export const Route = createFileRoute("/about")({
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "About Us | Auto Seedance" },
       { property: "og:description", content: "Learn about Auto Seedance and the team building practical AI creative tools for creators." },
-      { property: "og:url", content: "https://autoseedance.site/about" },
+      { property: "og:url", content: "https://www.autoseedance.site/about" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "About Us | Auto Seedance" },
+      { name: "twitter:description", content: "Learn about Auto Seedance and the team building practical AI creative tools for creators." },
+      { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/about" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/about" }],
   }),
 });
 
@@ -126,7 +130,6 @@ function AboutPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

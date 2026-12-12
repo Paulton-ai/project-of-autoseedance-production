@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+
+const stripMotionProps = ({ initial, animate, transition, whileInView, viewport, whileHover, ...props }: any) => props;
+const motion = {
+  div: ({ children, ...props }: any) => <div {...stripMotionProps(props)}>{children}</div>,
+  h1: ({ children, ...props }: any) => <h1 {...stripMotionProps(props)}>{children}</h1>,
+  p: ({ children, ...props }: any) => <p {...stripMotionProps(props)}>{children}</p>,
+};
 import { Navbar } from "@/components/site/Navbar";
 import { PostCard } from "@/components/blog/PostCard";
 import { Button } from "@/components/ui/button";
@@ -13,7 +19,7 @@ import {
 } from "lucide-react";
 import { fetchAllPosts, fetchPopularBlogPosts, type PostListItem } from "@/lib/sanity";
 
-const SITE_URL = "https://autoseedance.site";
+const SITE_URL = "https://www.autoseedance.site";
 const HERO_VIDEO = "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/sign/uploads/Untitled%20design.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80ZTVlNzIxOC0yZGFlLTRhNTEtODRkNS0yN2JjNGI0MzQ5MTEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ1cGxvYWRzL1VudGl0bGVkIGRlc2lnbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzgxOTM1Mzg1LCJleHAiOjIwOTcyOTUzODV9.wKr8TxfhrTfRlUzrE2FAI6K9bmmz-5I-ut6i5qVXWtg";
 
 export const Route = createFileRoute("/")({
@@ -56,7 +62,7 @@ export const Route = createFileRoute("/")({
       links: [{ rel: "canonical", href: `${SITE_URL}/` }],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Auto Seedance", applicationCategory: "MultimediaApplication", operatingSystem: "Web Browser", url: SITE_URL, description: "AI image, video and short-form content creation tools for creators." }) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: SITE_URL, description: "AI image generator, AI video generator and AI Reel Studio for content creators." }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: `${SITE_URL}/`, description: "AI image generator, AI video generator and AI Reel Studio for content creators.", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/blog/search?search={search_term_string}`, "query-input": "required name=search_term_string" } }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Latest Auto Seedance guides", itemListElement: blogItems }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
       ],
@@ -90,7 +96,7 @@ function Hero() {
       </motion.div>
       <motion.div initial={{ opacity: 0, scale: .985, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .3 }} className="mx-auto mt-14 max-w-5xl">
         <div className="glass glow-purple overflow-hidden rounded-3xl p-2 md:p-3"><div className="relative overflow-hidden rounded-2xl bg-black">
-          <video autoPlay loop muted playsInline preload="metadata" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
+          <video autoPlay loop muted playsInline preload="none" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-20 text-left md:px-7 md:pb-7">
             <div className="flex items-center gap-3 text-sm font-medium text-white"><span className="grid size-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Play className="ml-0.5 size-4 fill-current" /></span>From prompt to publish-ready content.</div>
           </div>
@@ -193,7 +199,7 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map((post, i) => (
         <motion.div key={post._id || post.slug.current} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .04 }}>
-          <PostCard post={post} priority={i < 3} />
+          <PostCard post={post} priority={false} />
         </motion.div>
       ))}
     </div>
@@ -251,7 +257,7 @@ function FAQ() {
     ['Can I choose different video models?','Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs.'],
     ['Do I need video-editing experience?','The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea.'],
   ];
-  return <section className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
 }
 
 function CTA() { return <section className="bg-gradient-to-b from-[#faf6f2] to-[#f4eef8] px-4 pb-20 md:pb-28"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/10 via-white/70 to-secondary/10 p-8 text-center shadow-sm backdrop-blur md:p-14"><div className="mx-auto max-w-3xl"><div className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg"><Zap className="size-6"/></div><h2 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">Have an idea? Make something from it.</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Create an image, generate a video, or turn your next idea into a reel. Start with the tool that fits your content and build from there.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/tools/reel-studio"><Button size="lg" className="btn-gradient border-0 text-white">Create a Reel <ArrowRight className="ml-1.5 size-4"/></Button></Link><Link to="/tools/image"><Button size="lg" variant="outline">Explore AI Image Generator</Button></Link></div></div></div></section>; }

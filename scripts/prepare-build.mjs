@@ -31,8 +31,6 @@ for (const filePath of seoFiles) {
     .replaceAll("50 Free Credits", "30 Free Credits")
     .replaceAll("50 credits", "30 credits")
     .replaceAll("50 Credits", "30 Credits")
-    .replaceAll("/og-image.png", "/web-app-manifest-512x512.png")
-    .replaceAll("/android-chrome-512x512.png", "/web-app-manifest-512x512.png")
     .replaceAll("/#features", "/#tools")
     .replace(fakeRatingPattern, "");
 
@@ -40,8 +38,9 @@ for (const filePath of seoFiles) {
 }
 
 const landingPath = path.join(routeDir, "index.tsx");
-let landingSource = await fs.readFile(landingPath, "utf8");
-landingSource = landingSource.replace('import { motion } from "framer-motion";\n', `
+let landingSource = (await fs.readFile(landingPath, "utf8")).replace(/\r\n/g, "\n");
+if (landingSource.includes('import { motion } from "framer-motion";\n')) {
+  landingSource = landingSource.replace('import { motion } from "framer-motion";\n', `
 const stripMotionProps = ({ initial, animate, transition, whileInView, viewport, whileHover, ...props }: any) => props;
 const motion = {
   div: ({ children, ...props }: any) => <div {...stripMotionProps(props)}>{children}</div>,
@@ -49,15 +48,18 @@ const motion = {
   p: ({ children, ...props }: any) => <p {...stripMotionProps(props)}>{children}</p>,
 };
 `);
-await fs.writeFile(landingPath, landingSource, "utf8");
+  await fs.writeFile(landingPath, landingSource, "utf8");
+}
 
 const navbarPath = path.join(root, "src/components/site/Navbar.tsx");
-let navbarSource = await fs.readFile(navbarPath, "utf8");
-navbarSource = navbarSource
-  .replace('import { motion } from "framer-motion";\n', "")
-  .replace('<motion.header initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5 }} className=', '<header className=')
-  .replace('</motion.header>', '</header>');
-await fs.writeFile(navbarPath, navbarSource, "utf8");
+let navbarSource = (await fs.readFile(navbarPath, "utf8")).replace(/\r\n/g, "\n");
+if (navbarSource.includes('import { motion } from "framer-motion";\n')) {
+  navbarSource = navbarSource
+    .replace('import { motion } from "framer-motion";\n', "")
+    .replace('<motion.header initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5 }} className=', '<header className=')
+    .replace('</motion.header>', '</header>');
+  await fs.writeFile(navbarPath, navbarSource, "utf8");
+}
 
 const reelPath = path.join(routeDir, "tools.reel-studio.tsx");
 let reelSource = await fs.readFile(reelPath, "utf8");
@@ -116,8 +118,7 @@ const richReelHead = `  head: () => ({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
-            { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.autoseedance.site/tools" },
-            { "@type": "ListItem", position: 3, name: "Reel Studio", item: "https://www.autoseedance.site/tools/reel-studio" },
+            { "@type": "ListItem", position: 2, name: "Reel Studio", item: "https://www.autoseedance.site/tools/reel-studio" },
           ],
         }),
       },

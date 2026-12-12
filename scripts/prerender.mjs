@@ -13,6 +13,26 @@ const ADSENSE_SCRIPT = `<script async src="https://pagead2.googlesyndication.com
 const GA_MEASUREMENT_ID = "G-KFFD4XT5W6";
 const GA_SCRIPT = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>\n    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');</script>`;
 
+// Non-indexable app, auth, payment, and search routes that still need valid
+// HTTP 200 HTML shells on direct GET/refresh without loading AdSense ads.
+const NOINDEX_APP_ROUTES = [
+  "/login",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+  "/auth",
+  "/auth/callback",
+  "/dashboard",
+  "/dashboard/credits",
+  "/dashboard/history",
+  "/dashboard/billing",
+  "/dashboard/profile",
+  "/dashboard/admin",
+  "/payment/success",
+  "/payment/cancel",
+  "/blog/search",
+];
+
 async function resolveServerEntry() {
   const preferred = path.join(SERVER_DIR, "entry-server.js");
   const fallback = path.join(SERVER_DIR, "entry-client.js");
@@ -195,6 +215,45 @@ async function writeRoute(urlString, render, assets) {
   return { url: urlString, output, status: response.status, bytes: Buffer.byteLength(finalHtml) };
 }
 
+function ensureNoindexRobots(html) {
+  if (/<meta[^>]+name=["']robots["'][^>]*>/i.test(html)) {
+    return html.replace(/<meta[^>]+name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex, nofollow" />');
+  }
+  return html.replace("</head>", '<meta name="robots" content="noindex, nofollow" /></head>');
+}
+
+function stripAdSense(html) {
+  return html.replace(/<script[^>]+pagead2\.googlesyndication\.com[^>]*><\/script>/gi, "");
+}
+
+async function writeNoindexRoute(pathname, render, assets) {
+  const urlString = `${SITE_URL}${pathname}`;
+  const response = await render({
+    request: new Request(new URL(urlString), {
+      method: "GET",
+      headers: { accept: "text/html" },
+    }),
+  });
+
+  if (!response || !(response instanceof Response)) {
+    throw new Error(`SSR renderer did not return a Response for ${urlString}`);
+  }
+  if (response.status < 200 || response.status >= 300) {
+    throw new Error(`SSR returned HTTP ${response.status} for app route ${urlString}`);
+  }
+
+  let finalHtml = injectClientAssets(await response.text(), assets);
+  finalHtml = stripAdSense(finalHtml);
+  finalHtml = ensureNoindexRobots(finalHtml);
+  finalHtml = injectGoogleAnalytics(finalHtml);
+
+  const output = outputPathFor(urlString);
+  await fs.mkdir(path.dirname(output), { recursive: true });
+  await fs.writeFile(output, finalHtml, "utf8");
+
+  return { url: urlString, output, status: response.status, bytes: Buffer.byteLength(finalHtml) };
+}
+
 async function main() {
   const entryPath = process.argv[2]
     ? path.resolve(process.argv[2])
@@ -221,6 +280,13 @@ async function main() {
     console.log(`✓ ${url} -> ${path.relative(ROOT, result.output)} (${result.bytes} bytes, AdSense ✓, GA ✓)`);
   }
 
+  const noindexResults = [];
+  for (const pathname of NOINDEX_APP_ROUTES) {
+    const result = await writeNoindexRoute(pathname, entryModule.render, assets);
+    noindexResults.push(result);
+    console.log(`✓ ${result.url} -> ${path.relative(ROOT, result.output)} (${result.bytes} bytes, noindex, no AdSense)`);
+  }
+
   const notFound = await entryModule.render({
     request: new Request(`${SITE_URL}/__static_404__`, {
       method: "GET",
@@ -237,7 +303,8 @@ async function main() {
 
   const notFoundHtml = await notFound.text();
   let final404 = injectClientAssets(notFoundHtml, assets);
-  final404 = injectAdSense(final404);
+  final404 = stripAdSense(final404);
+  final404 = ensureNoindexRobots(final404);
   final404 = injectGoogleAnalytics(final404);
   if (!final404.match(/<h1\b[^>]*>/i)) {
     throw new Error("404 verification failed: 404 page has no H1");
@@ -257,8 +324,8 @@ async function main() {
     await fs.writeFile(path.join(DIST, "index.html"), rootFinal, "utf8");
   }
 
-  console.log(`\n✓ Prerender complete: ${results.length} HTML routes + 404.html`);
-  console.log("✓ Initial HTML, metadata, canonical, H1, assets, AdSense and Google Analytics verification passed");
+  console.log(`\n✓ Prerender complete: ${results.length} public HTML routes + ${noindexResults.length} noindex app routes + 404.html`);
+  console.log("✓ Initial HTML, metadata, canonical, H1, assets, AdSense (public-only) and Google Analytics verification passed");
   console.log("✓ Unknown-route verification passed with HTTP 404");
 }
 

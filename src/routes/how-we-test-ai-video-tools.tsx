@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 const SITE_URL = "https://www.autoseedance.site";
 
@@ -19,11 +18,11 @@ export const Route = createFileRoute("/how-we-test-ai-video-tools")({
       { property: "og:description", content: "Our framework for transparent AI video testing and comparisons." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/how-we-test-ai-video-tools` },
-      { property: "og:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "How We Test AI Video Tools" },
       { name: "twitter:description", content: "The evaluation framework behind transparent AI video comparisons." },
-      { name: "twitter:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/how-we-test-ai-video-tools` }],
     scripts: [
@@ -129,7 +128,6 @@ function HowWeTestPage() {
           </section>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

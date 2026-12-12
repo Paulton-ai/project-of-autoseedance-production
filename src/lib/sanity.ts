@@ -176,8 +176,55 @@ export async function fetchPopularBlogPosts(posts: PostListItem[], limit = 30): 
   return Array.from({ length: candidates.length }, (_, index) => candidates[(start + index) % candidates.length].post).slice(0, limit);
 }
 
+const BROKEN_INTERNAL_HREF_MAP: Array<[string, string]> = [
+  ["/blog/why-ai-character-consistency-is-broken", "/blog/ai-character-consistency-problem-2026"],
+  ["/blog/chatgpt-sketch-feature-drawing-to-ai-image-gpt-image-2-5", "/blog/chatgpt-images-2-5-ai-photo-editing-guide"],
+  ["/tools/ai-auto-captions-generator", "/tools/reel-studio"],
+];
+
+function normalizeSanityHref(raw: string): string {
+  let next = raw.replace(/^https?:\/\/(www\.)?autoseedance\.site/i, "https://www.autoseedance.site");
+  for (const [broken, target] of BROKEN_INTERNAL_HREF_MAP) {
+    if (next === broken) return target;
+    if (next === `https://www.autoseedance.site${broken}`) return `https://www.autoseedance.site${target}`;
+  }
+  return next;
+}
+
+function normalizePostBodyLinks(body?: PortableTextBlock[]): PortableTextBlock[] | undefined {
+  if (!Array.isArray(body)) return body;
+  return body.map((block) => {
+    const anyBlock = block as unknown as Record<string, unknown>;
+    let updated = anyBlock;
+    if (Array.isArray(anyBlock.markDefs)) {
+      updated = {
+        ...updated,
+        markDefs: anyBlock.markDefs.map((def: Record<string, unknown>) =>
+          typeof def?.href === "string" ? { ...def, href: normalizeSanityHref(def.href) } : def,
+        ),
+      };
+    }
+    if (Array.isArray(anyBlock.children)) {
+      updated = {
+        ...updated,
+        children: anyBlock.children.map((child: Record<string, unknown>) => {
+          if (typeof child?.text !== "string") return child;
+          let text = child.text.replace(/https?:\/\/(www\.)?autoseedance\.site/gi, "https://www.autoseedance.site");
+          for (const [broken, target] of BROKEN_INTERNAL_HREF_MAP) {
+            text = text.replaceAll(broken, target);
+          }
+          return text === child.text ? child : { ...child, text };
+        }),
+      };
+    }
+    return updated as unknown as PortableTextBlock;
+  });
+}
+
 export async function fetchPostBySlug(slug: string): Promise<PostDetail | null> {
-  return sanityClient.fetch<PostDetail | null>(POST_DETAIL_QUERY, { slug });
+  const post = await sanityClient.fetch<PostDetail | null>(POST_DETAIL_QUERY, { slug });
+  if (!post) return null;
+  return { ...post, body: normalizePostBodyLinks(post.body) };
 }
 
 export async function fetchRelatedPosts(

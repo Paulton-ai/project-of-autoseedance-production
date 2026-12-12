@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MessageSquare, Github } from "lucide-react";
@@ -79,7 +78,6 @@ function ContactPage() {
           </p>
         </div>
       </section>
-      <Footer />
     </div>
   );
 }
