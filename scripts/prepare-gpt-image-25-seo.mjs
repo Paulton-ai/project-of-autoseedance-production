@@ -4,6 +4,11 @@ import path from "node:path";
 const file = path.resolve("src/routes/tools.image.tsx");
 let source = fs.readFileSync(file, "utf8");
 
+if (source.includes("ImageGeneratorSeoContent")) {
+  console.log("✓ Using the expanded image-generator page content and metadata; skipping the legacy SEO injector.");
+  process.exit(0);
+}
+
 source = source
   .replace(/\{ title: "[^"]*" \},/, '{ title: "GPT Image 2.5 Free Online – Flare & Sunburst AI Image Generator | Auto Seedance" },')
   .replace(/\{ name: "description", content: "[^"]*" \},/, '{ name: "description", content: "Use GPT Image 2.5 free online with Auto Seedance. Generate high-quality AI images with GPT Image 2.5 Flare and Sunburst from simple text prompts." },')

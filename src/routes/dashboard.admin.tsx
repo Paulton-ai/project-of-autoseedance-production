@@ -67,7 +67,7 @@ const EMAIL_TEMPLATES = [
   {
     name: "Welcome Email",
     subject: "Welcome to Auto Seedance!",
-    body: `<h2>Welcome to Auto Seedance!</h2><p>We're thrilled to have you on board. You now have access to powerful AI image and video generation tools.</p><ul><li><a href="https://autoseedance.site/tools/image">Image Generation</a></li><li><a href="https://autoseedance.site/tools/video">Video Generation</a></li></ul><p>Happy creating!</p>`,
+    body: `<h2>Welcome to Auto Seedance!</h2><p>We're thrilled to have you on board. You now have access to powerful AI image and video generation tools.</p><ul><li><a href="https://www.autoseedance.site/tools/image">Image Generation</a></li><li><a href="https://www.autoseedance.site/tools/video">Video Generation</a></li></ul><p>Happy creating!</p>`,
   },
   {
     name: "New Feature",

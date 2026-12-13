@@ -13,56 +13,50 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { toast } from "sonner";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
-import { Image as ImageIcon, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Plus, Upload, ZoomIn, Copy, ArrowLeft, Circle as HelpCircle, CircleCheck as CheckCircle, CircleAlert as AlertCircle } from "lucide-react";
+import { Image as ImageIcon, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Plus, Upload, ZoomIn, Copy, ArrowLeft, CircleCheck as CheckCircle, CircleAlert as AlertCircle } from "lucide-react";
+import { ImageGeneratorSeoContent } from "@/components/tools/ImageGeneratorSeoContent";
+import { fetchAllPosts } from "@/lib/sanity";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/tools/image")({
+  loader: async () => {
+    try {
+      return { latestPosts: (await fetchAllPosts()).slice(0, 3) };
+    } catch {
+      return { latestPosts: [] };
+    }
+  },
   component: ImageToolPage,
   head: () => ({
     meta: [
-      { title: "Free AI Image Generator — Create AI Art Online | Auto Seedance" },
-      { name: "description", content: "Generate stunning AI images for free with Auto Seedance. Text to image AI generator with realistic, anime, 3D, vector, and artistic styles. Up to 4K resolution. 5 credits per image. Start with 50 free credits." },
-      { name: "keywords", content: "AI Image Generator, Free AI Image Generator, AI Art Generator, AI Photo Generator, text to image, Seedream AI, ByteDance Seedream, AI Image Editor, AI Image Upscaler, realistic AI images" },
+      { title: "GPT Image 2.5 AI Image Generator – Auto Seedance" },
+      { name: "description", content: "Create images from text or reference photos with GPT Image 2.5 Flare, Sunburst and Seedream 4.5. Compare credit costs, sizes and styles, then generate." },
       { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
-      { property: "og:title", content: "Free AI Image Generator — Create AI Art Online" },
-      { property: "og:description", content: "Generate stunning AI images for free. Multiple styles, up to 4K resolution. 5 credits per image." },
-      { property: "og:url", content: "https://autoseedance.site/tools/image" },
+      { property: "og:title", content: "GPT Image 2.5 AI Image Generator – Auto Seedance" },
+      { property: "og:description", content: "Create images from text or reference photos with GPT Image 2.5 Flare, Sunburst and Seedream 4.5. Compare credit costs, sizes and styles, then generate." },
+      { property: "og:url", content: "https://www.autoseedance.site/tools/image" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://autoseedance.site/og-image.png" },
-      { property: "og:image:alt", content: "AI Image Generator - Create stunning visuals from text prompts" },
+      { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
+      { property: "og:image:alt", content: "Auto Seedance AI image generator" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Free AI Image Generator — Auto Seedance" },
-      { name: "twitter:description", content: "Generate stunning AI images for free. Multiple styles, up to 4K resolution." },
-      { name: "twitter:image", content: "https://autoseedance.site/og-image.png" },
+      { name: "twitter:title", content: "GPT Image 2.5 AI Image Generator – Auto Seedance" },
+      { name: "twitter:description", content: "Create images from text or reference photos with GPT Image 2.5 Flare, Sunburst and Seedream 4.5." },
+      { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/tools/image" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/tools/image" }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Service",
-          name: "AI Image Generation",
-          description: "Generate high-quality AI images from text prompts. Choose from realistic, anime, 3D, vector, and artistic styles with resolutions up to 4K.",
-          url: "https://autoseedance.site/tools/image",
-          provider: { "@type": "Organization", name: "Auto Seedance" },
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", ratingCount: "850" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "Auto Seedance Image Generator",
-          applicationCategory: "DesignApplication",
-          description: "AI-powered image generation tool for creating professional visuals from text descriptions.",
-          operatingSystem: "Web Browser",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          "@type": "WebApplication",
+          name: "Auto Seedance AI Image Generator",
+          url: "https://www.autoseedance.site/tools/image",
+          applicationCategory: "MultimediaApplication",
+          operatingSystem: "Any (web browser)",
+          description: "Generate images from text or reference images with GPT Image 2.5 Flare, GPT Image 2.5 Sunburst and Seedream 4.5.",
         }),
       },
       {
@@ -71,23 +65,8 @@ export const Route = createFileRoute("/tools/image")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://autoseedance.site/" },
-            { "@type": "ListItem", position: 2, name: "Tools", item: "https://autoseedance.site/tools" },
-            { "@type": "ListItem", position: 3, name: "Image Generator", item: "https://autoseedance.site/tools/image" },
-          ],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "How does the AI image generator work?", acceptedAnswer: { "@type": "Answer", text: "Enter a text prompt describing your desired image, choose a style (realistic, anime, 3D, vector, oil painting, watercolor), select resolution (up to 4K), and click Generate. The AI creates your image in seconds using Seedream AI." } },
-            { "@type": "Question", name: "Is the AI image generator free?", acceptedAnswer: { "@type": "Answer", text: "Yes, you start with 50 free credits. Each image costs 5 credits, giving you 10 free images to start. No credit card required." } },
-            { "@type": "Question", name: "What image styles are available?", acceptedAnswer: { "@type": "Answer", text: "We offer Realistic Photo, Digital Illustration, Vector Art, 3D Render, Anime/Manga, Oil Painting, and Watercolor styles." } },
-            { "@type": "Question", name: "Can I use reference images?", acceptedAnswer: { "@type": "Answer", text: "Yes, upload up to 10 reference images to guide the AI's style and composition. This helps create images that match your creative vision." } },
-            { "@type": "Question", name: "What resolutions are supported?", acceptedAnswer: { "@type": "Answer", text: "Auto 2K, Auto 4K, Square HD, Landscape 4:3, and Portrait 4:3. Perfect for social media, print, and digital content." } },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
+            { "@type": "ListItem", position: 2, name: "Image Generator", item: "https://www.autoseedance.site/tools/image" },
           ],
         }),
       },
@@ -114,6 +93,54 @@ const STYLES = [
 ];
 
 const CREDITS_PER_IMAGE = 5;
+
+/* GPT_IMAGE_25_BUILD_INTEGRATION */
+const IMAGE_MODEL_OPTIONS = [
+  {
+    id: "seedream-4.5",
+    label: "Seedream 4.5",
+    description: "Existing Auto Seedance image model",
+    credits: 5,
+    supportsReferenceImages: true,
+    sizes: ["auto_2K", "auto_4K", "square_hd", "landscape_4_3", "portrait_4_3"],
+    quality: ["auto"],
+  },
+  {
+    id: "gpt-image-2.5-flare",
+    label: "GPT Image 2.5 Flare",
+    description: "Fast, high-quality generation",
+    credits: 6,
+    supportsReferenceImages: false,
+    sizes: ["auto", "square", "square_hd", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+    quality: ["auto", "low", "medium", "high"],
+  },
+  {
+    id: "gpt-image-2.5-sunburst",
+    label: "GPT Image 2.5 Sunburst",
+    description: "Higher detail and precision",
+    credits: 10,
+    supportsReferenceImages: false,
+    sizes: ["auto", "square", "square_hd", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+    quality: ["auto", "low", "medium", "high"],
+  },
+] as const;
+
+const GPT_IMAGE_25_IDS = new Set(["gpt-image-2.5-flare", "gpt-image-2.5-sunburst"]);
+const GPT_IMAGE_25_SIZES = [
+  { value: "auto", label: "Auto" },
+  { value: "square_hd", label: "Square HD" },
+  { value: "square", label: "Square" },
+  { value: "portrait_4_3", label: "Portrait 4:3" },
+  { value: "portrait_16_9", label: "Portrait 16:9" },
+  { value: "landscape_4_3", label: "Landscape 4:3" },
+  { value: "landscape_16_9", label: "Landscape 16:9" },
+];
+const GPT_IMAGE_25_QUALITY = [
+  { value: "auto", label: "Auto" },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+];
 const MAX_PROMPT_LENGTH = 4000;
 type Generation = Tables<"generations">;
 
@@ -213,6 +240,7 @@ function QueueItemCard({
 }
 
 function ImageToolPage() {
+  const { latestPosts } = Route.useLoaderData();
   const navigate = useNavigate();
   const [userId, setUserId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -220,6 +248,8 @@ function ImageToolPage() {
   const [prompt, setPrompt] = useState("");
   const [selectedSize, setSelectedSize] = useState("auto_2K");
   const [selectedStyle, setSelectedStyle] = useState("realistic");
+  const [selectedModel, setSelectedModel] = useState("seedream-4.5");
+  const [selectedQuality, setSelectedQuality] = useState("auto");
   const [referenceImages, setReferenceImages] = useState<string[]>([]);
   const [urlInput, setUrlInput] = useState("");
   const [queue, setQueue] = useState<QueueItem[]>([]);
@@ -294,9 +324,16 @@ function ImageToolPage() {
     if (!prompt.trim()) { toast.error("Please enter a prompt"); return; }
     if (!userId) { setAuthGateOpen(true); return; }
 
+    const selectedModelDef = IMAGE_MODEL_OPTIONS.find((model) => model.id === selectedModel) || IMAGE_MODEL_OPTIONS[0];
+    const creditsRequired = selectedModelDef.credits;
+    if (activeTab === "reference" && !selectedModelDef.supportsReferenceImages) {
+      toast.error("GPT Image 2.5 is Text to Image only here. Select Seedream 4.5 for reference images.");
+      return;
+    }
+
     if (!isAdmin) {
       const { data: wallet } = await supabase.from("credit_wallets").select("balance").eq("user_id", userId).maybeSingle();
-      if (wallet && wallet.balance < CREDITS_PER_IMAGE) {
+      if (wallet && wallet.balance < creditsRequired) {
         setCreditsDialog({ open: true, balance: wallet.balance });
         return;
       }
@@ -307,6 +344,8 @@ function ImageToolPage() {
     const capturedStyle = selectedStyle;
     const capturedSize = selectedSize;
     const capturedTab = activeTab;
+    const capturedModel = selectedModel;
+    const capturedQuality = selectedQuality;
     const capturedRefImages = capturedTab === "reference" ? [...referenceImages] : [];
 
     const newItem: QueueItem = {
@@ -320,23 +359,20 @@ function ImageToolPage() {
       resultUrls: [],
     };
     setQueue((prev) => [newItem, ...prev]);
+    let generationId: string | null = null;
 
     // Run async in background — don't await
     (async () => {
       try {
-        if (!isAdmin) {
-          const { data, error: creditError } = await supabase.rpc("consume_credits", { _tool: "image", _amount: CREDITS_PER_IMAGE });
-          const d = data as { success?: boolean; error?: string } | null;
-          if (creditError || !d?.success) throw new Error(d?.error || creditError?.message || "Failed to deduct credits");
-        }
-
         updateQueueItem(itemId, { status: "generating", startTime: Date.now() });
 
         const { data, error } = await supabase.functions.invoke("generate-image", {
           body: {
             prompt: capturedPrompt,
-            image_size: capturedSize || "auto_2K",
+            image_size: capturedSize || (capturedModel === "seedream-4.5" ? "auto_2K" : "auto"),
             style: capturedStyle || "realistic",
+            quality: capturedQuality,
+            model: capturedModel,
             num_images: 1,
             reference_images: capturedRefImages,
           },
@@ -344,7 +380,8 @@ function ImageToolPage() {
         if (error) throw new Error(error.message);
         if (data?.error) throw new Error(data.error);
 
-        const { status_url, response_url } = data;
+        const { status_url, response_url, generation_id } = data;
+        generationId = generation_id || null;
         let pollCount = 0;
 
         const intervalId = setInterval(async () => {
@@ -355,11 +392,14 @@ function ImageToolPage() {
             clearInterval(intervalId);
             intervalsRef.current.delete(itemId);
             updateQueueItem(itemId, { status: "failed", error: "Generation timed out" });
+            if (generationId && !isAdmin) {
+              await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+            }
             return;
           }
           try {
             const { data: pollData, error: pollError } = await supabase.functions.invoke("poll-generation", {
-              body: { status_url, response_url },
+              body: { status_url, response_url, generation_id: generationId },
             });
             if (pollError) return;
 
@@ -369,11 +409,15 @@ function ImageToolPage() {
               updateQueueItem(itemId, { status: "done", progress: 100, resultUrls: pollData.image_urls });
 
               const primaryUrl = pollData.image_urls[0];
-              await supabase.from("generations").insert({
-                user_id: userId, tool_type: "image", prompt: capturedPrompt,
-                settings: { image_size: capturedSize, style: capturedStyle, has_reference_images: capturedRefImages.length > 0 },
-                status: "done", result_url: primaryUrl, thumbnail_url: primaryUrl, credits_used: CREDITS_PER_IMAGE,
-              });
+              if (generationId && userId) {
+                await supabase.from("generations").update({
+                  status: "done",
+                  result_url: primaryUrl,
+                  thumbnail_url: primaryUrl,
+                  error: null,
+                  updated_at: new Date().toISOString(),
+                }).eq("id", generationId).eq("user_id", userId);
+              }
               if (userId) fetchGenerations(userId);
             }
 
@@ -381,6 +425,12 @@ function ImageToolPage() {
               clearInterval(intervalId);
               intervalsRef.current.delete(itemId);
               updateQueueItem(itemId, { status: "failed", error: pollData?.error || "Generation failed" });
+              if (generationId && !isAdmin) {
+                await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+              }
+              if (generationId) {
+                await supabase.from("generations").update({ status: "failed", error: pollData?.error || "Generation failed", updated_at: new Date().toISOString() }).eq("id", generationId).eq("user_id", userId);
+              }
             }
           } catch {
             // poll error — retry next tick
@@ -389,6 +439,12 @@ function ImageToolPage() {
 
         intervalsRef.current.set(itemId, intervalId);
       } catch (e: unknown) {
+        if (generationId && !isAdmin) {
+          await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+        }
+        if (generationId) {
+          await supabase.from("generations").update({ status: "failed", error: e instanceof Error ? e.message : "Generation failed", updated_at: new Date().toISOString() }).eq("id", generationId).eq("user_id", userId);
+        }
         updateQueueItem(itemId, { status: "failed", error: e instanceof Error ? e.message : "Generation failed" });
       }
     })();
@@ -406,14 +462,17 @@ function ImageToolPage() {
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "Tools", url: "/tools" },
     { name: "Image Generator", url: "/tools/image" },
   ];
 
   const activeQueueItems = queue.filter((i) => i.status !== "done" || i.resultUrls.length > 0);
+  const selectedModelDef = IMAGE_MODEL_OPTIONS.find((model) => model.id === selectedModel) || IMAGE_MODEL_OPTIONS[0];
+  const creditsRequired = selectedModelDef.credits;
+  const isGptImage25 = GPT_IMAGE_25_IDS.has(selectedModel);
+  const displayedImageSizes = isGptImage25 ? GPT_IMAGE_25_SIZES : IMAGE_SIZES;
 
   return (
-    <div className="min-h-screen bg-background pt-14">
+    <div id="top" className="min-h-screen bg-background pt-14">
       <AuthGateDialog
         open={authGateOpen}
         onOpenChange={setAuthGateOpen}
@@ -423,7 +482,7 @@ function ImageToolPage() {
       <InsufficientCreditsDialog
         open={creditsDialog.open}
         onOpenChange={(open) => setCreditsDialog((s) => ({ ...s, open }))}
-        required={CREDITS_PER_IMAGE}
+        required={creditsRequired}
         balance={creditsDialog.balance}
       />
       <ToolNavbar title="Image Generation" />
@@ -433,10 +492,10 @@ function ImageToolPage() {
           <Link to="/" className="text-muted-foreground hover:text-foreground transition"><ArrowLeft className="size-5" /></Link>
           <div className="size-10 rounded-xl btn-gradient grid place-items-center"><ImageIcon className="size-5 text-white" /></div>
           <div>
-            <h1 className="font-display text-3xl font-bold">Free AI Image Generator</h1>
+            <h1 className="font-display text-3xl font-bold">AI Image Generator with GPT Image 2.5 and Seedream 4.5</h1>
             <p className="text-muted-foreground text-sm">Create stunning AI images from text prompts</p>
           </div>
-          <Badge variant="outline" className="ml-auto">{CREDITS_PER_IMAGE} credits</Badge>
+          <Badge variant="outline" className="ml-auto">{creditsRequired} credits</Badge>
         </div>
 
         <Card className="glass border-0 p-6">
@@ -447,6 +506,40 @@ function ImageToolPage() {
             </TabsList>
 
             <TabsContent value="text" className="space-y-4">
+              <div className="mb-4">
+                <div className="flex items-center justify-between mb-2">
+                  <Label>Model</Label>
+                  <Badge variant="outline">{creditsRequired} credits</Badge>
+                </div>
+                <Select
+                  value={selectedModel}
+                  onValueChange={(value) => {
+                    setSelectedModel(value);
+                    const nextIsGpt = GPT_IMAGE_25_IDS.has(value);
+                    setSelectedQuality("auto");
+                    setSelectedSize(nextIsGpt ? "auto" : "auto_2K");
+                  }}
+                >
+                  <SelectTrigger className="bg-muted/50 border-border w-full">
+                    <div className="flex min-w-0 w-full items-center gap-3 pr-2">
+                      <span className="shrink-0 font-medium">{selectedModelDef.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-left text-xs text-muted-foreground">{selectedModelDef.description}</span>
+                      <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{creditsRequired} credits</span>
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="min-w-[320px]">
+                    {IMAGE_MODEL_OPTIONS.map((model) => (
+                      <SelectItem key={model.id} value={model.id}>
+                        <div className="flex w-full min-w-0 items-center gap-3 pr-2">
+                          <span className="shrink-0 font-medium">{model.label}</span>
+                          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{model.description}</span>
+                          <span className="shrink-0 text-[11px] text-muted-foreground">{model.credits} credits</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <div>
                 <div className="flex justify-between items-center">
                   <Label>Prompt</Label>
@@ -454,12 +547,12 @@ function ImageToolPage() {
                 </div>
                 <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe your image... e.g., 'A serene mountain lake at sunset, golden hour lighting'" rows={4} className="mt-1 bg-muted/50 border-border resize-none" maxLength={MAX_PROMPT_LENGTH} />
               </div>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 <div>
                   <Label>Image Size</Label>
                   <Select value={selectedSize} onValueChange={setSelectedSize}>
                     <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
-                    <SelectContent>{IMAGE_SIZES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
+                    <SelectContent>{displayedImageSizes.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
                 <div>
@@ -469,10 +562,58 @@ function ImageToolPage() {
                     <SelectContent>{STYLES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
+                <div>
+                  <Label>Quality</Label>
+                  {isGptImage25 ? (
+                    <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                      <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
+                      <SelectContent>{GPT_IMAGE_25_QUALITY.map((q) => <SelectItem key={q.value} value={q.value}>{q.label}</SelectItem>)}</SelectContent>
+                    </Select>
+                  ) : (
+                    <div className="mt-1 h-10 flex items-center rounded-md border border-border bg-muted/30 px-3 text-sm text-muted-foreground">Default model quality</div>
+                  )}
+                </div>
               </div>
             </TabsContent>
 
             <TabsContent value="reference" className="space-y-4">
+              <div className="mb-4">
+                <div className="flex items-center justify-between mb-2">
+                  <Label>Model</Label>
+                  <Badge variant="outline">{creditsRequired} credits</Badge>
+                </div>
+                <Select
+                  value={selectedModel}
+                  onValueChange={(value) => {
+                    setSelectedModel(value);
+                    const nextIsGpt = GPT_IMAGE_25_IDS.has(value);
+                    setSelectedQuality("auto");
+                    setSelectedSize(nextIsGpt ? "auto" : "auto_2K");
+                  }}
+                >
+                  <SelectTrigger className="bg-muted/50 border-border w-full">
+                    <div className="flex min-w-0 w-full items-center gap-3 pr-2">
+                      <span className="shrink-0 font-medium">{selectedModelDef.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-left text-xs text-muted-foreground">{selectedModelDef.description}</span>
+                      <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{creditsRequired} credits</span>
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="min-w-[320px]">
+                    {IMAGE_MODEL_OPTIONS.map((model) => (
+                      <SelectItem key={model.id} value={model.id}>
+                        <div className="flex w-full min-w-0 items-center gap-3 pr-2">
+                          <span className="shrink-0 font-medium">{model.label}</span>
+                          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{model.description}</span>
+                          <span className="shrink-0 text-[11px] text-muted-foreground">{model.credits} credits</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {activeTab === "reference" && isGptImage25 && (
+                  <p className="mt-2 text-xs text-amber-500">GPT Image 2.5 is available in Text to Image. Select Seedream 4.5 to use reference images.</p>
+                )}
+              </div>
               <div>
                 <div className="flex justify-between items-center">
                   <Label>Prompt</Label>
@@ -506,12 +647,12 @@ function ImageToolPage() {
                   )}
                 </div>
               </div>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 <div>
                   <Label>Image Size</Label>
                   <Select value={selectedSize} onValueChange={setSelectedSize}>
                     <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
-                    <SelectContent>{IMAGE_SIZES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
+                    <SelectContent>{displayedImageSizes.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
                 <div>
@@ -521,12 +662,23 @@ function ImageToolPage() {
                     <SelectContent>{STYLES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
+                <div>
+                  <Label>Quality</Label>
+                  {isGptImage25 ? (
+                    <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                      <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
+                      <SelectContent>{GPT_IMAGE_25_QUALITY.map((q) => <SelectItem key={q.value} value={q.value}>{q.label}</SelectItem>)}</SelectContent>
+                    </Select>
+                  ) : (
+                    <div className="mt-1 h-10 flex items-center rounded-md border border-border bg-muted/30 px-3 text-sm text-muted-foreground">Default model quality</div>
+                  )}
+                </div>
               </div>
             </TabsContent>
           </Tabs>
 
-          <Button onClick={handleGenerate} disabled={!prompt.trim()} className="mt-6 btn-gradient text-white border-0">
-            <Sparkles className="size-4 mr-2" /> Generate ({CREDITS_PER_IMAGE} credits)
+          <Button onClick={handleGenerate} disabled={!prompt.trim() || (activeTab === "reference" && isGptImage25)} className="mt-6 btn-gradient text-white border-0">
+            <Sparkles className="size-4 mr-2" /> Generate ({creditsRequired} credits)
           </Button>
         </Card>
 
@@ -546,47 +698,6 @@ function ImageToolPage() {
             </div>
           </div>
         )}
-
-        <div className="mt-10">
-          <Card className="glass border-0 p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <HelpCircle className="size-5 text-primary" />
-              <h2 className="font-display text-xl font-semibold">Frequently Asked Questions</h2>
-            </div>
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="q1">
-                <AccordionTrigger>How does the AI image generator work?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Enter a text prompt describing your desired image, choose a style (realistic, anime, 3D, vector, oil painting, watercolor), select resolution (up to 4K), and click Generate. The AI creates your image in seconds using advanced Seedream AI models.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q2">
-                <AccordionTrigger>Is the AI image generator free?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Yes, you start with 50 free credits. Each image costs 5 credits, giving you 10 free images to start. No credit card required. You can purchase more credits or subscribe to a plan for additional generations.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q3">
-                <AccordionTrigger>What image styles are available?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  We offer 7 styles: Realistic Photo for photorealistic images, Digital Illustration for artwork, Vector Art for clean graphics, 3D Render for three-dimensional scenes, Anime/Manga for Japanese-style art, Oil Painting for classical artistic effects, and Watercolor for soft painted looks.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q4">
-                <AccordionTrigger>Can I use reference images?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Yes, upload up to 10 reference images to guide the AI's style and composition. The AI will use these as inspiration while creating your image, helping you achieve specific looks or match existing artwork styles.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q5">
-                <AccordionTrigger>What resolutions are supported?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  We support Auto 2K, Auto 4K, Square HD, Landscape 4:3, and Portrait 4:3 resolutions. These cover all common use cases from social media posts to high-quality print images.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </Card>
-        </div>
 
         {/* Your Generations grid */}
         <div className="mt-10">
@@ -648,6 +759,8 @@ function ImageToolPage() {
             </div>
           )}
         </div>
+
+        <ImageGeneratorSeoContent latestPosts={latestPosts} />
 
         {lightboxImage && (
           <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onClick={() => setLightboxImage(null)}>

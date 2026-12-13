@@ -25,21 +25,20 @@ export const Route = createFileRoute("/tools/video")({
   head: () => ({
     meta: [
       { title: "Free AI Video Generator — Create AI Videos Online | Auto Seedance" },
-      { name: "description", content: "Generate cinematic AI videos for free with Auto Seedance. Text to video AI generator with 720p-1080p resolution, AI-generated audio, and multiple aspect ratios. 30 credits per video. Start with 50 free credits." },
-      { name: "keywords", content: "AI Video Generator, Free AI Video Generator, AI Video Creator, AI Video Maker, text to video, Veo 3, Google Veo, AI Video Generator Online, AI Video Generator Free, cinematic AI videos" },
+      { name: "description", content: "Generate cinematic AI videos for free with Auto Seedance. Text to video AI generator with 720p-1080p resolution, AI-generated audio, and multiple aspect ratios. 30 credits per video. Start with 30 free credits." },
       { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
       { property: "og:title", content: "Free AI Video Generator — Create AI Videos Online" },
       { property: "og:description", content: "Generate cinematic AI videos for free. 720p-1080p with AI audio. 30 credits per video." },
-      { property: "og:url", content: "https://autoseedance.site/tools/video" },
+      { property: "og:url", content: "https://www.autoseedance.site/tools/video" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://autoseedance.site/og-image.png" },
+      { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
       { property: "og:image:alt", content: "AI Video Generator - Create cinematic videos from text prompts" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Free AI Video Generator — Auto Seedance" },
       { name: "twitter:description", content: "Generate cinematic AI videos for free. 720p-1080p with AI audio." },
-      { name: "twitter:image", content: "https://autoseedance.site/og-image.png" },
+      { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/tools/video" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/tools/video" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -48,10 +47,9 @@ export const Route = createFileRoute("/tools/video")({
           "@type": "Service",
           name: "AI Video Generation",
           description: "Create cinematic AI videos from text prompts with 720p-1080p resolution and AI-generated audio.",
-          url: "https://autoseedance.site/tools/video",
+          url: "https://www.autoseedance.site/tools/video",
           provider: { "@type": "Organization", name: "Auto Seedance" },
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.7", ratingCount: "420" },
         }),
       },
       {
@@ -72,9 +70,8 @@ export const Route = createFileRoute("/tools/video")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://autoseedance.site/" },
-            { "@type": "ListItem", position: 2, name: "Tools", item: "https://autoseedance.site/tools" },
-            { "@type": "ListItem", position: 3, name: "Video Generator", item: "https://autoseedance.site/tools/video" },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
+            { "@type": "ListItem", position: 2, name: "Video Generator", item: "https://www.autoseedance.site/tools/video" },
           ],
         }),
       },
@@ -85,7 +82,7 @@ export const Route = createFileRoute("/tools/video")({
           "@type": "FAQPage",
           mainEntity: [
             { "@type": "Question", name: "How does the AI video generator work?", acceptedAnswer: { "@type": "Answer", text: "Describe your video scene with a text prompt, set duration (1-10 seconds), resolution (720p HD or 1080p Full HD), and aspect ratio (16:9, 9:16 for shorts, or 1:1 square). The AI creates a cinematic video in 2-3 minutes." } },
-            { "@type": "Question", name: "Is the AI video generator free?", acceptedAnswer: { "@type": "Answer", text: "Yes, you start with 50 free credits. Each video costs 30 credits, giving you 1 free video to start. No credit card required." } },
+            { "@type": "Question", name: "Is the AI video generator free?", acceptedAnswer: { "@type": "Answer", text: "Yes, you start with 30 free credits. Each video costs 30 credits, giving you 1 free video to start. No credit card required." } },
             { "@type": "Question", name: "Can I add audio to my AI videos?", acceptedAnswer: { "@type": "Answer", text: "Yes, we offer AI-generated background audio that automatically matches your video's mood and content. You can also upload custom audio tracks." } },
             { "@type": "Question", name: "What video resolutions are supported?", acceptedAnswer: { "@type": "Answer", text: "We support 720p HD and 1080p Full HD resolutions. Aspect ratios include 16:9 (landscape), 9:16 (portrait/shorts), and 1:1 (square)." } },
             { "@type": "Question", name: "Can I use reference images or videos?", acceptedAnswer: { "@type": "Answer", text: "Yes, upload up to 9 reference images, 3 reference videos, and 3 audio tracks to guide the AI in creating your video." } },
@@ -597,7 +594,7 @@ function VideoToolPage() {
               <AccordionItem value="q2">
                 <AccordionTrigger>Is the AI video generator free?</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  Yes, you start with 50 free credits. Each video costs 30 credits, giving you at least 1 free video to create. No credit card required.
+                  Yes, you start with 30 free credits. Each video costs 30 credits, giving you 1 free video to create. No credit card required.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="q3">

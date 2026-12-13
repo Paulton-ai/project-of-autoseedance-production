@@ -1,4 +1,5 @@
 import { createClient, type SanityClient } from "@sanity/client";
+import { supabase } from "@/integrations/supabase/client";
 import imageUrlBuilder from "@sanity/image-url";
 import type { PortableTextBlock } from "@portabletext/react";
 
@@ -150,8 +151,80 @@ export async function fetchAllPosts(): Promise<PostListItem[]> {
   return sanityClient.fetch<PostListItem[]>(POSTS_LIST_QUERY);
 }
 
+export async function fetchPopularBlogPosts(posts: PostListItem[], limit = 30): Promise<PostListItem[]> {
+  if (posts.length === 0) return [];
+  const { data, error } = await supabase.rpc("get_popular_blog_posts", { p_days: 30, p_limit: limit });
+  const bySlug = new Map(posts.map((post) => [post.slug.current, post]));
+  if (!error && data?.length) {
+    const tracked = data.map((item) => bySlug.get(item.slug)).filter((post): post is PostListItem => Boolean(post));
+    if (tracked.length >= 9) return tracked.slice(0, limit);
+  }
+
+  // Until enough real readership data exists, rotate a clearly editorial fallback
+  // from complete, useful-looking articles rather than showing an empty section.
+  const day = Math.floor(Date.now() / 86400000);
+  const candidates = posts
+    .map((post) => {
+      const qualitySignals = (post.excerpt ? 1 : 0) + (post.mainImage ? 1 : 0) + (post.category ? 1 : 0) + ((post.tags?.length || 0) ? 1 : 0);
+      const hash = (post._id + day).split("").reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 7);
+      return { post, qualitySignals, hash };
+    })
+    .sort((a, b) => b.qualitySignals - a.qualitySignals || a.hash - b.hash)
+    .slice(0, Math.min(24, posts.length));
+  if (!candidates.length) return [];
+  const start = day % candidates.length;
+  return Array.from({ length: candidates.length }, (_, index) => candidates[(start + index) % candidates.length].post).slice(0, limit);
+}
+
+const BROKEN_INTERNAL_HREF_MAP: Array<[string, string]> = [
+  ["/blog/why-ai-character-consistency-is-broken", "/blog/ai-character-consistency-problem-2026"],
+  ["/blog/chatgpt-sketch-feature-drawing-to-ai-image-gpt-image-2-5", "/blog/chatgpt-images-2-5-ai-photo-editing-guide"],
+  ["/tools/ai-auto-captions-generator", "/tools/reel-studio"],
+];
+
+function normalizeSanityHref(raw: string): string {
+  let next = raw.replace(/^https?:\/\/(www\.)?autoseedance\.site/i, "https://www.autoseedance.site");
+  for (const [broken, target] of BROKEN_INTERNAL_HREF_MAP) {
+    if (next === broken) return target;
+    if (next === `https://www.autoseedance.site${broken}`) return `https://www.autoseedance.site${target}`;
+  }
+  return next;
+}
+
+function normalizePostBodyLinks(body?: PortableTextBlock[]): PortableTextBlock[] | undefined {
+  if (!Array.isArray(body)) return body;
+  return body.map((block) => {
+    const anyBlock = block as unknown as Record<string, unknown>;
+    let updated = anyBlock;
+    if (Array.isArray(anyBlock.markDefs)) {
+      updated = {
+        ...updated,
+        markDefs: anyBlock.markDefs.map((def: Record<string, unknown>) =>
+          typeof def?.href === "string" ? { ...def, href: normalizeSanityHref(def.href) } : def,
+        ),
+      };
+    }
+    if (Array.isArray(anyBlock.children)) {
+      updated = {
+        ...updated,
+        children: anyBlock.children.map((child: Record<string, unknown>) => {
+          if (typeof child?.text !== "string") return child;
+          let text = child.text.replace(/https?:\/\/(www\.)?autoseedance\.site/gi, "https://www.autoseedance.site");
+          for (const [broken, target] of BROKEN_INTERNAL_HREF_MAP) {
+            text = text.replaceAll(broken, target);
+          }
+          return text === child.text ? child : { ...child, text };
+        }),
+      };
+    }
+    return updated as unknown as PortableTextBlock;
+  });
+}
+
 export async function fetchPostBySlug(slug: string): Promise<PostDetail | null> {
-  return sanityClient.fetch<PostDetail | null>(POST_DETAIL_QUERY, { slug });
+  const post = await sanityClient.fetch<PostDetail | null>(POST_DETAIL_QUERY, { slug });
+  if (!post) return null;
+  return { ...post, body: normalizePostBodyLinks(post.body) };
 }
 
 export async function fetchRelatedPosts(

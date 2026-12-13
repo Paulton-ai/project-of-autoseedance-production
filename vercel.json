@@ -9,7 +9,51 @@
       "has": [{ "type": "host", "value": "autoseedance.site" }],
       "destination": "https://www.autoseedance.site/:path*",
       "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/image",
+      "permanent": true
+    },
+    {
+      "source": "/tools/",
+      "destination": "/tools/image",
+      "permanent": true
+    },
+    {
+      "source": "/tools/ai-auto-captions-generator",
+      "destination": "/tools/reel-studio",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-ai-character-consistency-is-broken",
+      "destination": "/blog/ai-character-consistency-problem-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chatgpt-sketch-feature-drawing-to-ai-image-gpt-image-2-5",
+      "destination": "/blog/chatgpt-images-2-5-ai-photo-editing-guide",
+      "permanent": true
     }
+  ],
+  "rewrites": [
+    { "source": "/login", "destination": "/login/index.html" },
+    { "source": "/signup", "destination": "/signup/index.html" },
+    { "source": "/forgot-password", "destination": "/forgot-password/index.html" },
+    { "source": "/reset-password", "destination": "/reset-password/index.html" },
+    { "source": "/auth", "destination": "/auth/index.html" },
+    { "source": "/auth/callback", "destination": "/auth/callback/index.html" },
+    { "source": "/auth/:path*", "destination": "/auth/index.html" },
+    { "source": "/dashboard", "destination": "/dashboard/index.html" },
+    { "source": "/dashboard/credits", "destination": "/dashboard/credits/index.html" },
+    { "source": "/dashboard/history", "destination": "/dashboard/history/index.html" },
+    { "source": "/dashboard/billing", "destination": "/dashboard/billing/index.html" },
+    { "source": "/dashboard/profile", "destination": "/dashboard/profile/index.html" },
+    { "source": "/dashboard/admin", "destination": "/dashboard/admin/index.html" },
+    { "source": "/dashboard/:path*", "destination": "/dashboard/index.html" },
+    { "source": "/payment/success", "destination": "/payment/success/index.html" },
+    { "source": "/payment/cancel", "destination": "/payment/cancel/index.html" },
+    { "source": "/blog/search", "destination": "/blog/search/index.html" }
   ],
   "headers": [
     {

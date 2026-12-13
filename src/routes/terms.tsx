@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
@@ -11,13 +10,13 @@ export const Route = createFileRoute("/terms")({
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Terms of Service | Auto Seedance" },
       { property: "og:description", content: "Terms governing use of the Auto Seedance AI image, video, and reel creation platform." },
-      { property: "og:url", content: "https://autoseedance.site/terms" },
+      { property: "og:url", content: "https://www.autoseedance.site/terms" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Terms of Service | Auto Seedance" },
       { name: "twitter:description", content: "Terms governing your use of Auto Seedance." },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/terms" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/terms" }],
   }),
 });
 
@@ -26,7 +25,7 @@ function TermsPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <section className="pt-40 pb-24">
-        <article className="mx-auto max-w-3xl px-4 prose prose-invert prose-sm md:prose-base">
+        <article className="mx-auto max-w-3xl px-4">
           <h1 className="font-display text-4xl font-bold">Terms of Service</h1>
           <p className="text-xs text-muted-foreground">Last updated: August 25, 2026</p>
 
@@ -191,7 +190,6 @@ function TermsPage() {
           </p>
         </article>
       </section>
-      <Footer />
     </div>
   );
 }

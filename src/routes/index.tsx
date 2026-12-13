@@ -1,24 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+
+const stripMotionProps = ({ initial, animate, transition, whileInView, viewport, whileHover, ...props }: any) => props;
+const motion = {
+  div: ({ children, ...props }: any) => <div {...stripMotionProps(props)}>{children}</div>,
+  h1: ({ children, ...props }: any) => <h1 {...stripMotionProps(props)}>{children}</h1>,
+  p: ({ children, ...props }: any) => <p {...stripMotionProps(props)}>{children}</p>,
+};
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PostCard } from "@/components/blog/PostCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
-  ArrowRight, Check, Clapperboard, Image as ImageIcon, Layers3,
+  ArrowRight, BookOpen, Check, Clapperboard, Image as ImageIcon, Layers3,
   Play, Rocket, Sparkles, WandSparkles, Video, Volume2, Zap,
 } from "lucide-react";
-import { fetchAllPosts, type PostListItem } from "@/lib/sanity";
+import { fetchAllPosts, fetchPopularBlogPosts, type PostListItem } from "@/lib/sanity";
 
-const SITE_URL = "https://autoseedance.site";
+const SITE_URL = "https://www.autoseedance.site";
 const HERO_VIDEO = "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/sign/uploads/Untitled%20design.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80ZTVlNzIxOC0yZGFlLTRhNTEtODRkNS0yN2JjNGI0MzQ5MTEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ1cGxvYWRzL1VudGl0bGVkIGRlc2lnbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzgxOTM1Mzg1LCJleHAiOjIwOTcyOTUzODV9.wKr8TxfhrTfRlUzrE2FAI6K9bmmz-5I-ut6i5qVXWtg";
 
 export const Route = createFileRoute("/")({
-  loader: async () => ({ posts: await fetchAllPosts() }),
+  loader: async () => {
+    const posts = await fetchAllPosts();
+    const popularPosts = await fetchPopularBlogPosts(posts, 30).catch(() => []);
+    return { posts, popularPosts };
+  },
   component: Landing,
   head: ({ loaderData }) => {
     const posts = (loaderData?.posts || []).slice(0, 6);
@@ -53,7 +62,7 @@ export const Route = createFileRoute("/")({
       links: [{ rel: "canonical", href: `${SITE_URL}/` }],
       scripts: [
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Auto Seedance", applicationCategory: "MultimediaApplication", operatingSystem: "Web Browser", url: SITE_URL, description: "AI image, video and short-form content creation tools for creators." }) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: SITE_URL, description: "AI image generator, AI video generator and AI Reel Studio for content creators." }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: `${SITE_URL}/`, description: "AI image generator, AI video generator and AI Reel Studio for content creators.", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/blog/search?search={search_term_string}`, "query-input": "required name=search_term_string" } }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Latest Auto Seedance guides", itemListElement: blogItems }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
       ],
@@ -62,9 +71,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  const { posts: initialPosts } = Route.useLoaderData();
+  const { posts: initialPosts, popularPosts: initialPopularPosts } = Route.useLoaderData();
   const { data: posts = initialPosts } = useQuery({ queryKey: ["sanity", "posts", "home"], queryFn: fetchAllPosts, initialData: initialPosts, staleTime: 60_000 });
-  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} /><FAQ /><CTA /><Footer /></div>;
+  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></div>;
 }
 
 function Hero() {
@@ -87,7 +96,7 @@ function Hero() {
       </motion.div>
       <motion.div initial={{ opacity: 0, scale: .985, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .3 }} className="mx-auto mt-14 max-w-5xl">
         <div className="glass glow-purple overflow-hidden rounded-3xl p-2 md:p-3"><div className="relative overflow-hidden rounded-2xl bg-black">
-          <video autoPlay loop muted playsInline preload="metadata" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
+          <video autoPlay loop muted playsInline preload="none" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-20 text-left md:px-7 md:pb-7">
             <div className="flex items-center gap-3 text-sm font-medium text-white"><span className="grid size-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Play className="ml-0.5 size-4 fill-current" /></span>From prompt to publish-ready content.</div>
           </div>
@@ -162,9 +171,81 @@ function Comparison() {
   return <section id="compare" className="border-y border-border bg-gradient-to-b from-[#faf5f1] via-[#f3eef8] to-[#f8eef5] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><SectionIntro eyebrow="Know your options" title="How Auto Seedance fits into the AI video landscape" description="There are excellent AI creation products already. Auto Seedance is positioned around a simple creator problem: images, video clips and a practical idea-to-reel process in one place. Feature availability changes frequently, so this is a high-level product comparison rather than a claim that one platform is best for every use case."/><div className="mt-12 overflow-x-auto rounded-3xl border border-border bg-white/75 shadow-sm backdrop-blur"><table className="min-w-[980px] w-full border-collapse text-left text-sm"><thead><tr className="border-b border-border bg-muted/40"><th className="p-4 font-display font-bold">Capability</th>{names.map((n,i)=><th key={n} className={`p-4 font-display font-bold ${i===0?'text-primary':''}`}>{n}</th>)}</tr></thead><tbody>{rows.map((row)=><tr key={row[0]} className="border-b border-border last:border-0"><td className="p-4 font-semibold text-muted-foreground">{row[0]}</td>{row.slice(1).map((v,j)=><td key={j} className={`p-4 ${j===0?'font-semibold text-primary':''}`}>{v}</td>)}</tr>)}</tbody></table></div><p className="mt-4 text-xs text-muted-foreground">Comparison is intentionally high-level and should be checked against each provider's current product pages before making purchasing decisions.</p></div></section>;
 }
 
-function BlogSection({ posts }: { posts: PostListItem[] }) {
-  const visible = posts.slice(0, 6);
-  return <section id="guides" className="bg-gradient-to-br from-[#f8eef5] via-[#f7f2ea] to-[#f1eef8] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><Badge variant="outline" className="bg-white/80"><Sparkles className="mr-1.5 size-3.5 text-primary"/>AI creator guides</Badge><h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-5xl">Learn what to create next.</h2><p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Explore practical guides, AI tool explainers, prompt ideas and creator-focused tutorials from the Auto Seedance blog.</p></div><Link to="/blog"><Button variant="outline">View all guides <ArrowRight className="ml-1.5 size-4"/></Button></Link></div>{visible.length ? <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{visible.map((post,i)=><motion.div key={post._id || post.slug.current} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.05}}><PostCard post={post} priority={i<3}/></motion.div>)}</div> : <div className="mt-10 rounded-2xl border border-border bg-white/70 p-8 text-sm text-muted-foreground">New creator guides will appear here as they are published in Sanity.</div>}</div></section>;
+function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPosts: PostListItem[] }) {
+  const latest = posts.slice(0, 6);
+  const latestIds = new Set(latest.map((post) => post._id));
+  const popular = popularPosts.filter((post) => !latestIds.has(post._id)).slice(0, 9);
+  const excludedIds = new Set([...latest, ...popular].map((post) => post._id));
+  const anchors = [...latest, ...popular];
+  const anchorCategories = new Set(anchors.map((post) => post.category?.trim().toLowerCase()).filter(Boolean));
+  const anchorTags = new Set(anchors.flatMap((post) => post.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean));
+  const dayKey = new Date().toISOString().slice(0, 10);
+  const relatedPool = posts
+    .filter((post) => !excludedIds.has(post._id))
+    .map((post) => {
+      const categoryMatch = post.category && anchorCategories.has(post.category.trim().toLowerCase()) ? 3 : 0;
+      const tagMatches = (post.tags || []).filter((tag) => anchorTags.has(tag.trim().toLowerCase())).length;
+      const completeness = (post.excerpt ? 1 : 0) + (post.mainImage ? 1 : 0) + (post.category ? 1 : 0) + ((post.tags?.length || 0) > 0 ? 1 : 0);
+      const hash = (post._id + dayKey).split("").reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, 7);
+      return { post, relevance: categoryMatch + tagMatches * 2, completeness, dailyOrder: hash };
+    })
+    .sort((a, b) => b.relevance - a.relevance || b.completeness - a.completeness || a.dailyOrder - b.dailyOrder)
+    .slice(0, 18);
+  const dayNumber = Math.floor(Date.parse(dayKey + "T00:00:00Z") / 86400000);
+  const relatedStart = relatedPool.length ? dayNumber % relatedPool.length : 0;
+  const dailyRelated = Array.from({ length: Math.min(6, relatedPool.length) }, (_, index) => relatedPool[(relatedStart + index) % relatedPool.length].post);
+
+  const renderGrid = (items: PostListItem[]) => (
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((post, i) => (
+        <motion.div key={post._id || post.slug.current} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .04 }}>
+          <PostCard post={post} priority={false} />
+        </motion.div>
+      ))}
+    </div>
+  );
+
+  return (
+    <section id="guides" className="bg-gradient-to-br from-[#f8eef5] via-[#f7f2ea] to-[#f1eef8] py-20 md:py-24">
+      <div className="mx-auto max-w-6xl space-y-20 px-4">
+        <section aria-labelledby="latest-blogs-heading">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <Badge variant="outline" className="bg-white/80"><Sparkles className="mr-1.5 size-3.5 text-primary" />Fresh from the blog</Badge>
+              <h2 id="latest-blogs-heading" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">Latest Blogs</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base">The six newest published articles, updated automatically whenever a new guide goes live.</p>
+            </div>
+            <Link to="/blog"><Button variant="outline">Explore all blogs <ArrowRight className="ml-1.5 size-4" /></Button></Link>
+          </div>
+          {latest.length ? renderGrid(latest) : <p className="rounded-xl border border-border bg-white/70 p-6 text-sm text-muted-foreground">New articles will appear here when published.</p>}
+        </section>
+
+        <section aria-labelledby="popular-blogs-heading">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <Badge variant="outline" className="bg-white/80"><Zap className="mr-1.5 size-3.5 text-primary" />Reader activity · rolling 30 days</Badge>
+              <h2 id="popular-blogs-heading" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">Popular Blogs</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground md:text-base">Nine reader favourites ranked by genuine article views from the last 30 days. The list updates as reading trends change.</p>
+            </div>
+            <Link to="/blog"><Button variant="outline">Browse the full library <ArrowRight className="ml-1.5 size-4" /></Button></Link>
+          </div>
+          {popular.length ? renderGrid(popular) : <div className="rounded-2xl border border-dashed border-border bg-white/70 p-7"><h3 className="font-semibold">Popular articles are building up</h3><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">As readers explore the blog, this section will surface up to nine of the most-read articles from the last 30 days.</p><Link to="/blog" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Browse all articles <ArrowRight className="size-4" /></Link></div>}
+        </section>
+
+        <section aria-labelledby="creator-picks-heading">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <Badge variant="outline" className="bg-white/80"><BookOpen className="mr-1.5 size-3.5 text-primary" />Selected for curious creators</Badge>
+              <h2 id="creator-picks-heading" className="mt-4 font-display text-3xl font-bold tracking-tight md:text-4xl">Creator Picks</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground md:text-base">Six useful reads selected from related topics, practical tutorials and detailed explainers. The selection rotates daily so there is always something new to explore.</p>
+            </div>
+            <Link to="/blog"><Button variant="outline">Discover more guides <ArrowRight className="ml-1.5 size-4" /></Button></Link>
+          </div>
+          {dailyRelated.length ? renderGrid(dailyRelated) : <p className="rounded-xl border border-border bg-white/70 p-6 text-sm text-muted-foreground">More creator guides will appear here as the library grows.</p>}
+        </section>
+      </div>
+    </section>
+  );
 }
 
 function FAQ() {
@@ -176,7 +257,7 @@ function FAQ() {
     ['Can I choose different video models?','Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs.'],
     ['Do I need video-editing experience?','The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea.'],
   ];
-  return <section className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
 }
 
 function CTA() { return <section className="bg-gradient-to-b from-[#faf6f2] to-[#f4eef8] px-4 pb-20 md:pb-28"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/10 via-white/70 to-secondary/10 p-8 text-center shadow-sm backdrop-blur md:p-14"><div className="mx-auto max-w-3xl"><div className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg"><Zap className="size-6"/></div><h2 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">Have an idea? Make something from it.</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Create an image, generate a video, or turn your next idea into a reel. Start with the tool that fits your content and build from there.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/tools/reel-studio"><Button size="lg" className="btn-gradient border-0 text-white">Create a Reel <ArrowRight className="ml-1.5 size-4"/></Button></Link><Link to="/tools/image"><Button size="lg" variant="outline">Explore AI Image Generator</Button></Link></div></div></div></section>; }

@@ -5,24 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import path from "node:path";
 
-const reelCreditPolicy: Plugin = {
-  name: "reel-credit-policy",
-  enforce: "pre",
-  transform(code, id) {
-    if (!id.endsWith("/src/routes/tools.reel-studio.tsx")) return null;
-    return code.replace('const base = quality === "premium" ? 80 : 40;', 'const base = 40;');
-  },
-};
-
-const rootToolEducationFix: Plugin = {
-  name: "root-tool-education-fix",
-  enforce: "pre",
-  transform(code, id) {
-    if (!id.endsWith("/src/routes/__root.tsx")) return null;
-    return code.replace("const { location } = useRouter();", "const location = useLocation();");
-  },
-};
-
 const seoIntegrityFix: Plugin = {
   name: "seo-integrity-fix",
   enforce: "pre",
@@ -56,8 +38,6 @@ export default defineConfig(({ isSsrBuild }) => ({
       routesDirectory: "src/routes",
       generatedRouteTree: "src/routeTree.gen.ts",
     }),
-    reelCreditPolicy,
-    rootToolEducationFix,
     seoIntegrityFix,
     react(),
     tailwindcss(),

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 const SITE_URL = "https://www.autoseedance.site";
 
@@ -19,11 +18,11 @@ export const Route = createFileRoute("/ai-reel-generator")({
       { property: "og:description", content: "Turn an idea into a structured short-form video with AI scenes, voiceover, captions, and export." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/ai-reel-generator` },
-      { property: "og:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "AI Reel Generator — Auto Seedance" },
       { name: "twitter:description", content: "Create short-form videos from an idea with script, scenes, voiceover and captions." },
-      { name: "twitter:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-reel-generator` }],
     scripts: [
@@ -145,7 +144,6 @@ function AIReelGeneratorPage() {
           </section>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

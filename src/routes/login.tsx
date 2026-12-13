@@ -21,7 +21,7 @@ export const Route = createFileRoute("/login")({
       { property: "og:title", content: "Login — Auto Seedance" },
       { property: "og:description", content: "Sign in to access your AI generation dashboard." },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/login" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/login" }],
   }),
 });
 

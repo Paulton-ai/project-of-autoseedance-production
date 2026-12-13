@@ -20,7 +20,7 @@ export const Route = createFileRoute("/forgot-password")({
       { property: "og:title", content: "Forgot Password — Auto Seedance" },
       { property: "og:description", content: "Reset your password to regain access to your account." },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/forgot-password" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/forgot-password" }],
   }),
 });
 

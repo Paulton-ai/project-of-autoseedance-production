@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PortableBody } from "@/components/blog/PortableBody";
 import { BlogArticleLeftSidebar, BlogArticleRightSidebar } from "@/components/blog/BlogArticleSidebar";
 import {
@@ -14,6 +13,7 @@ import {
   type PostListItem,
 } from "@/lib/sanity";
 import { Twitter, Link2, MessageCircle, Check, User, Calendar, Clock } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const SITE_URL = "https://www.autoseedance.site";
 
@@ -122,6 +122,20 @@ function PostPage() {
   const relatedPosts = initialRelatedPosts as PostListItem[];
   const [progress, setProgress] = useState(0);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const storageKey = `auto-seedance-blog-viewed:${slug}`;
+    try {
+      if (window.sessionStorage.getItem(storageKey)) return;
+      window.sessionStorage.setItem(storageKey, "1");
+    } catch { /* session storage may be unavailable */ }
+    void supabase.rpc("record_blog_post_view", { p_slug: slug }).then(({ error }) => {
+      if (error) {
+        try { window.sessionStorage.removeItem(storageKey); } catch { /* noop */ }
+      }
+    });
+  }, [slug]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -281,7 +295,6 @@ function PostPage() {
           <BlogArticleRightSidebar relatedPosts={relatedPosts} />
         </div>
       </main>
-      <Footer />
     </div>
   );
 }
