@@ -188,8 +188,8 @@ export function ReelStudioSeoContent() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: Lightbulb, title: "Core idea and niche", text: "Start with a prompt and select a niche such as Educational, Documentary, Real Stories, Finance, Sports, Product/Ad, Tech, Food, or Travel." },
-            { icon: Clapperboard, title: "23 visual styles", text: "Choose from 2D and 3D Animation, Anime/Ghibli, Claymation, Pixel Art, Comic Book, Cinematic Realistic, Noir, UGC Style, Cyberpunk, Fantasy/Epic, and more." },
+            { icon: Lightbulb, title: "Core idea and 12 niches", text: "Start with a prompt and choose Educational, Documentary, Real Stories, Entertainment, Finance, Sports, Cartoon/Kids, Motivational, Product/Ad, Tech, Food, or Travel." },
+            { icon: Clapperboard, title: "23 visual styles", text: "Choose 2D Animation, 3D Animation, Anime / Ghibli, Cutout Animation, Claymation, Chibi/Cartoon, Pixel Art / 8-bit, Comic Book, Origami/Paper Craft, Isometric, Cinematic Realistic, Noir, Nature/Documentary, Retro/VHS, Vintage Film, UGC Style, Cyberpunk, Neon/Synthwave, Watercolor/Illustration, Minimalist Flat, Fantasy/Epic, Horror/Dark, or Sketch/Hand-drawn." },
             { icon: Film, title: "Portrait and landscape", text: "Select 9:16 for vertical short-form placements or 16:9 for landscape video layouts." },
             { icon: Sparkles, title: "AI video model choices", text: "The model selector currently lists Wan 2.5/2.6, Kling 1.6/2.6, Veo 3, and Seedance 2.0. Model behavior and availability can vary." },
             { icon: BadgeCheck, title: "Budget or Premium quality", text: "Choose the quality mode that fits your project. Review the credit estimate before starting generation." },
