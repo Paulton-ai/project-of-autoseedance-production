@@ -7,13 +7,13 @@ import {
 const sampleReels = [
   {
     number: "01",
-    title: "The Fall of the Roman Empire",
+    title: "Ancient Rome: A History Hook",
     type: "Historical documentary",
     niche: "Documentary",
     style: "Cinematic Realistic",
     duration: "10-second concept",
-    description: "A dramatic history opener built around ancient Roman architecture, atmospheric pacing, and a concise narration hook.",
-    poster: "https://images.pexels.com/videos/32460335/colosseo-32460335.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=900",
+    description: "A dramatic history opener built around ancient amphitheater architecture, atmospheric pacing, and a concise narration hook about the fall of Rome.",
+    poster: "https://images.pexels.com/videos/30414468/4k-aerial-aerial-by-drone-aerial-photography-ancient-architecture-30414468.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=900",
     source: "https://www.pexels.com/video/drone-view-of-ancient-roman-amphitheater-ruins-30768967/",
     creator: "Samir Smier",
   },
