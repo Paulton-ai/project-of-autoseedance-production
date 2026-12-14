@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowRight, AudioLines, BadgeCheck, Captions, Check, Clapperboard,
-  Film, Image as ImageIcon, Lightbulb, Mic2, Music2, Play, ShieldCheck,
-  Sparkles, Wand2, Zap,
+  ArrowRight, BadgeCheck, Captions, Check, Clapperboard,
+  Film, Image as ImageIcon, Lightbulb, Mic2, Music2, Play, Sparkles,
 } from "lucide-react";
 
 const sampleReels = [
@@ -26,7 +25,7 @@ const sampleReels = [
     style: "UGC Style",
     duration: "10-second concept",
     description: "A creator-friendly product angle showing the headphones in everyday use, with room for a clear benefit and a short call to action.",
-    poster: "https://images.pexels.com/videos/8551818/pexels-photo-8551818.jpeg?auto=compress&dpr=1&h=750&w=900",
+    poster: "https://images.pexels.com/videos/8551814/pexels-photo-8551814.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=900",
     source: "https://www.pexels.com/video/a-woman-wearing-wireless-headphones-8551818/",
     creator: "Liliana Drew",
   },
