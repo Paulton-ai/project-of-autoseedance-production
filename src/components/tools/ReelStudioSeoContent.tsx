@@ -264,6 +264,7 @@ export function ReelStudioSeoContent() {
             ["Captions and framing", "Check spelling, timing, safe areas, crop, and mobile readability."],
           ].map(([title, text]) => <div key={title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p></div>)}
         </div>
+        <p className="mt-5 text-sm leading-7 text-muted-foreground">For Instagram and Facebook placements, check the final 9:16 crop, keep important text inside platform-safe areas, and make sure the audio supports the story. <a href="https://www.facebook.com/business/learn/lessons/create-fb-ig-reels" target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-4">Meta's Reels creative guidance</a> recommends content that grabs attention, maintains interest, and rewards the viewer.</p>
       </section>
 
       <section>
