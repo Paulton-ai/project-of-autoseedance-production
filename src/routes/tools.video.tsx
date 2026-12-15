@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ToolNavbar } from "@/components/tools/ToolNavbar";
+import { VideoGeneratorSeoContent } from "@/components/tools/VideoGeneratorSeoContent";
 import { AuthGateDialog } from "@/components/tools/AuthGateDialog";
 import { InsufficientCreditsDialog } from "@/components/tools/InsufficientCreditsDialog";
 import { Card } from "@/components/ui/card";
@@ -14,82 +15,50 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { toast } from "sonner";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
-import { Video, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Image as ImageIcon, Music, ArrowLeft, Circle as HelpCircle, CircleCheck as CheckCircle, CircleAlert as AlertCircle } from "lucide-react";
+import { Video, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Image as ImageIcon, Music, ArrowLeft, CircleCheck as CheckCircle, CircleAlert as AlertCircle } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/tools/video")({
   component: VideoToolPage,
   head: () => ({
     meta: [
-      { title: "Free AI Video Generator — Create AI Videos Online | Auto Seedance" },
-      { name: "description", content: "Generate cinematic AI videos for free with Auto Seedance. Text to video AI generator with 720p-1080p resolution, AI-generated audio, and multiple aspect ratios. 30 credits per video. Start with 30 free credits." },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
-      { property: "og:title", content: "Free AI Video Generator — Create AI Videos Online" },
-      { property: "og:description", content: "Generate cinematic AI videos for free. 720p-1080p with AI audio. 30 credits per video." },
+      { title: "AI Video Generator & Text to Video Online | Auto Seedance" },
+      { name: "description", content: "Create AI videos from text prompts and reference media with Auto Seedance. Choose 1–10 second clips, 720p or 1080p resolution, three aspect ratios, and optional generated audio." },
+      { name: "keywords", content: "AI video generator, text to video AI, AI video maker, generate video from text, AI video creation, image to video, AI video prompts" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" },
+      { property: "og:site_name", content: "Auto Seedance" },
+      { property: "og:title", content: "AI Video Generator & Text to Video Online | Auto Seedance" },
+      { property: "og:description", content: "Create short AI videos from text prompts and reference media with flexible duration, resolution, aspect ratio, and optional audio." },
       { property: "og:url", content: "https://www.autoseedance.site/tools/video" },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
-      { property: "og:image:alt", content: "AI Video Generator - Create cinematic videos from text prompts" },
+      { property: "og:image:alt", content: "Auto Seedance AI Video Generator" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Free AI Video Generator — Auto Seedance" },
-      { name: "twitter:description", content: "Generate cinematic AI videos for free. 720p-1080p with AI audio." },
+      { name: "twitter:title", content: "AI Video Generator | Auto Seedance" },
+      { name: "twitter:description", content: "Create short AI videos from text prompts and reference media." },
       { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.autoseedance.site/tools/video" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "AI Video Generation",
-          description: "Create cinematic AI videos from text prompts with 720p-1080p resolution and AI-generated audio.",
-          url: "https://www.autoseedance.site/tools/video",
-          provider: { "@type": "Organization", name: "Auto Seedance" },
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "Auto Seedance Video Generator",
-          applicationCategory: "VideoApplication",
-          description: "AI-powered video generation tool for creating cinematic content from text descriptions.",
-          operatingSystem: "Web Browser",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
-            { "@type": "ListItem", position: 2, name: "Video Generator", item: "https://www.autoseedance.site/tools/video" },
-          ],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "How does the AI video generator work?", acceptedAnswer: { "@type": "Answer", text: "Describe your video scene with a text prompt, set duration (1-10 seconds), resolution (720p HD or 1080p Full HD), and aspect ratio (16:9, 9:16 for shorts, or 1:1 square). The AI creates a cinematic video in 2-3 minutes." } },
-            { "@type": "Question", name: "Is the AI video generator free?", acceptedAnswer: { "@type": "Answer", text: "Yes, you start with 30 free credits. Each video costs 30 credits, giving you 1 free video to start. No credit card required." } },
-            { "@type": "Question", name: "Can I add audio to my AI videos?", acceptedAnswer: { "@type": "Answer", text: "Yes, we offer AI-generated background audio that automatically matches your video's mood and content. You can also upload custom audio tracks." } },
-            { "@type": "Question", name: "What video resolutions are supported?", acceptedAnswer: { "@type": "Answer", text: "We support 720p HD and 1080p Full HD resolutions. Aspect ratios include 16:9 (landscape), 9:16 (portrait/shorts), and 1:1 (square)." } },
-            { "@type": "Question", name: "Can I use reference images or videos?", acceptedAnswer: { "@type": "Answer", text: "Yes, upload up to 9 reference images, 3 reference videos, and 3 audio tracks to guide the AI in creating your video." } },
-          ],
-        }),
-      },
-    ],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebPage", "@id": "https://www.autoseedance.site/tools/video#webpage", name: "AI Video Generator", url: "https://www.autoseedance.site/tools/video", description: "Create short AI videos from text prompts and reference media.", isPartOf: { "@id": "https://www.autoseedance.site/#website" }, breadcrumb: { "@id": "https://www.autoseedance.site/tools/video#breadcrumb" } },
+          { "@type": "SoftwareApplication", name: "Auto Seedance AI Video Generator", applicationCategory: "MultimediaApplication", operatingSystem: "Web", url: "https://www.autoseedance.site/tools/video", description: "A browser-based AI video generator for short clips from text prompts and reference media.", featureList: ["Text-to-video generation", "Reference images, videos, and audio", "1 to 10 second clip duration", "720p HD and 1080p Full HD output", "16:9, 9:16, and 1:1 aspect ratios", "Optional AI-generated audio"] },
+          { "@type": "BreadcrumbList", "@id": "https://www.autoseedance.site/tools/video#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" }, { "@type": "ListItem", position: 2, name: "AI Video Generator", item: "https://www.autoseedance.site/tools/video" }] },
+          { "@type": "FAQPage", mainEntity: [
+            { "@type": "Question", name: "What is an AI video generator?", acceptedAnswer: { "@type": "Answer", text: "An AI video generator creates moving footage from a written prompt and, where supported, reference images, videos, or audio." } },
+            { "@type": "Question", name: "How long can a generated video be?", acceptedAnswer: { "@type": "Answer", text: "The current duration control supports short clips from 1 to 10 seconds." } },
+            { "@type": "Question", name: "Which video resolutions are available?", acceptedAnswer: { "@type": "Answer", text: "The interface offers 720p HD and 1080p Full HD output." } },
+            { "@type": "Question", name: "Which aspect ratios can I choose?", acceptedAnswer: { "@type": "Answer", text: "Choose 16:9 landscape, 9:16 portrait, or 1:1 square." } },
+            { "@type": "Question", name: "How many credits does a video cost?", acceptedAnswer: { "@type": "Answer", text: "The current interface displays a 30-credit estimate per video. Check the displayed estimate and your wallet balance before starting generation." } }
+          ]}
+        ]
+      })
+    }],
   }),
 });
 
@@ -578,47 +547,6 @@ function VideoToolPage() {
           </div>
         )}
 
-        <div className="mt-10">
-          <Card className="glass border-0 p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <HelpCircle className="size-5 text-primary" />
-              <h2 className="font-display text-xl font-semibold">Frequently Asked Questions</h2>
-            </div>
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="q1">
-                <AccordionTrigger>How does the AI video generator work?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Describe your video scene with a text prompt, set duration (1-10 seconds), resolution (720p HD or 1080p Full HD), and aspect ratio (16:9, 9:16 for shorts, or 1:1 square). The AI creates a cinematic video in 2-3 minutes.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q2">
-                <AccordionTrigger>Is the AI video generator free?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Yes, you start with 30 free credits. Each video costs 30 credits, giving you 1 free video to create. No credit card required.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q3">
-                <AccordionTrigger>Can I add audio to my AI videos?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Yes, AI-generated background audio automatically matches your video's mood. Toggle "Generate Audio" before generating, or upload custom audio tracks in reference mode.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q4">
-                <AccordionTrigger>What video resolutions are supported?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  720p HD and 1080p Full HD. Aspect ratios: 16:9 (landscape), 9:16 (portrait for TikTok/Reels), and 1:1 (square for Instagram).
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="q5">
-                <AccordionTrigger>Can I use reference images or videos?</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  Yes, upload up to 9 reference images, 3 reference videos, and 3 audio tracks. Use [image1], [video1], or [audio1] in your prompt to reference specific uploads.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </Card>
-        </div>
-
         {/* Your Videos grid */}
         <div className="mt-10">
           <h2 className="font-display text-xl font-semibold">Your Videos</h2>
@@ -671,6 +599,7 @@ function VideoToolPage() {
               ))}
             </div>
           )}
+      <VideoGeneratorSeoContent />
         </div>
       </div>
     </div>
