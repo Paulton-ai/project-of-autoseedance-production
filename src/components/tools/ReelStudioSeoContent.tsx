@@ -291,7 +291,7 @@ export function ReelStudioSeoContent() {
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Link to="/tools/image" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Image Generator <ArrowRight className="size-4 text-primary" /></Link>
           <Link to="/ai-video-generator" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/tools/ai-auto-captions-generator" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Auto Captions <ArrowRight className="size-4 text-primary" /></Link>
+          <Link to="/tools/video" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator Tool <ArrowRight className="size-4 text-primary" /></Link>
           <Link to="/blog" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">Creator Guides & Blogs <ArrowRight className="size-4 text-primary" /></Link>
         </div>
       </section>
