@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ToolNavbar } from "@/components/tools/ToolNavbar";
 import { VideoGeneratorSeoContent } from "@/components/tools/VideoGeneratorSeoContent";
+import { fetchAllPosts } from "@/lib/sanity";
 import { AuthGateDialog } from "@/components/tools/AuthGateDialog";
 import { InsufficientCreditsDialog } from "@/components/tools/InsufficientCreditsDialog";
 import { Card } from "@/components/ui/card";
@@ -21,6 +22,7 @@ import { Video, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Image a
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/tools/video")({
+  loader: async () => ({ blogPosts: await fetchAllPosts() }),
   component: VideoToolPage,
   head: () => ({
     meta: [
@@ -164,6 +166,7 @@ function QueueItemCard({
 }
 
 function VideoToolPage() {
+  const { blogPosts } = Route.useLoaderData();
   const navigate = useNavigate();
   const [userId, setUserId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -599,7 +602,7 @@ function VideoToolPage() {
               ))}
             </div>
           )}
-      <VideoGeneratorSeoContent />
+      <VideoGeneratorSeoContent initialPosts={blogPosts} />
         </div>
       </div>
     </div>
