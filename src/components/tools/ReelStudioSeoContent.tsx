@@ -2,8 +2,12 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight, BadgeCheck, Captions, Check, Clapperboard,
-  Film, Image as ImageIcon, Lightbulb, Mic2, Music2, Play, Sparkles,
+  Film, Image as ImageIcon, Lightbulb, Mic2, Music2, Play, Sparkles, Video,
 } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import type { PostListItem } from "@/lib/sanity";
+import { urlFor } from "@/lib/sanity";
 
 const sampleReels = [
   {
@@ -107,7 +111,7 @@ const faqs = [
   },
 ];
 
-export function ReelStudioSeoContent() {
+export function ReelStudioSeoContent({ latestPosts }: { latestPosts: PostListItem[] }) {
   return (
     <article className="mx-auto mt-20 max-w-6xl space-y-20 px-4 pb-20">
       <section className="mx-auto max-w-4xl text-center">
@@ -271,29 +275,72 @@ export function ReelStudioSeoContent() {
         <div className="mb-7 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Frequently asked questions</p>
           <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Reel Generator FAQs</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">Quick answers about creating, customizing, and exporting short-form videos with Reel Studio.</p>
         </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group rounded-xl border border-border bg-card p-5">
-              <summary className="cursor-pointer list-none pr-6 font-semibold marker:hidden">{faq.question}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p>
+        <div className="divide-y divide-border rounded-2xl border border-border bg-card px-5">
+          {faqs.map((faq, index) => (
+            <details key={faq.question} className="group py-4" open={index === 0}>
+              <summary className="cursor-pointer list-none pr-8 font-medium marker:hidden">
+                <span className="flex items-center justify-between gap-4">{faq.question}<span className="text-primary transition-transform group-open:rotate-45">+</span></span>
+              </summary>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{faq.answer}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-border bg-muted/30 p-7 md:p-10">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore more creator tools</p>
-          <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">Build more of your content workflow with Auto Seedance</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">Use the right tool for each asset in your publishing workflow, from video concepts to supporting visuals and captions.</p>
+      <section>
+        <div className="mb-7 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore Auto Seedance</p>
+          <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">More AI tools for your content workflow</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">Create the visuals, videos, and supporting assets you need for your next project.</p>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Link to="/tools/image" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Image Generator <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/ai-video-generator" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/tools/video" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator Tool <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/blog" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">Creator Guides & Blogs <ArrowRight className="size-4 text-primary" /></Link>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Card className="flex flex-col border-border bg-card p-6">
+            <ImageIcon className="size-6 text-primary" />
+            <h3 className="mt-4 font-display text-lg font-semibold">AI Image Generator</h3>
+            <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">Create original images, thumbnails, product visuals, and creative concepts from text prompts or reference images.</p>
+            <Button asChild variant="outline" className="mt-5 w-fit"><Link to="/tools/image">Explore image generator <ArrowRight className="ml-2 size-4" /></Link></Button>
+          </Card>
+          <Card className="flex flex-col border-border bg-card p-6">
+            <Video className="size-6 text-primary" />
+            <h3 className="mt-4 font-display text-lg font-semibold">AI Video Generator</h3>
+            <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">Generate video clips from creative prompts and build visual scenes for your projects.</p>
+            <Button asChild variant="outline" className="mt-5 w-fit"><Link to="/tools/video">Explore video generator <ArrowRight className="ml-2 size-4" /></Link></Button>
+          </Card>
         </div>
+      </section>
+
+      <section>
+        <div className="mb-7 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Latest from the Auto Seedance blog</p>
+          <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">More guides for AI creators</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">Explore tutorials, creative ideas, and updates to help plan your next video.</p>
+        </div>
+        {latestPosts.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-3">
+            {latestPosts.slice(0, 3).map((post) => (
+              <Card key={post._id} className="overflow-hidden border-border bg-card">
+                <Link to="/blog/$slug" params={{ slug: post.slug.current }} className="block">
+                  {post.mainImage ? <img src={urlFor(post.mainImage).width(640).height(400).fit("crop").url()} alt={post.mainImage.alt || post.title} loading="lazy" width="640" height="400" className="aspect-[8/5] w-full object-cover" /> : <div className="flex aspect-[8/5] items-center justify-center bg-muted"><ImageIcon className="size-8 text-muted-foreground" /></div>}
+                  <div className="p-5">
+                    <p className="text-xs text-muted-foreground">{new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
+                    <h3 className="mt-2 font-semibold leading-snug">{post.title}</h3>
+                    {post.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{post.excerpt}</p>}
+                  </div>
+                </Link>
+              </Card>
+            ))}
+          </div>
+        ) : <p className="text-sm text-muted-foreground">Recent articles will appear here when published.</p>}
+        <Button asChild variant="outline" className="mt-6"><Link to="/blog">Read all posts <ArrowRight className="ml-2 size-4" /></Link></Button>
+      </section>
+
+      <section className="rounded-3xl border border-border bg-card p-7 text-center md:p-10">
+        <Lightbulb className="mx-auto size-7 text-primary" />
+        <h2 className="mt-3 font-display text-2xl md:text-3xl font-bold">Ready to create your next reel?</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">Choose your style, write a clear idea, and start building your next short-form video.</p>
+        <Button asChild className="mt-6 btn-gradient text-white border-0"><a href="#top">Start creating <ArrowRight className="ml-2 size-4" /></a></Button>
       </section>
     </article>
   );
