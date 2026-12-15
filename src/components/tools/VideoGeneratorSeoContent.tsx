@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Clapperboard, Film, Image as ImageIcon, Music2, Play, Sparkles, Video } from "lucide-react";
 
