@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 
 const SITE_URL = "https://www.autoseedance.site";
 
@@ -19,11 +18,11 @@ export const Route = createFileRoute("/ai-image-generator")({
       { property: "og:description", content: "Generate visual assets from text prompts with style controls, reference images, and multiple output options." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${SITE_URL}/ai-image-generator` },
-      { property: "og:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "AI Image Generator — Auto Seedance" },
       { name: "twitter:description", content: "Create AI images from text prompts with practical style and reference controls." },
-      { name: "twitter:image", content: `${SITE_URL}/web-app-manifest-512x512.png` },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-image-generator` }],
     scripts: [
@@ -151,7 +150,6 @@ function AIImageGeneratorPage() {
           </section>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

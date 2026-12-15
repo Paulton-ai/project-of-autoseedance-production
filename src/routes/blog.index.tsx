@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PostCard } from "@/components/blog/PostCard";
 import { fetchAllPosts } from "@/lib/sanity";
 import { Sparkles } from "lucide-react";
 
-const SITE_URL = "https://autoseedance.site";
+const SITE_URL = "https://www.autoseedance.site";
 const BLOG_URL = `${SITE_URL}/blog`;
 
 export const Route = createFileRoute("/blog/")({
@@ -199,7 +198,6 @@ function BlogIndex() {
           </section>
         )}
       </main>
-      <Footer />
     </div>
   );
 }

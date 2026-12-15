@@ -22,7 +22,7 @@ export const Route = createFileRoute("/signup")({
       { property: "og:title", content: "Sign Up — Auto Seedance" },
       { property: "og:description", content: "Create your free account and start generating AI images and videos." },
     ],
-    links: [{ rel: "canonical", href: "https://autoseedance.site/signup" }],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/signup" }],
   }),
 });
 

@@ -63,11 +63,19 @@ async function main() {
     const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || "";
     const description = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)?.[1] || "";
     const h1s = count(html, /<h1\b/gi);
+    const footers = count(html, /<footer\b/gi);
     const textLength = visibleText(html).length;
     const isNoindex = /(^|[,\s])noindex([,\s]|$)/i.test(robots);
 
     renderedRoutes.add(route);
-    if (isNoindex) continue;
+    if (footers > 1) failures.push(`${route}: ${footers} <footer> elements found (duplicate footer)`);
+
+    if (isNoindex) {
+      if (html.includes("adsbygoogle.js") || html.includes("ca-pub-2817573116229045")) {
+        failures.push(`${route}: AdSense script must not be injected on noindex route`);
+      }
+      continue;
+    }
 
     if (!title) failures.push(`${route}: missing <title>`);
     if (!description) failures.push(`${route}: missing meta description`);
@@ -79,7 +87,23 @@ async function main() {
     if (html.includes("AggregateRating")) failures.push(`${route}: AggregateRating structured data remains in prerendered HTML`);
     if (html.includes("50 free credits") || html.includes("50 Free Credits") || html.includes("50 credits")) warnings.push(`${route}: stale 50-credit wording remains; update the source article/content in Sanity`);
     if (html.includes("https://autoseedance.site")) failures.push(`${route}: non-www canonical/metadata URL remains in prerendered HTML`);
-    if (html.includes("/og-image.png")) failures.push(`${route}: missing/legacy /og-image.png reference remains in prerendered HTML`);
+    if (html.includes("/blog/why-ai-character-consistency-is-broken") || html.includes("/tools/ai-auto-captions-generator") || html.includes("/blog/chatgpt-sketch-feature-drawing-to-ai-image-gpt-image-2-5")) {
+      failures.push(`${route}: broken internal link remains in prerendered HTML`);
+    }
+  }
+
+  for (const assetName of ["og-image.png", "android-chrome-512x512.png", "ads.txt", "robots.txt", "sitemap.xml"]) {
+    try {
+      await fs.access(path.join(DIST, assetName));
+    } catch {
+      failures.push(`dist/${assetName} is missing`);
+    }
+  }
+
+  const notFoundHtml = await fs.readFile(path.join(DIST, "404.html"), "utf8").catch(() => "");
+  if (!notFoundHtml) failures.push("dist/404.html is missing");
+  else if (notFoundHtml.includes("adsbygoogle.js") || notFoundHtml.includes("ca-pub-2817573116229045")) {
+    failures.push("404.html: AdSense script must not be present on 404 error page");
   }
 
   for (const url of sitemapUrls) {

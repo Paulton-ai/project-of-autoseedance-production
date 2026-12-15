@@ -249,7 +249,6 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEO> = {
     ogType: "website",
     breadcrumbs: [
       { name: "Home", url: "/" },
-      { name: "Tools", url: "/tools" },
       { name: "Image Generator", url: "/tools/image" },
     ],
     faqSchema: [
@@ -268,7 +267,6 @@ export const PAGE_SEO_CONFIG: Record<string, PageSEO> = {
     ogType: "website",
     breadcrumbs: [
       { name: "Home", url: "/" },
-      { name: "Tools", url: "/tools" },
       { name: "Video Generator", url: "/tools/video" },
     ],
     faqSchema: [

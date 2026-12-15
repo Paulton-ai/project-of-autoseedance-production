@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { PortableBody } from "@/components/blog/PortableBody";
 import { BlogArticleLeftSidebar, BlogArticleRightSidebar } from "@/components/blog/BlogArticleSidebar";
 import {
@@ -296,7 +295,6 @@ function PostPage() {
           <BlogArticleRightSidebar relatedPosts={relatedPosts} />
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

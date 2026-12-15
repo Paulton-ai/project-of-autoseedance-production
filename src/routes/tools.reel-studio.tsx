@@ -101,6 +101,47 @@ export const Route = createFileRoute("/tools/reel-studio")({
           ],
         }),
       },
+
+      { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" },
+      { property: "og:site_name", content: "Auto Seedance" },
+      { property: "og:title", content: "AI Reel Studio — Generate Short Videos with Voiceover" },
+      { property: "og:description", content: "Turn an idea into a short-form video with scenes, voiceover, captions, and export." },
+      { property: "og:url", content: "https://www.autoseedance.site/tools/reel-studio" },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
+      { property: "og:image:alt", content: "Auto Seedance AI Reel Studio" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "AI Reel Studio — Auto Seedance" },
+      { name: "twitter:description", content: "Create short-form videos with AI scenes, voiceover and captions." },
+      { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
+    ],
+    links: [{ rel: "canonical", href: "https://www.autoseedance.site/tools/reel-studio" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Auto Seedance AI Reel Studio",
+          applicationCategory: "MultimediaApplication",
+          operatingSystem: "Web Browser",
+          url: "https://www.autoseedance.site/tools/reel-studio",
+          description: "Create short-form videos from an idea using AI-generated scenes, voiceover and captions.",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
+            { "@type": "ListItem", position: 2, name: "Reel Studio", item: "https://www.autoseedance.site/tools/reel-studio" },
+          ],
+        }),
+      },
+
     ],
   }),
 });

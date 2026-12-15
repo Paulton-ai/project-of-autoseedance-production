@@ -93,6 +93,54 @@ const STYLES = [
 ];
 
 const CREDITS_PER_IMAGE = 5;
+
+/* GPT_IMAGE_25_BUILD_INTEGRATION */
+const IMAGE_MODEL_OPTIONS = [
+  {
+    id: "seedream-4.5",
+    label: "Seedream 4.5",
+    description: "Existing Auto Seedance image model",
+    credits: 5,
+    supportsReferenceImages: true,
+    sizes: ["auto_2K", "auto_4K", "square_hd", "landscape_4_3", "portrait_4_3"],
+    quality: ["auto"],
+  },
+  {
+    id: "gpt-image-2.5-flare",
+    label: "GPT Image 2.5 Flare",
+    description: "Fast, high-quality generation",
+    credits: 6,
+    supportsReferenceImages: false,
+    sizes: ["auto", "square", "square_hd", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+    quality: ["auto", "low", "medium", "high"],
+  },
+  {
+    id: "gpt-image-2.5-sunburst",
+    label: "GPT Image 2.5 Sunburst",
+    description: "Higher detail and precision",
+    credits: 10,
+    supportsReferenceImages: false,
+    sizes: ["auto", "square", "square_hd", "portrait_4_3", "portrait_16_9", "landscape_4_3", "landscape_16_9"],
+    quality: ["auto", "low", "medium", "high"],
+  },
+] as const;
+
+const GPT_IMAGE_25_IDS = new Set(["gpt-image-2.5-flare", "gpt-image-2.5-sunburst"]);
+const GPT_IMAGE_25_SIZES = [
+  { value: "auto", label: "Auto" },
+  { value: "square_hd", label: "Square HD" },
+  { value: "square", label: "Square" },
+  { value: "portrait_4_3", label: "Portrait 4:3" },
+  { value: "portrait_16_9", label: "Portrait 16:9" },
+  { value: "landscape_4_3", label: "Landscape 4:3" },
+  { value: "landscape_16_9", label: "Landscape 16:9" },
+];
+const GPT_IMAGE_25_QUALITY = [
+  { value: "auto", label: "Auto" },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+];
 const MAX_PROMPT_LENGTH = 4000;
 type Generation = Tables<"generations">;
 
@@ -200,6 +248,8 @@ function ImageToolPage() {
   const [prompt, setPrompt] = useState("");
   const [selectedSize, setSelectedSize] = useState("auto_2K");
   const [selectedStyle, setSelectedStyle] = useState("realistic");
+  const [selectedModel, setSelectedModel] = useState("seedream-4.5");
+  const [selectedQuality, setSelectedQuality] = useState("auto");
   const [referenceImages, setReferenceImages] = useState<string[]>([]);
   const [urlInput, setUrlInput] = useState("");
   const [queue, setQueue] = useState<QueueItem[]>([]);
@@ -274,9 +324,16 @@ function ImageToolPage() {
     if (!prompt.trim()) { toast.error("Please enter a prompt"); return; }
     if (!userId) { setAuthGateOpen(true); return; }
 
+    const selectedModelDef = IMAGE_MODEL_OPTIONS.find((model) => model.id === selectedModel) || IMAGE_MODEL_OPTIONS[0];
+    const creditsRequired = selectedModelDef.credits;
+    if (activeTab === "reference" && !selectedModelDef.supportsReferenceImages) {
+      toast.error("GPT Image 2.5 is Text to Image only here. Select Seedream 4.5 for reference images.");
+      return;
+    }
+
     if (!isAdmin) {
       const { data: wallet } = await supabase.from("credit_wallets").select("balance").eq("user_id", userId).maybeSingle();
-      if (wallet && wallet.balance < CREDITS_PER_IMAGE) {
+      if (wallet && wallet.balance < creditsRequired) {
         setCreditsDialog({ open: true, balance: wallet.balance });
         return;
       }
@@ -287,6 +344,8 @@ function ImageToolPage() {
     const capturedStyle = selectedStyle;
     const capturedSize = selectedSize;
     const capturedTab = activeTab;
+    const capturedModel = selectedModel;
+    const capturedQuality = selectedQuality;
     const capturedRefImages = capturedTab === "reference" ? [...referenceImages] : [];
 
     const newItem: QueueItem = {
@@ -300,23 +359,20 @@ function ImageToolPage() {
       resultUrls: [],
     };
     setQueue((prev) => [newItem, ...prev]);
+    let generationId: string | null = null;
 
     // Run async in background — don't await
     (async () => {
       try {
-        if (!isAdmin) {
-          const { data, error: creditError } = await supabase.rpc("consume_credits", { _tool: "image", _amount: CREDITS_PER_IMAGE });
-          const d = data as { success?: boolean; error?: string } | null;
-          if (creditError || !d?.success) throw new Error(d?.error || creditError?.message || "Failed to deduct credits");
-        }
-
         updateQueueItem(itemId, { status: "generating", startTime: Date.now() });
 
         const { data, error } = await supabase.functions.invoke("generate-image", {
           body: {
             prompt: capturedPrompt,
-            image_size: capturedSize || "auto_2K",
+            image_size: capturedSize || (capturedModel === "seedream-4.5" ? "auto_2K" : "auto"),
             style: capturedStyle || "realistic",
+            quality: capturedQuality,
+            model: capturedModel,
             num_images: 1,
             reference_images: capturedRefImages,
           },
@@ -324,7 +380,8 @@ function ImageToolPage() {
         if (error) throw new Error(error.message);
         if (data?.error) throw new Error(data.error);
 
-        const { status_url, response_url } = data;
+        const { status_url, response_url, generation_id } = data;
+        generationId = generation_id || null;
         let pollCount = 0;
 
         const intervalId = setInterval(async () => {
@@ -335,11 +392,14 @@ function ImageToolPage() {
             clearInterval(intervalId);
             intervalsRef.current.delete(itemId);
             updateQueueItem(itemId, { status: "failed", error: "Generation timed out" });
+            if (generationId && !isAdmin) {
+              await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+            }
             return;
           }
           try {
             const { data: pollData, error: pollError } = await supabase.functions.invoke("poll-generation", {
-              body: { status_url, response_url },
+              body: { status_url, response_url, generation_id: generationId },
             });
             if (pollError) return;
 
@@ -349,11 +409,15 @@ function ImageToolPage() {
               updateQueueItem(itemId, { status: "done", progress: 100, resultUrls: pollData.image_urls });
 
               const primaryUrl = pollData.image_urls[0];
-              await supabase.from("generations").insert({
-                user_id: userId, tool_type: "image", prompt: capturedPrompt,
-                settings: { image_size: capturedSize, style: capturedStyle, has_reference_images: capturedRefImages.length > 0 },
-                status: "done", result_url: primaryUrl, thumbnail_url: primaryUrl, credits_used: CREDITS_PER_IMAGE,
-              });
+              if (generationId && userId) {
+                await supabase.from("generations").update({
+                  status: "done",
+                  result_url: primaryUrl,
+                  thumbnail_url: primaryUrl,
+                  error: null,
+                  updated_at: new Date().toISOString(),
+                }).eq("id", generationId).eq("user_id", userId);
+              }
               if (userId) fetchGenerations(userId);
             }
 
@@ -361,6 +425,12 @@ function ImageToolPage() {
               clearInterval(intervalId);
               intervalsRef.current.delete(itemId);
               updateQueueItem(itemId, { status: "failed", error: pollData?.error || "Generation failed" });
+              if (generationId && !isAdmin) {
+                await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+              }
+              if (generationId) {
+                await supabase.from("generations").update({ status: "failed", error: pollData?.error || "Generation failed", updated_at: new Date().toISOString() }).eq("id", generationId).eq("user_id", userId);
+              }
             }
           } catch {
             // poll error — retry next tick
@@ -369,6 +439,12 @@ function ImageToolPage() {
 
         intervalsRef.current.set(itemId, intervalId);
       } catch (e: unknown) {
+        if (generationId && !isAdmin) {
+          await supabase.functions.invoke("refund-generation", { body: { generation_id: generationId } }).catch(() => {});
+        }
+        if (generationId) {
+          await supabase.from("generations").update({ status: "failed", error: e instanceof Error ? e.message : "Generation failed", updated_at: new Date().toISOString() }).eq("id", generationId).eq("user_id", userId);
+        }
         updateQueueItem(itemId, { status: "failed", error: e instanceof Error ? e.message : "Generation failed" });
       }
     })();
@@ -386,11 +462,14 @@ function ImageToolPage() {
 
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "Tools", url: "/tools" },
     { name: "Image Generator", url: "/tools/image" },
   ];
 
   const activeQueueItems = queue.filter((i) => i.status !== "done" || i.resultUrls.length > 0);
+  const selectedModelDef = IMAGE_MODEL_OPTIONS.find((model) => model.id === selectedModel) || IMAGE_MODEL_OPTIONS[0];
+  const creditsRequired = selectedModelDef.credits;
+  const isGptImage25 = GPT_IMAGE_25_IDS.has(selectedModel);
+  const displayedImageSizes = isGptImage25 ? GPT_IMAGE_25_SIZES : IMAGE_SIZES;
 
   return (
     <div id="top" className="min-h-screen bg-background pt-14">
@@ -403,7 +482,7 @@ function ImageToolPage() {
       <InsufficientCreditsDialog
         open={creditsDialog.open}
         onOpenChange={(open) => setCreditsDialog((s) => ({ ...s, open }))}
-        required={CREDITS_PER_IMAGE}
+        required={creditsRequired}
         balance={creditsDialog.balance}
       />
       <ToolNavbar title="Image Generation" />
@@ -416,7 +495,7 @@ function ImageToolPage() {
             <h1 className="font-display text-3xl font-bold">AI Image Generator with GPT Image 2.5 and Seedream 4.5</h1>
             <p className="text-muted-foreground text-sm">Create stunning AI images from text prompts</p>
           </div>
-          <Badge variant="outline" className="ml-auto">{CREDITS_PER_IMAGE} credits</Badge>
+          <Badge variant="outline" className="ml-auto">{creditsRequired} credits</Badge>
         </div>
 
         <Card className="glass border-0 p-6">
@@ -427,6 +506,40 @@ function ImageToolPage() {
             </TabsList>
 
             <TabsContent value="text" className="space-y-4">
+              <div className="mb-4">
+                <div className="flex items-center justify-between mb-2">
+                  <Label>Model</Label>
+                  <Badge variant="outline">{creditsRequired} credits</Badge>
+                </div>
+                <Select
+                  value={selectedModel}
+                  onValueChange={(value) => {
+                    setSelectedModel(value);
+                    const nextIsGpt = GPT_IMAGE_25_IDS.has(value);
+                    setSelectedQuality("auto");
+                    setSelectedSize(nextIsGpt ? "auto" : "auto_2K");
+                  }}
+                >
+                  <SelectTrigger className="bg-muted/50 border-border w-full">
+                    <div className="flex min-w-0 w-full items-center gap-3 pr-2">
+                      <span className="shrink-0 font-medium">{selectedModelDef.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-left text-xs text-muted-foreground">{selectedModelDef.description}</span>
+                      <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{creditsRequired} credits</span>
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="min-w-[320px]">
+                    {IMAGE_MODEL_OPTIONS.map((model) => (
+                      <SelectItem key={model.id} value={model.id}>
+                        <div className="flex w-full min-w-0 items-center gap-3 pr-2">
+                          <span className="shrink-0 font-medium">{model.label}</span>
+                          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{model.description}</span>
+                          <span className="shrink-0 text-[11px] text-muted-foreground">{model.credits} credits</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <div>
                 <div className="flex justify-between items-center">
                   <Label>Prompt</Label>
@@ -434,12 +547,12 @@ function ImageToolPage() {
                 </div>
                 <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Describe your image... e.g., 'A serene mountain lake at sunset, golden hour lighting'" rows={4} className="mt-1 bg-muted/50 border-border resize-none" maxLength={MAX_PROMPT_LENGTH} />
               </div>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 <div>
                   <Label>Image Size</Label>
                   <Select value={selectedSize} onValueChange={setSelectedSize}>
                     <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
-                    <SelectContent>{IMAGE_SIZES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
+                    <SelectContent>{displayedImageSizes.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
                 <div>
@@ -449,10 +562,58 @@ function ImageToolPage() {
                     <SelectContent>{STYLES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
+                <div>
+                  <Label>Quality</Label>
+                  {isGptImage25 ? (
+                    <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                      <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
+                      <SelectContent>{GPT_IMAGE_25_QUALITY.map((q) => <SelectItem key={q.value} value={q.value}>{q.label}</SelectItem>)}</SelectContent>
+                    </Select>
+                  ) : (
+                    <div className="mt-1 h-10 flex items-center rounded-md border border-border bg-muted/30 px-3 text-sm text-muted-foreground">Default model quality</div>
+                  )}
+                </div>
               </div>
             </TabsContent>
 
             <TabsContent value="reference" className="space-y-4">
+              <div className="mb-4">
+                <div className="flex items-center justify-between mb-2">
+                  <Label>Model</Label>
+                  <Badge variant="outline">{creditsRequired} credits</Badge>
+                </div>
+                <Select
+                  value={selectedModel}
+                  onValueChange={(value) => {
+                    setSelectedModel(value);
+                    const nextIsGpt = GPT_IMAGE_25_IDS.has(value);
+                    setSelectedQuality("auto");
+                    setSelectedSize(nextIsGpt ? "auto" : "auto_2K");
+                  }}
+                >
+                  <SelectTrigger className="bg-muted/50 border-border w-full">
+                    <div className="flex min-w-0 w-full items-center gap-3 pr-2">
+                      <span className="shrink-0 font-medium">{selectedModelDef.label}</span>
+                      <span className="min-w-0 flex-1 truncate text-left text-xs text-muted-foreground">{selectedModelDef.description}</span>
+                      <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">{creditsRequired} credits</span>
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="min-w-[320px]">
+                    {IMAGE_MODEL_OPTIONS.map((model) => (
+                      <SelectItem key={model.id} value={model.id}>
+                        <div className="flex w-full min-w-0 items-center gap-3 pr-2">
+                          <span className="shrink-0 font-medium">{model.label}</span>
+                          <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{model.description}</span>
+                          <span className="shrink-0 text-[11px] text-muted-foreground">{model.credits} credits</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {activeTab === "reference" && isGptImage25 && (
+                  <p className="mt-2 text-xs text-amber-500">GPT Image 2.5 is available in Text to Image. Select Seedream 4.5 to use reference images.</p>
+                )}
+              </div>
               <div>
                 <div className="flex justify-between items-center">
                   <Label>Prompt</Label>
@@ -486,12 +647,12 @@ function ImageToolPage() {
                   )}
                 </div>
               </div>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 <div>
                   <Label>Image Size</Label>
                   <Select value={selectedSize} onValueChange={setSelectedSize}>
                     <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
-                    <SelectContent>{IMAGE_SIZES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
+                    <SelectContent>{displayedImageSizes.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
                 <div>
@@ -501,12 +662,23 @@ function ImageToolPage() {
                     <SelectContent>{STYLES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
+                <div>
+                  <Label>Quality</Label>
+                  {isGptImage25 ? (
+                    <Select value={selectedQuality} onValueChange={setSelectedQuality}>
+                      <SelectTrigger className="mt-1 bg-muted/50 border-border"><SelectValue /></SelectTrigger>
+                      <SelectContent>{GPT_IMAGE_25_QUALITY.map((q) => <SelectItem key={q.value} value={q.value}>{q.label}</SelectItem>)}</SelectContent>
+                    </Select>
+                  ) : (
+                    <div className="mt-1 h-10 flex items-center rounded-md border border-border bg-muted/30 px-3 text-sm text-muted-foreground">Default model quality</div>
+                  )}
+                </div>
               </div>
             </TabsContent>
           </Tabs>
 
-          <Button onClick={handleGenerate} disabled={!prompt.trim()} className="mt-6 btn-gradient text-white border-0">
-            <Sparkles className="size-4 mr-2" /> Generate ({CREDITS_PER_IMAGE} credits)
+          <Button onClick={handleGenerate} disabled={!prompt.trim() || (activeTab === "reference" && isGptImage25)} className="mt-6 btn-gradient text-white border-0">
+            <Sparkles className="size-4 mr-2" /> Generate ({creditsRequired} credits)
           </Button>
         </Card>
 
