@@ -28,10 +28,11 @@ function getVideoRelatedPosts(posts: PostListItem[]) {
   return (relevant.length ? relevant : scored).slice(0, 3).map(({ post }) => post);
 }
 
-export function VideoGeneratorSeoContent() {
+export function VideoGeneratorSeoContent({ initialPosts }: { initialPosts: PostListItem[] }) {
   const { data: posts = [], isLoading, isError } = useQuery({
     queryKey: ["sanity", "posts", "video-generator-guides"],
     queryFn: fetchAllPosts,
+    initialData: initialPosts,
     staleTime: 60_000,
   });
   const videoPosts = getVideoRelatedPosts(posts);
