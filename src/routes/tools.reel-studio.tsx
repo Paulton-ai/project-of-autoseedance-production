@@ -18,28 +18,33 @@ import { useSession } from "@/lib/auth";
 import { toast } from "sonner";
 import { Film, Sparkles, Upload, X, Coins, Wand2, ArrowLeft, Loader2, Pencil, Check, Download, Link as LinkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ReelStudioSeoContent } from "@/components/tools/ReelStudioSeoContent";
 
 export const Route = createFileRoute("/tools/reel-studio")({
   component: ReelStudioPage,
   head: () => ({
     meta: [
-      { title: "AI Reel Studio — Generate Short Videos with Voiceover | Auto Seedance" },
+      { title: "AI Reel Generator & Reel Maker Online | Auto Seedance" },
       {
         name: "description",
         content:
-          "Turn any idea into a ready-to-publish short video. Pick a style, model, voiceover, captions, and get a finished 30s/60s/90s reel in minutes.",
+          "Create short videos with AI using Auto Seedance Reel Studio. Turn ideas into scripts, scenes, voiceovers, music, captions, and export-ready reels.",
+      },
+      {
+        name: "keywords",
+        content: "AI reel generator, AI reel maker, create AI reels, Instagram Reels maker, AI video maker, text to video reels, AI UGC ads, AI product video, AI documentary video",
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" },
       { property: "og:site_name", content: "Auto Seedance" },
-      { property: "og:title", content: "AI Reel Studio — Generate Short Videos with Voiceover" },
-      { property: "og:description", content: "Turn an idea into a short-form video with scenes, voiceover, captions, and export." },
-      { property: "og:url", content: "https://www.autoseedance.site/tools/reel-studio" },
       { property: "og:type", content: "website" },
+      { property: "og:title", content: "AI Reel Generator & Reel Maker Online | Auto Seedance" },
+      { property: "og:description", content: "Turn a video idea into a structured reel with AI scenes, voiceover, music, captions, and export." },
+      { property: "og:url", content: "https://www.autoseedance.site/tools/reel-studio" },
       { property: "og:image", content: "https://www.autoseedance.site/og-image.png" },
       { property: "og:image:alt", content: "Auto Seedance AI Reel Studio" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AI Reel Studio — Auto Seedance" },
-      { name: "twitter:description", content: "Create short-form videos with AI scenes, voiceover and captions." },
+      { name: "twitter:title", content: "AI Reel Generator | Auto Seedance" },
+      { name: "twitter:description", content: "Create short-form videos from ideas with AI scenes, narration, and captions." },
       { name: "twitter:image", content: "https://www.autoseedance.site/og-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://www.autoseedance.site/tools/reel-studio" }],
@@ -48,23 +53,53 @@ export const Route = createFileRoute("/tools/reel-studio")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "Auto Seedance AI Reel Studio",
-          applicationCategory: "MultimediaApplication",
-          operatingSystem: "Web Browser",
-          url: "https://www.autoseedance.site/tools/reel-studio",
-          description: "Create short-form videos from an idea using AI-generated scenes, voiceover and captions.",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
-            { "@type": "ListItem", position: 2, name: "Reel Studio", item: "https://www.autoseedance.site/tools/reel-studio" },
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://www.autoseedance.site/tools/reel-studio#webpage",
+              name: "AI Reel Generator & Reel Maker Online",
+              url: "https://www.autoseedance.site/tools/reel-studio",
+              description: "Create short-form videos from ideas with AI scenes, voiceover, music, captions, and export.",
+              isPartOf: { "@id": "https://www.autoseedance.site/#website" },
+              breadcrumb: { "@id": "https://www.autoseedance.site/tools/reel-studio#breadcrumb" },
+            },
+            {
+              "@type": "SoftwareApplication",
+              name: "Auto Seedance AI Reel Studio",
+              applicationCategory: "MultimediaApplication",
+              operatingSystem: "Web",
+              url: "https://www.autoseedance.site/tools/reel-studio",
+              description: "A browser-based AI reel creation workflow for scripts, generated scenes, narration, background music, captions, and video export.",
+              featureList: [
+                "AI script and scene planning",
+                "AI video model selection",
+                "9:16 and 16:9 aspect ratios",
+                "Optional AI voiceover and background music",
+                "Auto captions with selectable caption styles",
+                "Character and branding reference image input",
+                "Video assembly and export",
+              ],
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": "https://www.autoseedance.site/tools/reel-studio#breadcrumb",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" },
+                { "@type": "ListItem", position: 2, name: "AI Reel Generator", item: "https://www.autoseedance.site/tools/reel-studio" },
+              ],
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                { "@type": "Question", name: "What is an AI reel generator?", acceptedAnswer: { "@type": "Answer", text: "An AI reel generator helps turn a written idea into a short-form video. Auto Seedance Reel Studio structures an idea into a script and scenes, then provides a workflow for generating clips, adding narration and captions, assembling the result, and exporting a finished reel." } },
+                { "@type": "Question", name: "How do I create a reel with Auto Seedance?", acceptedAnswer: { "@type": "Answer", text: "Enter a clear video idea, choose a niche and length, select a visual style, aspect ratio, model, and quality mode, then configure voiceover, music, and captions. Generate and review the script before approving the video generation step." } },
+                { "@type": "Question", name: "Can I create Instagram Reels and YouTube Shorts?", acceptedAnswer: { "@type": "Answer", text: "The 9:16 portrait option is designed for vertical short-form placements such as Instagram Reels, TikTok, and YouTube Shorts. Review the final crop and platform requirements before publishing." } },
+                { "@type": "Question", name: "Which AI video models are available?", acceptedAnswer: { "@type": "Answer", text: "The current model selector lists Wan 2.5 / 2.6, Kling 1.6 / 2.6, Veo 3, and Seedance 2.0. Availability can depend on the selected workflow and provider configuration." } },
+                { "@type": "Question", name: "Can I add an AI voiceover and background music?", acceptedAnswer: { "@type": "Answer", text: "You can enable AI-generated narration and optionally add a mood-matching background soundtrack. The available voice and music controls are shown in the Reel Studio interface." } },
+                { "@type": "Question", name: "Can I add subtitles to my reel?", acceptedAnswer: { "@type": "Answer", text: "Auto Captions can burn subtitles into the reel in sync with the voiceover. Available caption choices include Karaoke Word-Highlight, Simple Subtitle, and None." } },
+                { "@type": "Question", name: "How much does an AI reel cost?", acceptedAnswer: { "@type": "Answer", text: "The cost estimate changes with the selected length, quality mode, voiceover, and captions. The interface displays the estimated credit total before you generate. Credits are deducted when generation starts, and the interface states that failed generations are refunded automatically." } },
+              ],
+            },
           ],
         }),
       },
@@ -802,6 +837,7 @@ function ReelStudioPage() {
             </aside>
           </div>
           )}
+          {view === "input" && <ReelStudioSeoContent />}
         </div>
 
       </main>
