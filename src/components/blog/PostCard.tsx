@@ -17,7 +17,7 @@ export function categoryBadgeClass(category?: string) {
 
 export function PostCard({ post, priority = false }: { post: PostListItem; priority?: boolean }) {
   const cover = post.mainImage
-    ? urlFor(post.mainImage).width(800).height(450).fit("crop").auto("format").url()
+    ? urlFor(post.mainImage).width(800).height(450).fit("crop").format("webp").url()
     : null;
   const coverAlt = post.mainImage?.alt?.trim() || post.title;
 
