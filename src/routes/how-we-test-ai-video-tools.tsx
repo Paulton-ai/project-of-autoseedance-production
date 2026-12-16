@@ -11,7 +11,7 @@ export const Route = createFileRoute("/how-we-test-ai-video-tools")({
       {
         name: "description",
         content:
-          "Learn the evaluation framework Auto Seedance uses when publishing AI video tool tests and comparisons, including prompt adherence, motion, consistency, audio, speed, cost, and usability.",
+          "See how Auto Seedance evaluates AI video tools for prompt accuracy, motion, consistency, audio, speed and cost.",
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:title", content: "How We Test AI Video Tools — Auto Seedance" },
