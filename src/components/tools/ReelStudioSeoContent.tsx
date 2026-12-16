@@ -56,7 +56,7 @@ const sampleReels = [
   },
 ];
 
-const faqs = [
+export const reelStudioFaqs = [
   {
     question: "What is an AI reel generator?",
     answer: "An AI reel generator helps turn a written idea into a short-form video. Auto Seedance Reel Studio structures an idea into a script and scenes, then provides a workflow for generating clips, adding narration and captions, assembling the result, and exporting a finished reel.",
@@ -273,7 +273,7 @@ export function ReelStudioSeoContent() {
           <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Reel Generator FAQs</h2>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          {faqs.map((faq) => (
+          {reelStudioFaqs.map((faq) => (
             <details key={faq.question} className="group rounded-xl border border-border bg-card p-5">
               <summary className="cursor-pointer list-none pr-6 font-semibold marker:hidden">{faq.question}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p>
