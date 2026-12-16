@@ -16,7 +16,7 @@ const styles = [
   { name: "Watercolor", description: "Soft washes, delicate edges and translucent colour.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/watercolor.webp" },
 ];
 
-const faqs = [
+export const imageGeneratorFaqs = [
   ["What is GPT Image 2.5?", "GPT Image 2.5 is OpenAI’s newer image-generation family. Its API includes Flare and Sunburst. Flare is aimed at fast everyday generation, Sunburst at work that needs more detail and tighter control. ChatGPT uses a separate experience called ChatGPT Images 2.5."],
   ["What is the difference between Flare and Sunburst?", "Flare is the quicker, lower-cost option at 6 credits, suited to social graphics and thumbnails. Sunburst costs 10 credits and is meant for polished concepts, detailed layouts and prompts where precision matters."],
   ["Which model should I start with?", "Start with Seedream 4.5 or Flare while you work out your prompt, then move to Sunburst when the idea is clear and you want the most detail."],
@@ -161,7 +161,7 @@ export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostLis
       <section>
         <SectionTitle title="Frequently asked questions">Answers about models, styles, reference images, sizes and credit use.</SectionTitle>
         <div className="divide-y divide-border rounded-2xl border border-border bg-card px-5">
-          {faqs.map(([question, answer], index) => <details key={question} className="group py-4" open={index === 0}><summary className="cursor-pointer list-none pr-8 font-medium marker:hidden"><span className="flex items-center justify-between gap-4">{question}<span className="text-primary transition-transform group-open:rotate-45">+</span></span></summary><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p></details>)}
+          {imageGeneratorFaqs.map(([question, answer], index) => <details key={question} className="group py-4" open={index === 0}><summary className="cursor-pointer list-none pr-8 font-medium marker:hidden"><span className="flex items-center justify-between gap-4">{question}<span className="text-primary transition-transform group-open:rotate-45">+</span></span></summary><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p></details>)}
         </div>
       </section>
 
