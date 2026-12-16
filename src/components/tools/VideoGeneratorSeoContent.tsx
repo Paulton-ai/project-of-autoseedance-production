@@ -4,7 +4,7 @@ import { ArrowRight, Camera, Check, Clapperboard, Focus, Image as ImageIcon, Mus
 import { PostCard } from "@/components/blog/PostCard";
 import { fetchAllPosts, type PostListItem } from "@/lib/sanity";
 
-const faqs = [
+export const videoGeneratorFaqs = [
   ["What does an AI video generator do?", "It creates a moving video clip from a written description. Depending on the selected mode, reference images, videos, or audio can also guide the result."],
   ["How is this different from an AI reel maker?", "This generator is designed for creating an individual video shot from a prompt or reference media. Reel Studio is a separate workflow for building a longer, multi-scene social video with script, narration, music, and captions."],
   ["How long can a generated clip be?", "The duration control supports clips from 1 to 10 seconds. A short, clearly defined action is usually easier to evaluate than several unrelated events packed into one clip."],
@@ -134,7 +134,7 @@ export function VideoGeneratorSeoContent({ initialPosts }: { initialPosts: PostL
         ["Technical finish", "Check resolution, crop, flicker, visual artifacts, and generated audio."],
       ].map(([title, description]) => <div key={title} className="rounded-xl border border-border bg-card p-4"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p></div>)}</div></section>
 
-      <section><div className="mb-7 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Questions and answers</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Video Generator FAQs</h2></div><div className="space-y-2">{faqs.map(([question, answer]) => <details key={question} className="group rounded-xl border border-border bg-card p-5"><summary className="cursor-pointer list-none pr-6 font-semibold">{question}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div></section>
+      <section><div className="mb-7 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Questions and answers</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Video Generator FAQs</h2></div><div className="space-y-2">{videoGeneratorFaqs.map(([question, answer]) => <details key={question} className="group rounded-xl border border-border bg-card p-5"><summary className="cursor-pointer list-none pr-6 font-semibold">{question}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div></section>
 
       <section aria-labelledby="video-blog-heading">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Learn and improve</p><h2 id="video-blog-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">AI video tutorials and prompt guides</h2><p className="mt-3 leading-7 text-muted-foreground">Explore practical articles related to video generation, prompt writing, visual direction, and the tools used in an AI video workflow.</p></div><Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Visit the blog <ArrowRight className="size-4" /></Link></div>
