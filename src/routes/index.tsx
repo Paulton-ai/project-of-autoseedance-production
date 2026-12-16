@@ -20,6 +20,14 @@ import {
 import { fetchAllPosts, fetchPopularBlogPosts, type PostListItem } from "@/lib/sanity";
 
 const SITE_URL = "https://www.autoseedance.site";
+const homeFaqs = [
+  ["What is Auto Seedance?", "Auto Seedance is an AI content creation platform focused on images, videos and short-form reels. It gives creators focused tools for generating visual assets and building social-ready content from ideas."],
+  ["Can I make a complete reel from an idea?", "Yes. Reel Studio is designed for that use case: start with an idea, generate a structured script and scenes, create the scene clips, add voiceover and captions, assemble the video and export the result."],
+  ["What can I use the AI image generator for?", "Use it for social graphics, thumbnails, visual concepts, illustrations, product ideas, creative references and other image-generation tasks."],
+  ["What can I use the AI video generator for?", "Use it for short AI video clips, visual storytelling, creative tests, social content, ads, b-roll concepts and scene development."],
+  ["Can I choose different video models?", "Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs."],
+  ["Do I need video-editing experience?", "The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea."],
+];
 const HERO_VIDEO = "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/sign/uploads/Untitled%20design.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80ZTVlNzIxOC0yZGFlLTRhNTEtODRkNS0yN2JjNGI0MzQ5MTEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ1cGxvYWRzL1VudGl0bGVkIGRlc2lnbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzgxOTM1Mzg1LCJleHAiOjIwOTcyOTUzODV9.wKr8TxfhrTfRlUzrE2FAI6K9bmmz-5I-ut6i5qVXWtg";
 
 export const Route = createFileRoute("/")({
@@ -35,18 +43,11 @@ export const Route = createFileRoute("/")({
       "@type": "ListItem", position: index + 1, name: post.title,
       url: `${SITE_URL}/blog/${post.slug.current}`,
     }));
-    const faqs = [
-      ["What is Auto Seedance?", "Auto Seedance is an AI content creation platform for generating images, videos, and short-form reels in one place. The goal is simple: help creators turn an idea into publish-ready visual content without jumping between a collection of separate tools."],
-      ["What can I create with Auto Seedance?", "You can create AI images, AI video clips, and short-form reels. The Reel Studio is designed around a complete creation process: start with an idea, generate a script, create scene clips, add voiceover and captions, assemble the result, and export the finished video."],
-      ["How does AI Reel Studio work?", "Describe the reel or longer video you want to make. Choose the niche, length, visual style, aspect ratio, model and voice settings. Auto Seedance can then generate the script and scenes, create clips, add voiceover and captions, assemble the video, and give you a final export."],
-      ["Which AI video models can I use?", "The current Reel Studio includes model choices such as Wan, Kling, Veo and Seedance. Model availability can change as providers update their APIs and models."],
-      ["Is Auto Seedance free?", "The image generator and other tools can have different access and credit requirements. Reel Studio is a credit-based creation tool, so its full generation pipeline is not presented as an unlimited free service."],
-      ["Who is Auto Seedance for?", "It is built for content creators, YouTubers, short-form creators, marketers, educators, small businesses and anyone who needs a faster way to turn ideas into visual content for social platforms."],
-    ];
+
     return {
       meta: [
-        { title: "AI Image Generator, AI Video Generator & AI Reel Studio | Auto Seedance" },
-        { name: "description", content: "Create AI images, generate AI videos, and turn ideas into finished reels with Auto Seedance. Write an idea, generate scenes, add voiceover and captions, edit, and export social-ready content from one creator platform." },
+        { title: "Auto Seedance: AI Image, Video & Reel Tools" },
+        { name: "description", content: "Create AI images, generate videos and build social-ready reels with Auto Seedance creator tools." },
         { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
         { property: "og:title", content: "Auto Seedance — AI Images, AI Videos & AI Reel Studio" },
         { property: "og:description", content: "One creator platform for AI image generation, AI video generation, and idea-to-reel content creation." },
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/")({
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Auto Seedance", applicationCategory: "MultimediaApplication", operatingSystem: "Web Browser", url: SITE_URL, description: "AI image, video and short-form content creation tools for creators." }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: `${SITE_URL}/`, description: "AI image generator, AI video generator and AI Reel Studio for content creators.", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/blog/search?search={search_term_string}`, "query-input": "required name=search_term_string" } }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Latest Auto Seedance guides", itemListElement: blogItems }) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
       ],
     };
   },
@@ -249,15 +250,7 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
 }
 
 function FAQ() {
-  const items = [
-    ['What is Auto Seedance?','Auto Seedance is an AI content creation platform focused on images, videos and short-form reels. It gives creators focused tools for generating visual assets and building social-ready content from ideas.'],
-    ['Can I make a complete reel from an idea?','Yes. Reel Studio is designed for that use case: start with an idea, generate a structured script and scenes, create the scene clips, add voiceover and captions, assemble the video and export the result.'],
-    ['What can I use the AI image generator for?','Use it for social graphics, thumbnails, visual concepts, illustrations, product ideas, creative references and other image-generation tasks.'],
-    ['What can I use the AI video generator for?','Use it for short AI video clips, visual storytelling, creative tests, social content, ads, b-roll concepts and scene development.'],
-    ['Can I choose different video models?','Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs.'],
-    ['Do I need video-editing experience?','The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea.'],
-  ];
-  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{homeFaqs.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
 }
 
 function CTA() { return <section className="bg-gradient-to-b from-[#faf6f2] to-[#f4eef8] px-4 pb-20 md:pb-28"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/10 via-white/70 to-secondary/10 p-8 text-center shadow-sm backdrop-blur md:p-14"><div className="mx-auto max-w-3xl"><div className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg"><Zap className="size-6"/></div><h2 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">Have an idea? Make something from it.</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Create an image, generate a video, or turn your next idea into a reel. Start with the tool that fits your content and build from there.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/tools/reel-studio"><Button size="lg" className="btn-gradient border-0 text-white">Create a Reel <ArrowRight className="ml-1.5 size-4"/></Button></Link><Link to="/tools/image"><Button size="lg" variant="outline">Explore AI Image Generator</Button></Link></div></div></div></section>; }
