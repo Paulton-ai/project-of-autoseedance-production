@@ -3,6 +3,13 @@ import { Navbar } from "@/components/site/Navbar";
 
 const SITE_URL = "https://www.autoseedance.site";
 
+const aiVideoFaqs = [
+                ["Can I generate vertical videos for Shorts and Reels?", "Yes. The current generator exposes a 9:16 portrait option, alongside 16:9 landscape and 1:1 square output."],
+                ["How long can a generated clip be?", "The available duration depends on the current generator settings and selected model. The tool interface is the source of truth for the options available at generation time."],
+                ["Is AI video generation free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while individual generation costs and paid plans are shown in the product interface."],
+                ["Can I use AI-generated video commercially?", "Commercial use depends on your plan, the applicable model provider terms, the rights to supplied inputs, and applicable law. Review the current Terms before publishing paid or branded work."],
+              ];
+
 export const Route = createFileRoute("/ai-video-generator")({
   component: AIVideoGeneratorPage,
   head: () => ({
@@ -26,6 +33,7 @@ export const Route = createFileRoute("/ai-video-generator")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-video-generator` }],
     scripts: [
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: aiVideoFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -125,12 +133,7 @@ function AIVideoGeneratorPage() {
           <section className="mt-16">
             <h2 className="font-display text-3xl font-bold">AI video generator FAQ</h2>
             <div className="mt-6 space-y-5">
-              {[
-                ["Can I generate vertical videos for Shorts and Reels?", "Yes. The current generator exposes a 9:16 portrait option, alongside 16:9 landscape and 1:1 square output."],
-                ["How long can a generated clip be?", "The available duration depends on the current generator settings and selected model. The tool interface is the source of truth for the options available at generation time."],
-                ["Is AI video generation free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while individual generation costs and paid plans are shown in the product interface."],
-                ["Can I use AI-generated video commercially?", "Commercial use depends on your plan, the applicable model provider terms, the rights to supplied inputs, and applicable law. Review the current Terms before publishing paid or branded work."],
-              ].map(([q, a]) => (
+              {aiVideoFaqs.map(([q, a]) => (
                 <div key={q} className="rounded-2xl border border-border bg-card p-6">
                   <h3 className="font-semibold">{q}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{a}</p>
