@@ -52,7 +52,7 @@ export const Route = createFileRoute("/tools/video")({
           { "@type": "SoftwareApplication", name: "Auto Seedance AI Video Generator", applicationCategory: "MultimediaApplication", operatingSystem: "Web", url: "https://www.autoseedance.site/tools/video", description: "A browser-based AI video generator for short clips from text prompts and reference media.", featureList: ["Text-to-video generation", "Reference images, videos, and audio", "1 to 10 second clip duration", "720p HD and 1080p Full HD output", "16:9, 9:16, and 1:1 aspect ratios", "Optional AI-generated audio"] },
           { "@type": "BreadcrumbList", "@id": "https://www.autoseedance.site/tools/video#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.autoseedance.site/" }, { "@type": "ListItem", position: 2, name: "AI Video Generator", item: "https://www.autoseedance.site/tools/video" }] },
           { "@type": "FAQPage", mainEntity: videoGeneratorFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
-        ]        ]
+        ]
       })
     }],
   }),
