@@ -27,7 +27,7 @@ export const Route = createFileRoute("/tools/video")({
   head: () => ({
     meta: [
       { title: "AI Video Generator & Text to Video Online | Auto Seedance" },
-      { name: "description", content: "Create AI videos from text prompts and reference media with Auto Seedance. Choose 1–10 second clips, 720p or 1080p resolution, three aspect ratios, and optional generated audio." },
+      { name: "description", content: "Generate short AI videos from text prompts or reference media. Choose duration, resolution, aspect ratio and optional audio." },
       { name: "keywords", content: "AI video generator, text to video AI, AI video maker, generate video from text, AI video creation, image to video, AI video prompts" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" },
       { property: "og:site_name", content: "Auto Seedance" },
