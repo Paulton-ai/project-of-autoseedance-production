@@ -97,7 +97,7 @@ function Hero() {
       </motion.div>
       <motion.div initial={{ opacity: 0, scale: .985, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .3 }} className="mx-auto mt-14 max-w-5xl">
         <div className="glass glow-purple overflow-hidden rounded-3xl p-2 md:p-3"><div className="relative overflow-hidden rounded-2xl bg-black">
-          <video autoPlay loop muted playsInline preload="none" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
+          <video controls muted playsInline preload="none" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-20 text-left md:px-7 md:pb-7">
             <div className="flex items-center gap-3 text-sm font-medium text-white"><span className="grid size-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Play className="ml-0.5 size-4 fill-current" /></span>From prompt to publish-ready content.</div>
           </div>
