@@ -16,7 +16,7 @@ import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Image as ImageIcon, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Plus, Upload, ZoomIn, Copy, ArrowLeft, CircleCheck as CheckCircle, CircleAlert as AlertCircle } from "lucide-react";
-import { ImageGeneratorSeoContent } from "@/components/tools/ImageGeneratorSeoContent";
+import { ImageGeneratorSeoContent, imageGeneratorFaqs } from "@/components/tools/ImageGeneratorSeoContent";
 import { fetchAllPosts } from "@/lib/sanity";
 import type { Tables } from "@/integrations/supabase/types";
 
@@ -58,6 +58,10 @@ export const Route = createFileRoute("/tools/image")({
           operatingSystem: "Any (web browser)",
           description: "Generate images from text or reference images with GPT Image 2.5 Flare, GPT Image 2.5 Sunburst and Seedream 4.5.",
         }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: imageGeneratorFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }),
       },
       {
         type: "application/ld+json",
