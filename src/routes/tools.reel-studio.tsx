@@ -90,7 +90,7 @@ export const Route = createFileRoute("/tools/reel-studio")({
             },
             {
               "@type": "FAQPage",
-              mainEntity: reelStudioFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),,
+              mainEntity: reelStudioFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
             },
           ],
         }),
