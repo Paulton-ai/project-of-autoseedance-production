@@ -9,9 +9,9 @@ const ASSETS_DIR = path.join(DIST, "assets");
 const SITEMAP = path.join(DIST, "sitemap.xml");
 const SITE_URL = "https://www.autoseedance.site";
 const ADSENSE_CLIENT = "ca-pub-2817573116229045";
-const ADSENSE_SCRIPT = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`;
+const ADSENSE_SCRIPT = `<script type="application/json" data-deferred-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}"></script>`;
 const GA_MEASUREMENT_ID = "G-KFFD4XT5W6";
-const GA_SCRIPT = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>\n    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');</script>`;
+const GA_SCRIPT = `<script type="application/json" data-deferred-src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>`;
 
 // Non-indexable app, auth, payment, and search routes that still need valid
 // HTTP 200 HTML shells on direct GET/refresh without loading AdSense ads.
