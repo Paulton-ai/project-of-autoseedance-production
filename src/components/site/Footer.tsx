@@ -10,7 +10,7 @@ export function Footer() {
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">Professional AI image, video, and reel generation platform powered by advanced models.</p>
         </div>
         <div className="text-sm">
-          <h4 className="font-semibold mb-3">Product</h4>
+          <h2 className="font-semibold mb-3">Product</h2>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/ai-image-generator" className="hover:text-foreground">AI Image Generator</Link></li>
             <li><Link to="/ai-video-generator" className="hover:text-foreground">AI Video Generator</Link></li>
@@ -20,7 +20,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="text-sm">
-          <h4 className="font-semibold mb-3">Learn</h4>
+          <h2 className="font-semibold mb-3">Learn</h2>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/blog" className="hover:text-foreground">Blog</Link></li>
             <li><Link to="/how-we-test-ai-video-tools" className="hover:text-foreground">How We Test</Link></li>
@@ -29,7 +29,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="text-sm">
-          <h4 className="font-semibold mb-3">Account</h4>
+          <h2 className="font-semibold mb-3">Account</h2>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/login" className="hover:text-foreground">Sign in</Link></li>
             <li><Link to="/signup" className="hover:text-foreground">Sign up</Link></li>
@@ -38,7 +38,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="text-sm">
-          <h4 className="font-semibold mb-3">Company & Legal</h4>
+          <h2 className="font-semibold mb-3">Company & Legal</h2>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/about" className="hover:text-foreground">About Us</Link></li>
             <li><Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link></li>
@@ -49,7 +49,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto max-w-7xl px-4 py-8">
-          <h4 className="text-xs uppercase tracking-widest text-muted-foreground">AI Model Infrastructure</h4>
+          <h2 className="text-xs uppercase tracking-widest text-muted-foreground">AI Model Infrastructure</h2>
           <p className="mt-2 text-sm text-muted-foreground max-w-2xl">Auto Seedance uses leading AI generation models for professional-quality output.</p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm"><li><a href="https://www.byteplus.com/en/solutions/seedance" target="_blank" rel="nofollow noopener noreferrer external" className="text-muted-foreground hover:text-foreground">Seedance 2.0</a></li></ul>
         </div>
