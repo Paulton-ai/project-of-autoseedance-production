@@ -74,7 +74,7 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { posts: initialPosts, popularPosts: initialPopularPosts } = Route.useLoaderData();
   const { data: posts = initialPosts } = useQuery({ queryKey: ["sanity", "posts", "home"], queryFn: fetchAllPosts, initialData: initialPosts, staleTime: 60_000 });
-  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></div>;
+  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><main><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></main></div>;
 }
 
 function Hero() {
