@@ -23,7 +23,7 @@ import type { Tables } from "@/integrations/supabase/types";
 export const Route = createFileRoute("/tools/image")({
   loader: async () => {
     try {
-      return { latestPosts: (await fetchAllPosts()).slice(0, 3) };
+      return { latestPosts: await fetchAllPosts() };
     } catch {
       return { latestPosts: [] };
     }
