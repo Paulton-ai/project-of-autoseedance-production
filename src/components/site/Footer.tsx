@@ -12,10 +12,9 @@ export function Footer() {
         <div className="text-sm">
           <h2 className="font-semibold mb-3">Product</h2>
           <ul className="space-y-2 text-muted-foreground">
-            <li><Link to="/ai-image-generator" className="hover:text-foreground">AI Image Generator</Link></li>
-            <li><Link to="/ai-video-generator" className="hover:text-foreground">AI Video Generator</Link></li>
-            <li><Link to="/ai-reel-generator" className="hover:text-foreground">AI Reel Generator</Link></li>
-            <li><Link to="/tools/reel-studio" className="hover:text-foreground">Open Reel Studio</Link></li>
+            <li><Link to="/tools/image" className="hover:text-foreground">AI Image Generator</Link></li>
+            <li><Link to="/tools/video" className="hover:text-foreground">AI Video Generator</Link></li>
+            <li><Link to="/tools/reel-studio" className="hover:text-foreground">AI Reel Generator</Link></li>
             <li><Link to="/pricing" className="hover:text-foreground">Pricing</Link></li>
           </ul>
         </div>
@@ -23,7 +22,6 @@ export function Footer() {
           <h2 className="font-semibold mb-3">Learn</h2>
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/blog" className="hover:text-foreground">Blog</Link></li>
-            <li><Link to="/how-we-test-ai-video-tools" className="hover:text-foreground">How We Test</Link></li>
             <li><a href="/#tools" className="hover:text-foreground">Features</a></li>
             <li><a href="/#faq" className="hover:text-foreground">FAQ</a></li>
           </ul>
