@@ -9,7 +9,7 @@ type ToolKey = "image" | "video" | "reel";
 const toolDetails: Record<ToolKey, {
   title: string;
   description: string;
-  href: string;
+  href: "/tools/image" | "/tools/video" | "/tools/reel-studio";
   icon: typeof ImageIcon;
 }> = {
   image: {
