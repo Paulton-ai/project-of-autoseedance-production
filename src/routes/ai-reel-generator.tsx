@@ -139,9 +139,8 @@ function AIReelGeneratorPage() {
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="font-display text-2xl font-bold">Continue exploring</h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <Link to="/ai-video-generator" className="text-primary hover:underline">AI video generator</Link>
-              <Link to="/ai-image-generator" className="text-primary hover:underline">AI image generator</Link>
-              <Link to="/how-we-test-ai-video-tools" className="text-primary hover:underline">How we test AI video tools</Link>
+              <Link to="/tools/video" className="text-primary hover:underline">AI video generator</Link>
+              <Link to="/tools/image" className="text-primary hover:underline">AI image generator</Link>
               <Link to="/blog" className="text-primary hover:underline">AI creation tutorials</Link>
             </div>
           </section>
