@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Image as ImageIcon, Sparkles, WandSparkles, Layers3, Maximize2, Palette, Images, CreditCard, ShieldCheck, Lightbulb, Video, Clapperboard, Presentation, Printer, Camera } from "lucide-react";
+import { ArrowRight, Image as ImageIcon, Sparkles, WandSparkles, Layers3, Maximize2, Palette, Images, CreditCard, ShieldCheck, Lightbulb, Clapperboard, Presentation, Printer, Camera } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { PostListItem } from "@/lib/sanity";
