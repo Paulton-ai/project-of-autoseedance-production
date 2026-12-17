@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Camera, Check, Clapperboard, Focus, Image as ImageIcon, Music2, Play, ScanEye, Sparkles, Video } from "lucide-react";
-import { PostCard } from "@/components/blog/PostCard";
-import { fetchAllPosts, type PostListItem } from "@/lib/sanity";
+import type { PostListItem } from "@/lib/sanity";
+import { ToolPageResources } from "@/components/tools/ToolPageResources";
 
 export const videoGeneratorFaqs = [
   ["What does an AI video generator do?", "It creates a moving video clip from a written description. Depending on the selected mode, reference images, videos, or audio can also guide the result."],
@@ -17,26 +16,7 @@ export const videoGeneratorFaqs = [
   ["Can I use generated clips commercially?", "Usage depends on Auto Seedance's current terms, the selected provider's terms, and applicable law. Make sure you have permission to use any uploaded references, logos, music, or people."],
 ];
 
-function getVideoRelatedPosts(posts: PostListItem[]) {
-  const terms = ["video", "text to video", "text-to-video", "image to video", "image-to-video", "video prompt", "ai video"];
-  const scored = posts.map((post) => {
-    const searchable = [post.title, post.excerpt, post.category, ...(post.tags || [])].join(" ").toLowerCase();
-    const score = terms.reduce((total, term) => total + (searchable.includes(term) ? 1 : 0), 0);
-    return { post, score };
-  });
-  const relevant = scored.filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
-  return (relevant.length ? relevant : scored).slice(0, 3).map(({ post }) => post);
-}
-
 export function VideoGeneratorSeoContent({ initialPosts }: { initialPosts: PostListItem[] }) {
-  const { data: posts = [], isLoading, isError } = useQuery({
-    queryKey: ["sanity", "posts", "video-generator-guides"],
-    queryFn: fetchAllPosts,
-    initialData: initialPosts,
-    staleTime: 60_000,
-  });
-  const videoPosts = getVideoRelatedPosts(posts);
-
   return (
     <article className="mx-auto mt-20 max-w-6xl space-y-20 px-4 pb-20">
       <header className="mx-auto max-w-4xl text-center">
@@ -136,18 +116,7 @@ export function VideoGeneratorSeoContent({ initialPosts }: { initialPosts: PostL
 
       <section><div className="mb-7 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Questions and answers</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Video Generator FAQs</h2></div><div className="space-y-2">{videoGeneratorFaqs.map(([question, answer]) => <details key={question} className="group rounded-xl border border-border bg-card p-5"><summary className="cursor-pointer list-none pr-6 font-semibold">{question}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{answer}</p></details>)}</div></section>
 
-      <section aria-labelledby="video-blog-heading">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Learn and improve</p><h2 id="video-blog-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">AI video tutorials and prompt guides</h2><p className="mt-3 leading-7 text-muted-foreground">Explore practical articles related to video generation, prompt writing, visual direction, and the tools used in an AI video workflow.</p></div><Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Visit the blog <ArrowRight className="size-4" /></Link></div>
-        {isLoading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-80 animate-pulse rounded-2xl border border-border bg-card" />)}</div> : isError ? <p className="rounded-xl border border-border p-5 text-sm text-muted-foreground">Blog articles are temporarily unavailable. Visit the Auto Seedance blog to browse all guides.</p> : videoPosts.length > 0 ? <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">{videoPosts.map((post, index) => <PostCard key={post._id} post={post} priority={index === 0} />)}</div> : <p className="rounded-xl border border-border p-5 text-sm text-muted-foreground">New video guides will appear here as they are published.</p>}
-      </section>
-
-      <section className="rounded-3xl border border-border bg-muted/30 p-7 md:p-10">
-        <div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">More AI tools</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">Create the other assets in your workflow</h2><p className="mt-3 leading-7 text-muted-foreground">Use the image tool to prepare visual assets, or switch to Reel Studio when your project needs a multi-scene social video with narration and captions.</p></div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Link to="/tools/image" className="group flex items-center justify-between rounded-xl border border-border bg-card p-5 text-sm font-semibold transition-colors hover:border-primary/50"><span><span className="block">AI Image Generator</span><span className="mt-1 block text-xs font-normal text-muted-foreground">Create images and visual references for your projects.</span></span><ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" /></Link>
-          <Link to="/tools/reel-studio" className="group flex items-center justify-between rounded-xl border border-border bg-card p-5 text-sm font-semibold transition-colors hover:border-primary/50"><span><span className="block">AI Reel Studio</span><span className="mt-1 block text-xs font-normal text-muted-foreground">Build multi-scene short videos with script, voice, music, and captions.</span></span><ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" /></Link>
-        </div>
-      </section>
+      <ToolPageResources currentTool="video" initialPosts={initialPosts} />
     </article>
   );
 }
