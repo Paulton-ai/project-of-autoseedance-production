@@ -40,16 +40,15 @@ const blogTerms: Record<ToolKey, string[]> = {
 
 function getRelatedPosts(posts: PostListItem[], tool: ToolKey) {
   const terms = blogTerms[tool];
-  return posts
+  const ranked = posts
     .map((post) => {
       const searchable = [post.title, post.excerpt, post.category, ...(post.tags || [])].join(" ").toLowerCase();
       const score = terms.reduce((total, term) => total + (searchable.includes(term) ? 1 : 0), 0);
       return { post, score };
     })
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || new Date(b.post.publishedAt).getTime() - new Date(a.post.publishedAt).getTime())
-    .slice(0, 3)
-    .map(({ post }) => post);
+    .sort((a, b) => b.score - a.score || new Date(b.post.publishedAt).getTime() - new Date(a.post.publishedAt).getTime());
+  const relevant = ranked.filter(({ score }) => score > 0);
+  return (relevant.length ? relevant : ranked).slice(0, 3).map(({ post }) => post);
 }
 
 export function ToolPageResources({ currentTool, initialPosts }: { currentTool: ToolKey; initialPosts: PostListItem[] }) {
