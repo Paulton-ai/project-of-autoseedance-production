@@ -117,7 +117,30 @@ function ToolOverview() {
     { icon: Clapperboard, label: 'AI REEL STUDIO', title: 'Go from an idea to a finished short.', text: 'Describe the content you want to make, generate a structured script and scenes, create clips, add voiceover and captions, assemble the result and export the finished reel.', href: '/tools/reel-studio', action: 'Open Reel Studio', stat: 'Idea → reel' },
   ];
   return <section id="tools" className="bg-gradient-to-br from-[#fbf8f4] via-[#f4f0f8] to-[#f8eef5] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><SectionIntro eyebrow="Three ways to create" title="Pick the tool that matches the job" description="You do not need to learn a complicated production stack. Use a focused generator for a single asset, or use Reel Studio when you want to turn an idea into a complete short-form video." />
-    <div className="mt-12 grid gap-5 lg:grid-cols-3">{tools.map((tool, i) => <motion.div key={tool.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-70px' }} transition={{ duration: .5, delay: i * .07 }}><Card className="group h-full overflow-hidden border-border/80 bg-white/80 p-0 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl"><div className="relative border-b border-border bg-gradient-to-br from-primary/10 via-white/60 to-secondary/10 p-7"><div className="flex items-center"><span className="rounded-full border border-border bg-white/80 px-2.5 py-1 text-[10px] font-bold tracking-[.15em] text-muted-foreground">{tool.label}</span></div><div className="mt-10 flex items-end justify-between gap-4"><div className="font-display text-4xl font-bold tracking-tight">{tool.stat}</div><div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-white/80 bg-white/80 text-primary shadow-sm"><tool.icon className="size-7" /></div></div></div><div className="flex h-full flex-col p-7"><h3 className="font-display text-xl font-bold">{tool.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{tool.text}</p><div className="mt-6 space-y-2 text-sm">{['Fast browser-based creation','Creator-friendly controls','Export and keep your output'].map(x => <div key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{x}</div>)}</div><Link to={tool.href} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">{tool.action}<ArrowRight className="size-4" /></Link></div></Card></motion.div>)}</div>
+    <div className="mt-12 grid gap-5 lg:grid-cols-3">{tools.map((tool, i) => {
+      const ToolIcon = tool.icon;
+      return <motion.div key={tool.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-70px' }} transition={{ duration: .5, delay: i * .07 }}>
+        <Card className="group h-full overflow-hidden border-border/80 bg-white/80 p-0 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div className="border-b border-border bg-gradient-to-br from-primary/10 via-white/60 to-secondary/10 p-7">
+            <div className="flex items-center">
+              <span className="rounded-full border border-border bg-white/80 px-2.5 py-1 text-[10px] font-bold tracking-[.15em] text-muted-foreground">{tool.label}</span>
+            </div>
+            <div className="mt-10 flex min-h-16 items-end justify-between gap-4">
+              <div className="font-display text-4xl font-bold tracking-tight">{tool.stat}</div>
+              <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-primary/10 bg-white/90 text-primary shadow-sm">
+                <ToolIcon aria-hidden="true" className="size-7 stroke-[1.8]" />
+              </div>
+            </div>
+          </div>
+          <div className="flex h-full flex-col p-7">
+            <h3 className="font-display text-xl font-bold">{tool.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{tool.text}</p>
+            <div className="mt-6 space-y-2 text-sm">{['Fast browser-based creation','Creator-friendly controls','Export and keep your output'].map(x => <div key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{x}</div>)}</div>
+            <Link to={tool.href} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">{tool.action}<ArrowRight className="size-4" /></Link>
+          </div>
+        </Card>
+      </motion.div>;
+    })}</div>
   </div></section>;
 }
 
