@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import type { PostListItem } from "@/lib/sanity";
+import { ToolPageResources } from "@/components/tools/ToolPageResources";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight, BadgeCheck, Captions, Check, Clapperboard,
@@ -107,7 +109,7 @@ export const reelStudioFaqs = [
   },
 ];
 
-export function ReelStudioSeoContent() {
+export function ReelStudioSeoContent({ initialPosts }: { initialPosts: PostListItem[] }) {
   return (
     <article className="mx-auto mt-20 max-w-6xl space-y-20 px-4 pb-20">
       <section className="mx-auto max-w-4xl text-center">
@@ -282,19 +284,7 @@ export function ReelStudioSeoContent() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-border bg-muted/30 p-7 md:p-10">
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore more creator tools</p>
-          <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">Build more of your content workflow with Auto Seedance</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">Use the right tool for each asset in your publishing workflow, from video concepts to supporting visuals and captions.</p>
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Link to="/tools/image" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Image Generator <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/ai-video-generator" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/tools/video" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Video Generator Tool <ArrowRight className="size-4 text-primary" /></Link>
-          <Link to="/blog" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">Creator Guides & Blogs <ArrowRight className="size-4 text-primary" /></Link>
-        </div>
-      </section>
+      <ToolPageResources currentTool="reel" initialPosts={initialPosts} />
     </article>
   );
 }
