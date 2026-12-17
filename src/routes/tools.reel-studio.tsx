@@ -19,8 +19,10 @@ import { toast } from "sonner";
 import { Film, Sparkles, Upload, X, Coins, Wand2, ArrowLeft, Loader2, Pencil, Check, Download, Link as LinkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReelStudioSeoContent, reelStudioFaqs } from "@/components/tools/ReelStudioSeoContent";
+import { fetchAllPosts } from "@/lib/sanity";
 
 export const Route = createFileRoute("/tools/reel-studio")({
+  loader: async () => ({ blogPosts: await fetchAllPosts() }),
   component: ReelStudioPage,
   head: () => ({
     meta: [
@@ -130,6 +132,7 @@ const CAPTION_STYLES = [
 ] as const;
 
 function ReelStudioPage() {
+  const { blogPosts } = Route.useLoaderData();
   const { user } = useSession();
   const [authGateOpen, setAuthGateOpen] = useState(false);
   const [creditsDialog, setCreditsDialog] = useState<{ open: boolean; balance: number }>({ open: false, balance: 0 });
@@ -829,7 +832,7 @@ function ReelStudioPage() {
             </aside>
           </div>
           )}
-          {view === "input" && <ReelStudioSeoContent />}
+          {view === "input" && <ReelStudioSeoContent initialPosts={blogPosts} />}
         </div>
 
       </main>
