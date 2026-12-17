@@ -67,7 +67,7 @@ function AIVideoGeneratorPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/tools/video" className="rounded-xl btn-gradient px-5 py-3 text-sm font-semibold text-white">Open AI Video Generator</Link>
-              <Link to="/ai-reel-generator" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Build a complete reel</Link>
+              <Link to="/tools/reel-studio" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Build a complete reel</Link>
             </div>
           </header>
 
@@ -145,9 +145,8 @@ function AIVideoGeneratorPage() {
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="font-display text-2xl font-bold">Continue exploring</h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <Link to="/ai-reel-generator" className="text-primary hover:underline">AI reel generator</Link>
-              <Link to="/ai-image-generator" className="text-primary hover:underline">AI image generator</Link>
-              <Link to="/how-we-test-ai-video-tools" className="text-primary hover:underline">How we test AI video tools</Link>
+              <Link to="/tools/reel-studio" className="text-primary hover:underline">AI reel generator</Link>
+              <Link to="/tools/image" className="text-primary hover:underline">AI image generator</Link>
               <Link to="/blog" className="text-primary hover:underline">AI video tutorials</Link>
             </div>
           </section>
