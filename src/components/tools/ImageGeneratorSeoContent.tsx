@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { PostCard } from "@/components/blog/PostCard";
 import { ArrowRight, Image as ImageIcon, Sparkles, WandSparkles, Layers3, Maximize2, Palette, Images, CreditCard, ShieldCheck, Lightbulb, Video, Clapperboard, Presentation, Printer, Camera } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import type { PostListItem } from "@/lib/sanity";
-import { urlFor } from "@/lib/sanity";
+import { fetchAllPosts, type PostListItem } from "@/lib/sanity";
 import type { LucideIcon } from "lucide-react";
 
 const styles = [
@@ -61,7 +62,26 @@ function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; title: s
   return <div className="max-w-3xl mb-8">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">{eyebrow}</p>}<h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight">{title}</h2>{children && <p className="mt-3 text-muted-foreground leading-7">{children}</p>}</div>;
 }
 
+function getImageRelatedPosts(posts: PostListItem[]) {
+  const terms = ["image", "image generator", "ai image", "image prompt", "text to image", "text-to-image", "gpt image", "seedream", "image editing", "ai art"];
+  const scored = posts.map((post) => {
+    const searchable = [post.title, post.excerpt, post.category, ...(post.tags || [])].join(" ").toLowerCase();
+    const score = terms.reduce((total, term) => total + (searchable.includes(term) ? 1 : 0), 0);
+    return { post, score };
+  });
+  const relevant = scored.filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
+  return (relevant.length ? relevant : scored).slice(0, 3).map(({ post }) => post);
+}
+
 export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostListItem[] }) {
+  const { data: posts = [], isLoading, isError } = useQuery({
+    queryKey: ["sanity", "posts", "image-generator-guides"],
+    queryFn: fetchAllPosts,
+    initialData: latestPosts,
+    staleTime: 60_000,
+  });
+  const imagePosts = getImageRelatedPosts(posts);
+
   return (
     <div className="asd-seo mt-16 space-y-20">
       <section className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 md:p-12">
@@ -173,10 +193,24 @@ export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostLis
         </div>
       </section>
 
-      <section>
-        <SectionTitle title="Latest from the Auto Seedance blog">Guides, prompts and updates from our blog.</SectionTitle>
-        {latestPosts.length > 0 ? <div className="grid gap-4 md:grid-cols-3">{latestPosts.slice(0, 3).map((post) => <Card key={post._id} className="overflow-hidden border-border bg-card"><Link to="/blog/$slug" params={{ slug: post.slug.current }} className="block">{post.mainImage ? <img src={urlFor(post.mainImage).width(640).height(400).fit("crop").url()} alt={post.mainImage.alt || post.title} loading="lazy" width="640" height="400" className="aspect-[8/5] w-full object-cover" /> : <div className="flex aspect-[8/5] items-center justify-center bg-muted"><ImageIcon className="size-8 text-muted-foreground" /></div>}<div className="p-5"><p className="text-xs text-muted-foreground">{new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p><h3 className="mt-2 font-semibold leading-snug">{post.title}</h3>{post.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{post.excerpt}</p>}</div></Link></Card>)}</div> : <p className="text-sm text-muted-foreground">Recent articles will appear here when published.</p>}
-        <Button asChild variant="outline" className="mt-6"><Link to="/blog">Read all posts <ArrowRight className="ml-2 size-4" /></Link></Button>
+      <section aria-labelledby="image-blog-heading">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Learn and improve</p>
+            <h2 id="image-blog-heading" className="mt-2 font-display text-2xl font-bold md:text-3xl">AI image tutorials and prompt guides</h2>
+            <p className="mt-3 leading-7 text-muted-foreground">Explore image-generation tutorials, prompt examples, model comparisons, editing techniques, and practical ideas for creating stronger visuals.</p>
+          </div>
+          <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Visit the blog <ArrowRight className="size-4" /></Link>
+        </div>
+        {isLoading ? (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-80 animate-pulse rounded-2xl border border-border bg-card" />)}</div>
+        ) : isError ? (
+          <p className="rounded-xl border border-border p-5 text-sm text-muted-foreground">Blog articles are temporarily unavailable. Visit the Auto Seedance blog to browse all guides.</p>
+        ) : imagePosts.length > 0 ? (
+          <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">{imagePosts.map((post, index) => <PostCard key={post._id} post={post} priority={index === 0} />)}</div>
+        ) : (
+          <p className="rounded-xl border border-border p-5 text-sm text-muted-foreground">New image-generation guides will appear here as they are published.</p>
+        )}
       </section>
 
       <section className="rounded-3xl border border-border bg-card p-7 text-center md:p-10">
