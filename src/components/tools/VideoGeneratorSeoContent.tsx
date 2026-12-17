@@ -3,6 +3,39 @@ import { ArrowRight, Camera, Check, Clapperboard, Focus, Image as ImageIcon, Mus
 import type { PostListItem } from "@/lib/sanity";
 import { ToolPageResources } from "@/components/tools/ToolPageResources";
 
+const sampleVideoReferences = [
+  {
+    number: "01",
+    title: "Coffee Pour: Product Detail",
+    type: "Product / lifestyle shot",
+    description: "A close-up beverage sequence with a clear subject, controlled pouring action, and a calm outdoor setting.",
+    poster: "https://images.pexels.com/videos/27938717/artisanal-cup-barista-at-home-caffeine-fix-ceramic-cup-27938717.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    source: "https://www.pexels.com/video/pouring-coffee-in-a-garden-setting-27938717/",
+    creator: "Çağrı KANMAZ",
+    prompt: "A slow-motion close-up of fresh coffee being poured into a handmade ceramic cup outdoors, soft morning light, shallow depth of field, steady camera, natural greenery in the background.",
+  },
+  {
+    number: "02",
+    title: "Ancient Architecture: Aerial Establishing Shot",
+    type: "Travel / documentary shot",
+    description: "A wide aerial composition that establishes the location before the camera moves closer to architectural details.",
+    poster: "https://images.pexels.com/videos/30414468/4k-aerial-aerial-by-drone-aerial-photography-ancient-architecture-30414468.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=900",
+    source: "https://www.pexels.com/video/drone-view-of-ancient-roman-amphitheater-ruins-30768967/",
+    creator: "Samir Smier",
+    prompt: "A smooth aerial establishing shot over an ancient stone amphitheatre at golden hour, slow forward drone movement, realistic weathered architecture, warm directional light, cinematic documentary composition.",
+  },
+  {
+    number: "03",
+    title: "Creator Presentation: Talking-Head Frame",
+    type: "Presenter / educational shot",
+    description: "A presenter-led framing reference for explainers, tutorials, product introductions, and direct-to-camera messages.",
+    poster: "https://images.pexels.com/videos/6324569/pexels-photo-6324569.jpeg?auto=compress&dpr=1&h=750&w=900",
+    source: "https://www.pexels.com/video/man-recording-himself-6324569/",
+    creator: "Vanessa Garcia",
+    prompt: "A medium close-up of a confident creator speaking directly to camera in a clean home studio, soft key light, subtle background depth, natural gestures, stable framing, realistic skin texture.",
+  },
+];
+
 export const videoGeneratorFaqs = [
   ["What does an AI video generator do?", "It creates a moving video clip from a written description. Depending on the selected mode, reference images, videos, or audio can also guide the result."],
   ["How is this different from an AI reel maker?", "This generator is designed for creating an individual video shot from a prompt or reference media. Reel Studio is a separate workflow for building a longer, multi-scene social video with script, narration, music, and captions."],
@@ -28,6 +61,36 @@ export function VideoGeneratorSeoContent({ initialPosts }: { initialPosts: PostL
           <a href="#video-workflow" className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Generation workflow <ArrowRight className="size-4" /></a>
         </div>
       </header>
+
+      <section id="video-sample-references" className="scroll-mt-24">
+        <div className="mb-7 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Sample video directions</p>
+          <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">See how different AI video shots can be directed</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">Use these references to explore product detail, establishing shots, and presenter framing. Each card includes a prompt direction you can adapt in the generator above.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {sampleVideoReferences.map((sample) => (
+            <article key={sample.number} className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              <a href={sample.source} target="_blank" rel="noreferrer" aria-label={`View source video for ${sample.title}`} className="relative block aspect-video overflow-hidden bg-muted">
+                <img src={sample.poster} alt={`${sample.title} video reference`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{sample.number}</span>
+                <span className="absolute bottom-3 right-3 inline-flex size-11 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-lg"><Play className="ml-0.5 size-4 fill-current" /></span>
+                <span className="absolute bottom-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">Video reference</span>
+              </a>
+              <div className="space-y-3 p-5">
+                <div><p className="text-[11px] font-semibold uppercase tracking-wide text-primary">{sample.type}</p><h3 className="mt-1 font-semibold leading-snug">{sample.title}</h3></div>
+                <p className="text-sm leading-6 text-muted-foreground">{sample.description}</p>
+                <div className="rounded-xl border border-border bg-muted/30 p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Prompt direction</p>
+                  <p className="mt-2 text-sm leading-6 text-foreground">{sample.prompt}</p>
+                </div>
+                <p className="text-[11px] text-muted-foreground">Reference footage by {sample.creator}. <a className="underline underline-offset-2 hover:text-foreground" href={sample.source} target="_blank" rel="noreferrer">View source on Pexels</a>.</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">These are free-to-use Pexels reference clips, not videos generated by Auto Seedance. Open a source to preview the footage; use the prompt direction to create your own version in the generator.</p>
+      </section>
 
       <section id="video-shot-design" className="scroll-mt-24">
         <div className="mb-7 max-w-3xl">
