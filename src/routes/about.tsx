@@ -221,9 +221,6 @@ function AboutPage() {
           </nav>
 
           <header className="mt-8 border-b border-border pb-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-              About AutoSeedance
-            </p>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight md:text-5xl">
               About AutoSeedance
             </h1>
