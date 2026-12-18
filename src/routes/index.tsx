@@ -12,7 +12,6 @@ import { PostCard } from "@/components/blog/PostCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   ArrowRight, BookOpen, Check, Clapperboard, Image as ImageIcon, Layers3,
   Play, Rocket, Sparkles, WandSparkles, Video, Volume2, Zap,
@@ -273,7 +272,24 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
 }
 
 function FAQ() {
-  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{homeFaqs.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return (
+    <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28">
+      <div className="mx-auto max-w-4xl px-4">
+        <SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating" />
+        <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-white/75 px-5">
+          {homeFaqs.map(([question, answer]) => (
+            <details key={question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-semibold">
+                <span>{question}</span>
+                <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function CTA() { return <section className="bg-gradient-to-b from-[#faf6f2] to-[#f4eef8] px-4 pb-20 md:pb-28"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/10 via-white/70 to-secondary/10 p-8 text-center shadow-sm backdrop-blur md:p-14"><div className="mx-auto max-w-3xl"><div className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg"><Zap className="size-6"/></div><h2 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">Have an idea? Make something from it.</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Create an image, generate a video, or turn your next idea into a reel. Start with the tool that fits your content and build from there.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/tools/reel-studio"><Button size="lg" className="btn-gradient border-0 text-white">Create a Reel <ArrowRight className="ml-1.5 size-4"/></Button></Link><Link to="/tools/image"><Button size="lg" variant="outline">Explore AI Image Generator</Button></Link></div></div></div></section>; }
