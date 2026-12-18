@@ -15,7 +15,7 @@ import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   ArrowRight, BookOpen, Check, Clapperboard, Image as ImageIcon, Layers3,
-  Play, Rocket, Sparkles, WandSparkles, Video, Volume2, Zap,
+  Play, Rocket, Sparkles, WandSparkles, Video, Volume2, Zap, Facebook, Instagram, Linkedin, Music2, Youtube,
 } from "lucide-react";
 import { fetchAllPosts, fetchPopularBlogPosts, type PostListItem } from "@/lib/sanity";
 
@@ -73,7 +73,7 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { posts: initialPosts, popularPosts: initialPopularPosts } = Route.useLoaderData();
   const { data: posts = initialPosts } = useQuery({ queryKey: ["sanity", "posts", "home"], queryFn: fetchAllPosts, initialData: initialPosts, staleTime: 60_000 });
-  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></div>;
+  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><SocialMediaStrip /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></div>;
 }
 
 function Hero() {
@@ -145,6 +145,35 @@ function CreatorOutcomes() {
     { icon: Volume2, title: 'Educators', text: 'Build explainers and educational videos with a structured script, scenes, voiceover and captions.' },
   ];
   return <section className="bg-gradient-to-br from-[#faf6f2] via-[#f2eef8] to-[#f7edf5] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><SectionIntro eyebrow="Built around real content work" title="Less tool switching. More publishing." description="The point is not to replace every creative application. It is to give creators a practical place to handle the most time-consuming parts of AI-assisted content creation."/><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map((item,i)=><motion.div key={item.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.06}} className="rounded-2xl border border-border bg-white/75 p-6 shadow-sm backdrop-blur"><item.icon className="size-6 text-primary"/><h3 className="mt-5 font-display text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p></motion.div>)}</div></div></section>;
+}
+
+
+function SocialMediaStrip() {
+  const channels = [
+    { name: "Facebook", icon: Facebook },
+    { name: "Instagram", icon: Instagram },
+    { name: "TikTok", icon: Music2 },
+    { name: "LinkedIn", icon: Linkedin },
+    { name: "YouTube", icon: Youtube },
+  ];
+  return (
+    <section aria-label="Follow AutoSeedance on social media" className="overflow-hidden border-y border-border bg-white/70 py-8">
+      <div className="mx-auto max-w-6xl px-4 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground">Follow AutoSeedance</p>
+        <p className="mt-2 text-sm text-muted-foreground">Find our official updates, tutorials, and new tool announcements on social media.</p>
+        <div className="relative mt-6 overflow-hidden">
+          <div className="flex w-max items-center gap-12 animate-social-marquee hover:[animation-play-state:paused]">
+            {[...channels, ...channels, ...channels, ...channels].map((channel, index) => (
+              <div key={channel.name + index} className="flex items-center gap-3 text-foreground/75">
+                <channel.icon className="size-6 text-primary" />
+                <span className="text-sm font-semibold">{channel.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function PricingPreview() {
