@@ -136,6 +136,94 @@ function outputPathFor(urlString) {
     : path.join(DIST, ...segments, "index.html");
 }
 
+const REQUIRED_FAQ_PATHS = new Set([
+  "/",
+  "/tools/image",
+  "/tools/video",
+  "/tools/reel-studio",
+  "/ai-image-generator",
+  "/ai-video-generator",
+  "/ai-reel-generator",
+]);
+
+function normalizeVisibleText(value) {
+  return value
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/\\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase();
+}
+
+function collectFaqPages(value, found = []) {
+  if (!value || typeof value !== "object") return found;
+  if (Array.isArray(value)) {
+    for (const item of value) collectFaqPages(item, found);
+    return found;
+  }
+  const types = Array.isArray(value["@type"]) ? value["@type"] : [value["@type"]];
+  if (types.includes("FAQPage")) found.push(value);
+  for (const child of Object.values(value)) collectFaqPages(child, found);
+  return found;
+}
+
+function assertCrawlableContentAndFaq(html, urlString) {
+  const pathname = new URL(urlString).pathname;
+  const bodyMatch = html.match(/<body\\b[^>]*>([\\s\\S]*?)<\\/body>/i);
+  if (!bodyMatch) throw new Error(`Prerender verification failed for ${urlString}: body content is missing`);
+
+  const visibleBody = bodyMatch[1]
+    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+  const normalizedBody = normalizeVisibleText(visibleBody);
+  if (normalizedBody.length < 160) {
+    throw new Error(`Prerender verification failed for ${urlString}: insufficient visible page content in initial HTML (${normalizedBody.length} characters)`);
+  }
+
+  const faqScripts = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const faqPages = [];
+  for (const match of faqScripts) {
+    let parsed;
+    try {
+      parsed = JSON.parse(match[1]);
+    } catch (error) {
+      throw new Error(`Prerender verification failed for ${urlString}: invalid JSON-LD (${error.message})`);
+    }
+    collectFaqPages(parsed, faqPages);
+  }
+
+  if (REQUIRED_FAQ_PATHS.has(pathname) && faqPages.length === 0) {
+    throw new Error(`Prerender verification failed for ${urlString}: required FAQPage structured data is missing`);
+  }
+
+  for (const faqPage of faqPages) {
+    const questions = Array.isArray(faqPage.mainEntity) ? faqPage.mainEntity : [];
+    if (questions.length === 0) {
+      throw new Error(`Prerender verification failed for ${urlString}: FAQPage has no questions`);
+    }
+    for (const question of questions) {
+      const name = normalizeVisibleText(String(question?.name || ""));
+      const answer = normalizeVisibleText(String(question?.acceptedAnswer?.text || ""));
+      if (!name || !answer) {
+        throw new Error(`Prerender verification failed for ${urlString}: FAQ question or accepted answer is empty`);
+      }
+      if (!normalizedBody.includes(name)) {
+        throw new Error(`Prerender verification failed for ${urlString}: FAQ question is in JSON-LD but missing from visible initial HTML: ${question.name}`);
+      }
+      if (!normalizedBody.includes(answer)) {
+        throw new Error(`Prerender verification failed for ${urlString}: FAQ answer is in JSON-LD but missing from visible initial HTML: ${question.name}`);
+      }
+    }
+  }
+}
+
 function assertPublicHtml(html, urlString) {
   if (!html.includes("<html") || !html.includes("<body")) {
     throw new Error(`Invalid SSR HTML for ${urlString}: document shell is missing`);
@@ -207,6 +295,7 @@ async function writeRoute(urlString, render, assets) {
   finalHtml = injectAdSense(finalHtml);
   finalHtml = injectGoogleAnalytics(finalHtml);
   assertPublicHtml(finalHtml, urlString);
+  assertCrawlableContentAndFaq(finalHtml, urlString);
 
   const output = outputPathFor(urlString);
   await fs.mkdir(path.dirname(output), { recursive: true });
@@ -325,7 +414,7 @@ async function main() {
   }
 
   console.log(`\n✓ Prerender complete: ${results.length} public HTML routes + ${noindexResults.length} noindex app routes + 404.html`);
-  console.log("✓ Initial HTML, metadata, canonical, H1, assets, AdSense (public-only) and Google Analytics verification passed");
+  console.log("✓ Initial HTML, metadata, canonical, H1, visible page content, FAQ answers, JSON-LD, assets, AdSense (public-only) and Google Analytics verification passed");
   console.log("✓ Unknown-route verification passed with HTTP 404");
 }
 
