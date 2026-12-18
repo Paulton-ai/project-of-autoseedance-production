@@ -17,7 +17,7 @@ export function categoryBadgeClass(category?: string) {
 
 export function PostCard({ post, priority = false }: { post: PostListItem; priority?: boolean }) {
   const cover = post.mainImage
-    ? urlFor(post.mainImage).width(800).height(450).fit("crop").auto("format").url()
+    ? urlFor(post.mainImage).width(800).height(450).fit("crop").format("webp").url()
     : null;
   const coverAlt = post.mainImage?.alt?.trim() || post.title;
 
@@ -91,9 +91,10 @@ export function PostCard({ post, priority = false }: { post: PostListItem; prior
           <Link
             to="/blog/$slug"
             params={{ slug: post.slug.current }}
+            aria-label={`Read more: ${post.title}`}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:gap-3"
           >
-            Read More <ArrowRight className="size-4" />
+            Read {post.title} <ArrowRight className="size-4" />
           </Link>
         </div>
       </div>

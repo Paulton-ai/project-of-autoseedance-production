@@ -12,7 +12,6 @@ import { PostCard } from "@/components/blog/PostCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   ArrowRight, BookOpen, Check, Clapperboard, Image as ImageIcon, Layers3,
   Play, Rocket, Sparkles, WandSparkles, Video, Volume2, Zap,
@@ -20,6 +19,14 @@ import {
 import { fetchAllPosts, fetchPopularBlogPosts, type PostListItem } from "@/lib/sanity";
 
 const SITE_URL = "https://www.autoseedance.site";
+const homeFaqs = [
+  ["What is Auto Seedance?", "Auto Seedance is an AI content creation platform focused on images, videos and short-form reels. It gives creators focused tools for generating visual assets and building social-ready content from ideas."],
+  ["Can I make a complete reel from an idea?", "Yes. Reel Studio is designed for that use case: start with an idea, generate a structured script and scenes, create the scene clips, add voiceover and captions, assemble the video and export the result."],
+  ["What can I use the AI image generator for?", "Use it for social graphics, thumbnails, visual concepts, illustrations, product ideas, creative references and other image-generation tasks."],
+  ["What can I use the AI video generator for?", "Use it for short AI video clips, visual storytelling, creative tests, social content, ads, b-roll concepts and scene development."],
+  ["Can I choose different video models?", "Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs."],
+  ["Do I need video-editing experience?", "The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea."],
+];
 const HERO_VIDEO = "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/sign/uploads/Untitled%20design.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80ZTVlNzIxOC0yZGFlLTRhNTEtODRkNS0yN2JjNGI0MzQ5MTEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ1cGxvYWRzL1VudGl0bGVkIGRlc2lnbi5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzgxOTM1Mzg1LCJleHAiOjIwOTcyOTUzODV9.wKr8TxfhrTfRlUzrE2FAI6K9bmmz-5I-ut6i5qVXWtg";
 
 export const Route = createFileRoute("/")({
@@ -35,18 +42,11 @@ export const Route = createFileRoute("/")({
       "@type": "ListItem", position: index + 1, name: post.title,
       url: `${SITE_URL}/blog/${post.slug.current}`,
     }));
-    const faqs = [
-      ["What is Auto Seedance?", "Auto Seedance is an AI content creation platform for generating images, videos, and short-form reels in one place. The goal is simple: help creators turn an idea into publish-ready visual content without jumping between a collection of separate tools."],
-      ["What can I create with Auto Seedance?", "You can create AI images, AI video clips, and short-form reels. The Reel Studio is designed around a complete creation process: start with an idea, generate a script, create scene clips, add voiceover and captions, assemble the result, and export the finished video."],
-      ["How does AI Reel Studio work?", "Describe the reel or longer video you want to make. Choose the niche, length, visual style, aspect ratio, model and voice settings. Auto Seedance can then generate the script and scenes, create clips, add voiceover and captions, assemble the video, and give you a final export."],
-      ["Which AI video models can I use?", "The current Reel Studio includes model choices such as Wan, Kling, Veo and Seedance. Model availability can change as providers update their APIs and models."],
-      ["Is Auto Seedance free?", "The image generator and other tools can have different access and credit requirements. Reel Studio is a credit-based creation tool, so its full generation pipeline is not presented as an unlimited free service."],
-      ["Who is Auto Seedance for?", "It is built for content creators, YouTubers, short-form creators, marketers, educators, small businesses and anyone who needs a faster way to turn ideas into visual content for social platforms."],
-    ];
+
     return {
       meta: [
-        { title: "AI Image Generator, AI Video Generator & AI Reel Studio | Auto Seedance" },
-        { name: "description", content: "Create AI images, generate AI videos, and turn ideas into finished reels with Auto Seedance. Write an idea, generate scenes, add voiceover and captions, edit, and export social-ready content from one creator platform." },
+        { title: "Auto Seedance: AI Image, Video & Reel Tools" },
+        { name: "description", content: "Create AI images, generate videos and build social-ready reels with Auto Seedance creator tools." },
         { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
         { property: "og:title", content: "Auto Seedance — AI Images, AI Videos & AI Reel Studio" },
         { property: "og:description", content: "One creator platform for AI image generation, AI video generation, and idea-to-reel content creation." },
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/")({
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Auto Seedance", applicationCategory: "MultimediaApplication", operatingSystem: "Web Browser", url: SITE_URL, description: "AI image, video and short-form content creation tools for creators." }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Auto Seedance", url: `${SITE_URL}/`, description: "AI image generator, AI video generator and AI Reel Studio for content creators.", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/blog/search?search={search_term_string}`, "query-input": "required name=search_term_string" } }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Latest Auto Seedance guides", itemListElement: blogItems }) },
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }) },
       ],
     };
   },
@@ -73,7 +73,7 @@ export const Route = createFileRoute("/")({
 function Landing() {
   const { posts: initialPosts, popularPosts: initialPopularPosts } = Route.useLoaderData();
   const { data: posts = initialPosts } = useQuery({ queryKey: ["sanity", "posts", "home"], queryFn: fetchAllPosts, initialData: initialPosts, staleTime: 60_000 });
-  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></div>;
+  return <div className="min-h-screen bg-gradient-to-b from-[#fbf8f4] via-[#f4f0f8] to-[#faf6f2] text-foreground"><Navbar /><main><Hero /><ToolOverview /><ReelStory /><HowItWorks /><CreatorOutcomes /><PricingPreview /><Comparison /><BlogSection posts={posts} popularPosts={initialPopularPosts} /><FAQ /><CTA /></main></div>;
 }
 
 function Hero() {
@@ -96,7 +96,7 @@ function Hero() {
       </motion.div>
       <motion.div initial={{ opacity: 0, scale: .985, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .7, delay: .3 }} className="mx-auto mt-14 max-w-5xl">
         <div className="glass glow-purple overflow-hidden rounded-3xl p-2 md:p-3"><div className="relative overflow-hidden rounded-2xl bg-black">
-          <video autoPlay loop muted playsInline preload="none" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
+          <video autoPlay loop muted playsInline preload="auto" poster="/og-image.png" className="aspect-video w-full object-cover" src={HERO_VIDEO} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-5 pt-20 text-left md:px-7 md:pb-7">
             <div className="flex items-center gap-3 text-sm font-medium text-white"><span className="grid size-9 place-items-center rounded-full bg-white/15 backdrop-blur"><Play className="ml-0.5 size-4 fill-current" /></span>From prompt to publish-ready content.</div>
           </div>
@@ -116,7 +116,30 @@ function ToolOverview() {
     { icon: Clapperboard, label: 'AI REEL STUDIO', title: 'Go from an idea to a finished short.', text: 'Describe the content you want to make, generate a structured script and scenes, create clips, add voiceover and captions, assemble the result and export the finished reel.', href: '/tools/reel-studio', action: 'Open Reel Studio', stat: 'Idea → reel' },
   ];
   return <section id="tools" className="bg-gradient-to-br from-[#fbf8f4] via-[#f4f0f8] to-[#f8eef5] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><SectionIntro eyebrow="Three ways to create" title="Pick the tool that matches the job" description="You do not need to learn a complicated production stack. Use a focused generator for a single asset, or use Reel Studio when you want to turn an idea into a complete short-form video." />
-    <div className="mt-12 grid gap-5 lg:grid-cols-3">{tools.map((tool, i) => <motion.div key={tool.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-70px' }} transition={{ duration: .5, delay: i * .07 }}><Card className="group h-full overflow-hidden border-border/80 bg-white/80 p-0 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl"><div className="relative border-b border-border bg-gradient-to-br from-primary/10 via-white/60 to-secondary/10 p-7"><div className="flex items-center justify-between"><span className="rounded-full border border-border bg-white/80 px-2.5 py-1 text-[10px] font-bold tracking-[.15em] text-muted-foreground">{tool.label}</span><tool.icon className="size-6 text-primary" /></div><div className="mt-10 flex items-end justify-between"><div className="font-display text-4xl font-bold tracking-tight">{tool.stat}</div><div className="size-16 rounded-2xl border border-white/80 bg-white/80 shadow-sm" /></div></div><div className="flex h-full flex-col p-7"><h3 className="font-display text-xl font-bold">{tool.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{tool.text}</p><div className="mt-6 space-y-2 text-sm">{['Fast browser-based creation','Creator-friendly controls','Export and keep your output'].map(x => <div key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{x}</div>)}</div><Link to={tool.href} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">{tool.action}<ArrowRight className="size-4" /></Link></div></Card></motion.div>)}</div>
+    <div className="mt-12 grid gap-5 lg:grid-cols-3">{tools.map((tool, i) => {
+      const ToolIcon = tool.icon;
+      return <motion.div key={tool.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-70px' }} transition={{ duration: .5, delay: i * .07 }}>
+        <Card className="group h-full overflow-hidden border-border/80 bg-white/80 p-0 shadow-sm backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div className="border-b border-border bg-gradient-to-br from-primary/10 via-white/60 to-secondary/10 p-7">
+            <div className="flex items-center">
+              <span className="rounded-full border border-border bg-white/80 px-2.5 py-1 text-[10px] font-bold tracking-[.15em] text-muted-foreground">{tool.label}</span>
+            </div>
+            <div className="mt-10 flex min-h-16 items-end justify-between gap-4">
+              <div className="font-display text-4xl font-bold tracking-tight">{tool.stat}</div>
+              <div className="grid size-16 shrink-0 place-items-center rounded-2xl border border-primary/10 bg-white/90 text-primary shadow-sm">
+                <ToolIcon aria-hidden="true" className="size-7 stroke-[1.8]" />
+              </div>
+            </div>
+          </div>
+          <div className="flex h-full flex-col p-7">
+            <h3 className="font-display text-xl font-bold">{tool.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{tool.text}</p>
+            <div className="mt-6 space-y-2 text-sm">{['Fast browser-based creation','Creator-friendly controls','Export and keep your output'].map(x => <div key={x} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{x}</div>)}</div>
+            <Link to={tool.href} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">{tool.action}<ArrowRight className="size-4" /></Link>
+          </div>
+        </Card>
+      </motion.div>;
+    })}</div>
   </div></section>;
 }
 
@@ -249,15 +272,24 @@ function BlogSection({ posts, popularPosts }: { posts: PostListItem[]; popularPo
 }
 
 function FAQ() {
-  const items = [
-    ['What is Auto Seedance?','Auto Seedance is an AI content creation platform focused on images, videos and short-form reels. It gives creators focused tools for generating visual assets and building social-ready content from ideas.'],
-    ['Can I make a complete reel from an idea?','Yes. Reel Studio is designed for that use case: start with an idea, generate a structured script and scenes, create the scene clips, add voiceover and captions, assemble the video and export the result.'],
-    ['What can I use the AI image generator for?','Use it for social graphics, thumbnails, visual concepts, illustrations, product ideas, creative references and other image-generation tasks.'],
-    ['What can I use the AI video generator for?','Use it for short AI video clips, visual storytelling, creative tests, social content, ads, b-roll concepts and scene development.'],
-    ['Can I choose different video models?','Reel Studio currently exposes model choices including Wan, Kling, Veo and Seedance. Availability may change as providers update their models and APIs.'],
-    ['Do I need video-editing experience?','The tools are designed to keep the creation process approachable. Reel Studio provides controls for script, scenes, voiceover, captions, model, style and final assembly so you can focus on the content idea.'],
-  ];
-  return <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28"><div className="mx-auto max-w-4xl px-4"><SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating"/><Accordion type="single" collapsible className="mt-10">{items.map(([q,a],i)=><AccordionItem key={q} value={`item-${i}`}><AccordionTrigger className="text-left font-display font-semibold">{q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>;
+  return (
+    <section id="faq" className="bg-gradient-to-b from-[#f1eef8] to-[#faf6f2] py-24 md:py-28">
+      <div className="mx-auto max-w-4xl px-4">
+        <SectionIntro eyebrow="Questions creators ask" title="Everything you need to know before creating" />
+        <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-white/75 px-5">
+          {homeFaqs.map(([question, answer]) => (
+            <details key={question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-semibold">
+                <span>{question}</span>
+                <span aria-hidden="true" className="shrink-0 text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function CTA() { return <section className="bg-gradient-to-b from-[#faf6f2] to-[#f4eef8] px-4 pb-20 md:pb-28"><div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/10 via-white/70 to-secondary/10 p-8 text-center shadow-sm backdrop-blur md:p-14"><div className="mx-auto max-w-3xl"><div className="mx-auto grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lg"><Zap className="size-6"/></div><h2 className="mt-6 font-display text-4xl font-bold tracking-tight md:text-5xl">Have an idea? Make something from it.</h2><p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Create an image, generate a video, or turn your next idea into a reel. Start with the tool that fits your content and build from there.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/tools/reel-studio"><Button size="lg" className="btn-gradient border-0 text-white">Create a Reel <ArrowRight className="ml-1.5 size-4"/></Button></Link><Link to="/tools/image"><Button size="lg" variant="outline">Explore AI Image Generator</Button></Link></div></div></div></section>; }

@@ -3,6 +3,13 @@ import { Navbar } from "@/components/site/Navbar";
 
 const SITE_URL = "https://www.autoseedance.site";
 
+const aiImageFaqs = [
+                ["Can I create images from text prompts?", "Yes. The main workflow is prompt-based generation, with supported reference inputs and style/output controls."],
+                ["What styles are available?", "The current interface lists realistic photo, digital illustration, vector art, 3D render, anime/manga, oil painting, and watercolor."],
+                ["Can I use reference images?", "Yes. The current tool supports multiple reference images to guide the generation. Make sure you have the necessary rights to anything you upload."],
+                ["Is the AI image generator free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while generation costs and paid plans are shown in the product interface."],
+              ];
+
 export const Route = createFileRoute("/ai-image-generator")({
   component: AIImageGeneratorPage,
   head: () => ({
@@ -26,6 +33,7 @@ export const Route = createFileRoute("/ai-image-generator")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-image-generator` }],
     scripts: [
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: aiImageFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -125,12 +133,7 @@ function AIImageGeneratorPage() {
           <section className="mt-16">
             <h2 className="font-display text-3xl font-bold">AI image generator FAQ</h2>
             <div className="mt-6 space-y-5">
-              {[
-                ["Can I create images from text prompts?", "Yes. The main workflow is prompt-based generation, with supported reference inputs and style/output controls."],
-                ["What styles are available?", "The current interface lists realistic photo, digital illustration, vector art, 3D render, anime/manga, oil painting, and watercolor."],
-                ["Can I use reference images?", "Yes. The current tool supports multiple reference images to guide the generation. Make sure you have the necessary rights to anything you upload."],
-                ["Is the AI image generator free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while generation costs and paid plans are shown in the product interface."],
-              ].map(([q, a]) => (
+              {aiImageFaqs.map(([q, a]) => (
                 <div key={q} className="rounded-2xl border border-border bg-card p-6">
                   <h3 className="font-semibold">{q}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{a}</p>
@@ -142,9 +145,8 @@ function AIImageGeneratorPage() {
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="font-display text-2xl font-bold">Continue exploring</h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <Link to="/ai-video-generator" className="text-primary hover:underline">AI video generator</Link>
-              <Link to="/ai-reel-generator" className="text-primary hover:underline">AI reel generator</Link>
-              <Link to="/how-we-test-ai-video-tools" className="text-primary hover:underline">How we test AI video tools</Link>
+              <Link to="/tools/video" className="text-primary hover:underline">AI video generator</Link>
+              <Link to="/tools/reel-studio" className="text-primary hover:underline">AI reel generator</Link>
               <Link to="/blog" className="text-primary hover:underline">AI image tutorials</Link>
             </div>
           </section>

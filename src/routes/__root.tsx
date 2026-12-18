@@ -51,6 +51,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset?: () => void }
 }
 
 const SITE_URL = "https://www.autoseedance.site";
+const GA_MEASUREMENT_ID = "G-KFFD4XT5W6";
 const SITE_TITLE = "Auto Seedance — Free AI Image & Video Generator";
 const SITE_DESC = "Create stunning AI images and videos for free. Professional AI generation platform powered by Seedream, Veo 3, Meta AI, and Grok. Start with 30 free credits.";
 const APP_SHELL_PREFIXES = ["/dashboard", "/auth", "/payment"];
@@ -102,13 +103,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-KFFD4XT5W6",
-        async: true,
-      },
-      {
-        children: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-KFFD4XT5W6');",
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -138,13 +132,48 @@ function RootComponent() {
     if (isAppShellRoute(location.pathname) || location.pathname === "/blog/search") return;
     const robotsMeta = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
     if (/noindex/i.test(robotsMeta)) return;
-    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = ADSENSE_SRC;
-    script.crossOrigin = "anonymous";
-    document.head.appendChild(script);
+    let cancelled = false;
+    const loadThirdPartyScripts = () => {
+      if (cancelled) return;
+      const analyticsWindow = window as Window & {
+        dataLayer?: unknown[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+      analyticsWindow.gtag = analyticsWindow.gtag || function (...args: unknown[]) {
+        analyticsWindow.dataLayer?.push(args);
+      };
+      analyticsWindow.gtag("js", new Date());
+      analyticsWindow.gtag("config", GA_MEASUREMENT_ID);
+
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+        const analyticsScript = document.createElement("script");
+        analyticsScript.async = true;
+        analyticsScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+        document.head.appendChild(analyticsScript);
+      }
+      if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+        const adsScript = document.createElement("script");
+        adsScript.async = true;
+        adsScript.src = ADSENSE_SRC;
+        adsScript.crossOrigin = "anonymous";
+        document.head.appendChild(adsScript);
+      }
+    };
+
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(loadThirdPartyScripts, { timeout: 4000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(idleId);
+      };
+    }
+    const timeoutId = window.setTimeout(loadThirdPartyScripts, 1800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+    };
   }, [location.pathname]);
 
   return (

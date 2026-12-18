@@ -1,9 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Image as ImageIcon, Sparkles, WandSparkles, Layers3, Maximize2, Palette, Images, CreditCard, ShieldCheck, Lightbulb, Video, Clapperboard, Presentation, Printer, Camera } from "lucide-react";
+import { ArrowRight, Image as ImageIcon, Sparkles, WandSparkles, Layers3, Maximize2, Palette, Images, CreditCard, ShieldCheck, Lightbulb, Clapperboard, Presentation, Printer, Camera } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { PostListItem } from "@/lib/sanity";
-import { urlFor } from "@/lib/sanity";
+import { ToolPageResources } from "@/components/tools/ToolPageResources";
 import type { LucideIcon } from "lucide-react";
 
 const styles = [
@@ -16,7 +15,7 @@ const styles = [
   { name: "Watercolor", description: "Soft washes, delicate edges and translucent colour.", imageUrl: "https://vcercajwtbjbvjhzivjb.supabase.co/storage/v1/object/public/image-style-gallery/watercolor.webp" },
 ];
 
-const faqs = [
+export const imageGeneratorFaqs = [
   ["What is GPT Image 2.5?", "GPT Image 2.5 is OpenAI’s newer image-generation family. Its API includes Flare and Sunburst. Flare is aimed at fast everyday generation, Sunburst at work that needs more detail and tighter control. ChatGPT uses a separate experience called ChatGPT Images 2.5."],
   ["What is the difference between Flare and Sunburst?", "Flare is the quicker, lower-cost option at 6 credits, suited to social graphics and thumbnails. Sunburst costs 10 credits and is meant for polished concepts, detailed layouts and prompts where precision matters."],
   ["Which model should I start with?", "Start with Seedream 4.5 or Flare while you work out your prompt, then move to Sunburst when the idea is clear and you want the most detail."],
@@ -161,27 +160,14 @@ export function ImageGeneratorSeoContent({ latestPosts }: { latestPosts: PostLis
       <section>
         <SectionTitle title="Frequently asked questions">Answers about models, styles, reference images, sizes and credit use.</SectionTitle>
         <div className="divide-y divide-border rounded-2xl border border-border bg-card px-5">
-          {faqs.map(([question, answer], index) => <details key={question} className="group py-4" open={index === 0}><summary className="cursor-pointer list-none pr-8 font-medium marker:hidden"><span className="flex items-center justify-between gap-4">{question}<span className="text-primary transition-transform group-open:rotate-45">+</span></span></summary><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p></details>)}
+          {imageGeneratorFaqs.map(([question, answer], index) => <details key={question} className="group py-4" open={index === 0}><summary className="cursor-pointer list-none pr-8 font-medium marker:hidden"><span className="flex items-center justify-between gap-4">{question}<span className="text-primary transition-transform group-open:rotate-45">+</span></span></summary><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">{answer}</p></details>)}
         </div>
-      </section>
-
-      <section>
-        <SectionTitle title="More Auto Seedance tools">Turn your images into video, or explore other creative tools on Auto Seedance.</SectionTitle>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card className="flex flex-col border-border bg-card p-6"><Video className="size-6 text-primary" /><h3 className="mt-4 font-display text-lg font-semibold">AI Video Generator</h3><p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">Create video content from text prompts with the Auto Seedance video tool.</p><Button asChild variant="outline" className="mt-5 w-fit"><Link to="/tools/video">Explore video generator <ArrowRight className="ml-2 size-4" /></Link></Button></Card>
-          <Card className="flex flex-col border-border bg-card p-6"><Clapperboard className="size-6 text-primary" /><h3 className="mt-4 font-display text-lg font-semibold">AI Reel Studio</h3><p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">Explore the reel creation workflow for short-form video projects.</p><Button asChild variant="outline" className="mt-5 w-fit"><Link to="/tools/reel-studio">Explore Reel Studio <ArrowRight className="ml-2 size-4" /></Link></Button></Card>
-        </div>
-      </section>
-
-      <section>
-        <SectionTitle title="Latest from the Auto Seedance blog">Guides, prompts and updates from our blog.</SectionTitle>
-        {latestPosts.length > 0 ? <div className="grid gap-4 md:grid-cols-3">{latestPosts.slice(0, 3).map((post) => <Card key={post._id} className="overflow-hidden border-border bg-card"><Link to="/blog/$slug" params={{ slug: post.slug.current }} className="block">{post.mainImage ? <img src={urlFor(post.mainImage).width(640).height(400).fit("crop").url()} alt={post.mainImage.alt || post.title} loading="lazy" width="640" height="400" className="aspect-[8/5] w-full object-cover" /> : <div className="flex aspect-[8/5] items-center justify-center bg-muted"><ImageIcon className="size-8 text-muted-foreground" /></div>}<div className="p-5"><p className="text-xs text-muted-foreground">{new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p><h3 className="mt-2 font-semibold leading-snug">{post.title}</h3>{post.excerpt && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{post.excerpt}</p>}</div></Link></Card>)}</div> : <p className="text-sm text-muted-foreground">Recent articles will appear here when published.</p>}
-        <Button asChild variant="outline" className="mt-6"><Link to="/blog">Read all posts <ArrowRight className="ml-2 size-4" /></Link></Button>
       </section>
 
       <section className="rounded-3xl border border-border bg-card p-7 text-center md:p-10">
         <Lightbulb className="mx-auto size-7 text-primary" /><h2 className="mt-3 font-display text-2xl md:text-3xl font-bold">Ready to try your first prompt?</h2><p className="mx-auto mt-3 max-w-2xl text-muted-foreground">Pick a model, write one clear sentence and generate. Refine from there.</p><Button asChild className="mt-6 btn-gradient text-white border-0"><a href="#top">Start generating <ArrowRight className="ml-2 size-4" /></a></Button>
       </section>
+      <ToolPageResources currentTool="image" initialPosts={latestPosts} />
     </div>
   );
 }

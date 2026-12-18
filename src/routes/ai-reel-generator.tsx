@@ -3,11 +3,18 @@ import { Navbar } from "@/components/site/Navbar";
 
 const SITE_URL = "https://www.autoseedance.site";
 
+const aiReelFaqs = [
+                ["Can I create a complete reel from one idea?", "Reel Studio is designed to take an idea through script and scene planning, generation, voiceover, captions, assembly, and export. Review each stage before publishing."],
+                ["Is the AI reel generator free?", "Auto Seedance uses credits. The site currently presents 30 promotional credits for new users; full generation uses credits according to the current product and pricing rules."],
+                ["Can I edit the generated script?", "Yes. The workflow is designed so you can review and adjust the generated scene structure and narration before continuing with generation."],
+                ["Should I publish an AI-generated reel without checking it?", "No. Check the script, visuals, audio, captions, rights, and factual claims before publishing, especially for advertising, news, finance, health, or other sensitive topics."],
+              ];
+
 export const Route = createFileRoute("/ai-reel-generator")({
   component: AIReelGeneratorPage,
   head: () => ({
     meta: [
-      { title: "AI Reel Generator — Create Short Videos From Ideas | Auto Seedance" },
+      { title: "AI Reel Generator: Create Short Videos | Auto Seedance" },
       {
         name: "description",
         content:
@@ -26,6 +33,7 @@ export const Route = createFileRoute("/ai-reel-generator")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-reel-generator` }],
     scripts: [
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: aiReelFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -119,12 +127,7 @@ function AIReelGeneratorPage() {
           <section className="mt-16">
             <h2 className="font-display text-3xl font-bold">AI reel generator FAQ</h2>
             <div className="mt-6 space-y-5">
-              {[
-                ["Can I create a complete reel from one idea?", "Reel Studio is designed to take an idea through script and scene planning, generation, voiceover, captions, assembly, and export. Review each stage before publishing."],
-                ["Is the AI reel generator free?", "Auto Seedance uses credits. The site currently presents 30 promotional credits for new users; full generation uses credits according to the current product and pricing rules."],
-                ["Can I edit the generated script?", "Yes. The workflow is designed so you can review and adjust the generated scene structure and narration before continuing with generation."],
-                ["Should I publish an AI-generated reel without checking it?", "No. Check the script, visuals, audio, captions, rights, and factual claims before publishing, especially for advertising, news, finance, health, or other sensitive topics."],
-              ].map(([q, a]) => (
+              {aiReelFaqs.map(([q, a]) => (
                 <div key={q} className="rounded-2xl border border-border bg-card p-6">
                   <h3 className="font-semibold">{q}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{a}</p>
@@ -136,9 +139,8 @@ function AIReelGeneratorPage() {
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="font-display text-2xl font-bold">Continue exploring</h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <Link to="/ai-video-generator" className="text-primary hover:underline">AI video generator</Link>
-              <Link to="/ai-image-generator" className="text-primary hover:underline">AI image generator</Link>
-              <Link to="/how-we-test-ai-video-tools" className="text-primary hover:underline">How we test AI video tools</Link>
+              <Link to="/tools/video" className="text-primary hover:underline">AI video generator</Link>
+              <Link to="/tools/image" className="text-primary hover:underline">AI image generator</Link>
               <Link to="/blog" className="text-primary hover:underline">AI creation tutorials</Link>
             </div>
           </section>

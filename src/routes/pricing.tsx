@@ -44,8 +44,8 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
   head: () => ({
     meta: [
-      { title: "Pricing — Free AI Image & Video Generation Credits | Auto Seedance" },
-      { name: "description", content: "Simple credit-based pricing for AI image and video generation. Start free with 30 credits. Image generation 5 credits, video generation 30 credits. No credit card required. Flexible monthly plans available." },
+      { title: "AI Image & Video Generator Pricing | Auto Seedance" },
+      { name: "description", content: "See Auto Seedance credit costs for AI image and video generation, plus available monthly plans." },
       { name: "keywords", content: "AI image generator pricing, AI video generator cost, free AI credits, credit-based AI generation, Auto Seedance pricing, affordable AI generation" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Pricing — Free AI Image & Video Generation Credits" },

@@ -28,10 +28,11 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = loaderData?.post as PostDetail | undefined;
     if (!post) return {};
     const url = `${SITE_URL}/blog/${params.slug}`;
-    const title = post.seoTitle || `${post.title} | Auto Seedance Blog`;
+    const rawTitle = post.seoTitle || post.title;
+    const title = rawTitle.length > 60 ? `${rawTitle.slice(0, 57).replace(/\s+\S*$/, "")}…` : rawTitle;
     const description = post.seoDescription || post.excerpt || `${post.title} — read on the Auto Seedance blog.`;
     const ogImage = post.mainImage
-      ? urlFor(post.mainImage).width(1200).height(630).fit("crop").auto("format").url()
+      ? urlFor(post.mainImage).width(1200).height(630).fit("crop").format("webp").url()
       : `${SITE_URL}/og-image.png`;
     const authorImage = post.authorImage
       ? urlFor(post.authorImage).width(160).height(160).fit("crop").auto("format").url()

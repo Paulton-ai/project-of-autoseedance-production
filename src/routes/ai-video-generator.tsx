@@ -3,11 +3,18 @@ import { Navbar } from "@/components/site/Navbar";
 
 const SITE_URL = "https://www.autoseedance.site";
 
+const aiVideoFaqs = [
+                ["Can I generate vertical videos for Shorts and Reels?", "Yes. The current generator exposes a 9:16 portrait option, alongside 16:9 landscape and 1:1 square output."],
+                ["How long can a generated clip be?", "The available duration depends on the current generator settings and selected model. The tool interface is the source of truth for the options available at generation time."],
+                ["Is AI video generation free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while individual generation costs and paid plans are shown in the product interface."],
+                ["Can I use AI-generated video commercially?", "Commercial use depends on your plan, the applicable model provider terms, the rights to supplied inputs, and applicable law. Review the current Terms before publishing paid or branded work."],
+              ];
+
 export const Route = createFileRoute("/ai-video-generator")({
   component: AIVideoGeneratorPage,
   head: () => ({
     meta: [
-      { title: "AI Video Generator — Create Text-to-Video Clips | Auto Seedance" },
+      { title: "AI Video Generator: Text to Video | Auto Seedance" },
       {
         name: "description",
         content:
@@ -26,6 +33,7 @@ export const Route = createFileRoute("/ai-video-generator")({
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/ai-video-generator` }],
     scripts: [
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: aiVideoFaqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -59,7 +67,7 @@ function AIVideoGeneratorPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/tools/video" className="rounded-xl btn-gradient px-5 py-3 text-sm font-semibold text-white">Open AI Video Generator</Link>
-              <Link to="/ai-reel-generator" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Build a complete reel</Link>
+              <Link to="/tools/reel-studio" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Build a complete reel</Link>
             </div>
           </header>
 
@@ -125,12 +133,7 @@ function AIVideoGeneratorPage() {
           <section className="mt-16">
             <h2 className="font-display text-3xl font-bold">AI video generator FAQ</h2>
             <div className="mt-6 space-y-5">
-              {[
-                ["Can I generate vertical videos for Shorts and Reels?", "Yes. The current generator exposes a 9:16 portrait option, alongside 16:9 landscape and 1:1 square output."],
-                ["How long can a generated clip be?", "The available duration depends on the current generator settings and selected model. The tool interface is the source of truth for the options available at generation time."],
-                ["Is AI video generation free?", "Auto Seedance uses credits. The public pricing page currently presents 30 promotional credits for new users, while individual generation costs and paid plans are shown in the product interface."],
-                ["Can I use AI-generated video commercially?", "Commercial use depends on your plan, the applicable model provider terms, the rights to supplied inputs, and applicable law. Review the current Terms before publishing paid or branded work."],
-              ].map(([q, a]) => (
+              {aiVideoFaqs.map(([q, a]) => (
                 <div key={q} className="rounded-2xl border border-border bg-card p-6">
                   <h3 className="font-semibold">{q}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{a}</p>
@@ -142,9 +145,8 @@ function AIVideoGeneratorPage() {
           <section className="mt-16 border-t border-border pt-10">
             <h2 className="font-display text-2xl font-bold">Continue exploring</h2>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <Link to="/ai-reel-generator" className="text-primary hover:underline">AI reel generator</Link>
-              <Link to="/ai-image-generator" className="text-primary hover:underline">AI image generator</Link>
-              <Link to="/how-we-test-ai-video-tools" className="text-primary hover:underline">How we test AI video tools</Link>
+              <Link to="/tools/reel-studio" className="text-primary hover:underline">AI reel generator</Link>
+              <Link to="/tools/image" className="text-primary hover:underline">AI image generator</Link>
               <Link to="/blog" className="text-primary hover:underline">AI video tutorials</Link>
             </div>
           </section>

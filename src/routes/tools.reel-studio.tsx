@@ -18,9 +18,11 @@ import { useSession } from "@/lib/auth";
 import { toast } from "sonner";
 import { Film, Sparkles, Upload, X, Coins, Wand2, ArrowLeft, Loader2, Pencil, Check, Download, Link as LinkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ReelStudioSeoContent } from "@/components/tools/ReelStudioSeoContent";
+import { ReelStudioSeoContent, reelStudioFaqs } from "@/components/tools/ReelStudioSeoContent";
+import { fetchAllPosts } from "@/lib/sanity";
 
 export const Route = createFileRoute("/tools/reel-studio")({
+  loader: async () => ({ blogPosts: await fetchAllPosts() }),
   component: ReelStudioPage,
   head: () => ({
     meta: [
@@ -90,15 +92,7 @@ export const Route = createFileRoute("/tools/reel-studio")({
             },
             {
               "@type": "FAQPage",
-              mainEntity: [
-                { "@type": "Question", name: "What is an AI reel generator?", acceptedAnswer: { "@type": "Answer", text: "An AI reel generator helps turn a written idea into a short-form video. Auto Seedance Reel Studio structures an idea into a script and scenes, then provides a workflow for generating clips, adding narration and captions, assembling the result, and exporting a finished reel." } },
-                { "@type": "Question", name: "How do I create a reel with Auto Seedance?", acceptedAnswer: { "@type": "Answer", text: "Enter a clear video idea, choose a niche and length, select a visual style, aspect ratio, model, and quality mode, then configure voiceover, music, and captions. Generate and review the script before approving the video generation step." } },
-                { "@type": "Question", name: "Can I create Instagram Reels and YouTube Shorts?", acceptedAnswer: { "@type": "Answer", text: "The 9:16 portrait option is designed for vertical short-form placements such as Instagram Reels, TikTok, and YouTube Shorts. Review the final crop and platform requirements before publishing." } },
-                { "@type": "Question", name: "Which AI video models are available?", acceptedAnswer: { "@type": "Answer", text: "The current model selector lists Wan 2.5 / 2.6, Kling 1.6 / 2.6, Veo 3, and Seedance 2.0. Availability can depend on the selected workflow and provider configuration." } },
-                { "@type": "Question", name: "Can I add an AI voiceover and background music?", acceptedAnswer: { "@type": "Answer", text: "You can enable AI-generated narration and optionally add a mood-matching background soundtrack. The available voice and music controls are shown in the Reel Studio interface." } },
-                { "@type": "Question", name: "Can I add subtitles to my reel?", acceptedAnswer: { "@type": "Answer", text: "Auto Captions can burn subtitles into the reel in sync with the voiceover. Available caption choices include Karaoke Word-Highlight, Simple Subtitle, and None." } },
-                { "@type": "Question", name: "How much does an AI reel cost?", acceptedAnswer: { "@type": "Answer", text: "The cost estimate changes with the selected length, quality mode, voiceover, and captions. The interface displays the estimated credit total before you generate. Credits are deducted when generation starts, and the interface states that failed generations are refunded automatically." } },
-              ],
+              mainEntity: reelStudioFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
             },
           ],
         }),
@@ -138,6 +132,7 @@ const CAPTION_STYLES = [
 ] as const;
 
 function ReelStudioPage() {
+  const { blogPosts } = Route.useLoaderData();
   const { user } = useSession();
   const [authGateOpen, setAuthGateOpen] = useState(false);
   const [creditsDialog, setCreditsDialog] = useState<{ open: boolean; balance: number }>({ open: false, balance: 0 });
@@ -837,7 +832,7 @@ function ReelStudioPage() {
             </aside>
           </div>
           )}
-          {view === "input" && <ReelStudioSeoContent />}
+          {view === "input" && <ReelStudioSeoContent initialPosts={blogPosts} />}
         </div>
 
       </main>
