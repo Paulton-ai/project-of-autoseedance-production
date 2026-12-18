@@ -9,7 +9,6 @@ import {
   Instagram,
   Linkedin,
   Music2,
-  Sparkles,
   Video,
   Youtube,
 } from "lucide-react";
