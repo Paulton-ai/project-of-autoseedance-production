@@ -71,19 +71,6 @@ export const Route = createFileRoute("/pricing")({
           ],
         }),
       },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "How much does AI image generation cost?", acceptedAnswer: { "@type": "Answer", text: "Each AI image generation costs 5 credits. You start with 30 free credits, giving you 6 free images. Paid plans offer more credits at better rates." } },
-            { "@type": "Question", name: "How much does AI video generation cost?", acceptedAnswer: { "@type": "Answer", text: "Each AI video generation costs 30 credits. Video generation is more resource-intensive, including AI audio and higher processing requirements." } },
-            { "@type": "Question", name: "Do credits expire?", acceptedAnswer: { "@type": "Answer", text: "Credits on paid plans reset monthly with your subscription. Free credits from sign-up have no expiration." } },
-            { "@type": "Question", name: "Can I use credits for both images and videos?", acceptedAnswer: { "@type": "Answer", text: "Yes, credits are flexible and can be used across all AI tools. Use them for images, videos, or a mix of both." } },
-          ],
-        }),
-      },
     ],
   }),
 });
