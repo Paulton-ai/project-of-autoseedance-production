@@ -154,9 +154,9 @@ function normalizeVisibleText(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
     .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
 }
@@ -175,19 +175,19 @@ function collectFaqPages(value, found = []) {
 
 function assertCrawlableContentAndFaq(html, urlString) {
   const pathname = new URL(urlString).pathname;
-  const bodyMatch = html.match(/<body\\b[^>]*>([\\s\\S]*?)<\\/body>/i);
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
   if (!bodyMatch) throw new Error(`Prerender verification failed for ${urlString}: body content is missing`);
 
   const visibleBody = bodyMatch[1]
-    .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ");
   const normalizedBody = normalizeVisibleText(visibleBody);
   if (normalizedBody.length < 160) {
     throw new Error(`Prerender verification failed for ${urlString}: insufficient visible page content in initial HTML (${normalizedBody.length} characters)`);
   }
 
-  const faqScripts = [...html.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const faqScripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const faqPages = [];
   for (const match of faqScripts) {
     let parsed;
