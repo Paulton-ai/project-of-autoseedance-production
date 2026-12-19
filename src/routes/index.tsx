@@ -45,8 +45,8 @@ export const Route = createFileRoute("/")({
     ];
     return {
       meta: [
-        { title: "AI Image Generator, AI Video Generator & AI Reel Studio | Auto Seedance" },
-        { name: "description", content: "Create AI images, generate AI videos, and turn ideas into finished reels with Auto Seedance. Write an idea, generate scenes, add voiceover and captions, edit, and export social-ready content from one creator platform." },
+        { title: "AI Image, Video & Reel Creator | Auto Seedance" },
+        { name: "description", content: "Create AI images, generate videos, and turn ideas into finished reels with Auto Seedance. Build social-ready content in one creator platform." },
         { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
         { property: "og:title", content: "Auto Seedance — AI Images, AI Videos & AI Reel Studio" },
         { property: "og:description", content: "One creator platform for AI image generation, AI video generation, and idea-to-reel content creation." },
