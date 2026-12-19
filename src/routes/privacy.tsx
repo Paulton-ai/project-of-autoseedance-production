@@ -31,7 +31,7 @@ function PrivacyPage() {
       <section className="pb-24 pt-36 sm:pt-40">
         <article className="mx-auto max-w-3xl px-4">
           <h1 className="font-display text-4xl font-bold tracking-tight text-foreground">Privacy Policy</h1>
-          <p className="mt-2 text-xs text-muted-foreground">Last updated: December 19, 2026</p>
+          <p className="mt-2 text-xs text-muted-foreground">Last updated: December 20, 2026</p>
 
           <p className="mt-6 text-sm leading-7 text-muted-foreground">
             AutoSeedance ("AutoSeedance," "we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, process, and protect information when you visit{" "}
