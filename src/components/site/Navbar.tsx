@@ -157,22 +157,15 @@ export function Navbar() {
           </div>
         </div>
       </div>
-      <nav
-        aria-label="Legal and company links"
-        className="mt-2 w-full border-y border-[#ea580c] bg-[#f97316] text-white shadow-sm"
-      >
-        <div className="mx-auto flex min-h-9 max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2 text-xs font-medium sm:text-sm">
-          <Link to="/privacy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Privacy Policy</Link>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
-          <Link to="/terms" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Terms &amp; Conditions</Link>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
-          <Link to="/refund-policy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Refund Policy</Link>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
-          <Link to="/contact" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Contact</Link>
-          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
-          <Link to="/about" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">About Us</Link>
+        <div className="mt-2 flex min-h-7 items-center justify-end rounded-b-xl border-t border-[#ea580c] bg-[#f97316] px-3 py-1">
+          <nav aria-label="Legal links" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-0.5 text-[10px] font-medium leading-none text-white sm:gap-x-4 sm:text-[11px]">
+            <Link to="/privacy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Privacy</Link>
+            <Link to="/terms" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Terms</Link>
+            <Link to="/refund-policy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Refund Policy</Link>
+            <Link to="/contact" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Contact</Link>
+            <Link to="/about" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">About</Link>
+          </nav>
         </div>
-      </nav>
     </header>
   );
 }
