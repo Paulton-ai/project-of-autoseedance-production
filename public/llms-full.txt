@@ -22,20 +22,8 @@ Summary: Generate AI video clips from text prompts with supported models and out
 URL: https://www.autoseedance.site/tools/reel-studio
 Summary: Turn an idea into a short-form video with scenes, voiceover, captions, and export.
 
-## AI Image Generator Guide
 
-URL: https://www.autoseedance.site/ai-image-generator
-Summary: Practical guidance for prompting, styles, references, and output choices.
 
-## AI Video Generator Guide
-
-URL: https://www.autoseedance.site/ai-video-generator
-Summary: Practical guidance for text-to-video prompts, output settings, references, and review.
-
-## AI Reel Generator Guide
-
-URL: https://www.autoseedance.site/ai-reel-generator
-Summary: A complete short-form workflow from idea and script to scenes, voiceover, captions, and export.
 
 ## How We Test AI Video Tools
 
