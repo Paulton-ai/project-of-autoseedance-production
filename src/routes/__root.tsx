@@ -1,5 +1,4 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
 import {
   Outlet,
   Link,
@@ -10,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { Footer } from "@/components/site/Footer";
+import { CookieConsent } from "@/components/site/CookieConsent";
 
 function NotFoundComponent() {
   return (
@@ -102,13 +102,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-KFFD4XT5W6",
-        async: true,
-      },
-      {
-        children: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-KFFD4XT5W6');",
-      },
-      {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
@@ -126,26 +119,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const ADSENSE_SRC = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2817573116229045";
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
   const showFooter = !isAppShellRoute(location.pathname);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (isAppShellRoute(location.pathname) || location.pathname === "/blog/search") return;
-    const robotsMeta = document.querySelector('meta[name="robots"]')?.getAttribute("content") || "";
-    if (/noindex/i.test(robotsMeta)) return;
-    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = ADSENSE_SRC;
-    script.crossOrigin = "anonymous";
-    document.head.appendChild(script);
-  }, [location.pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -157,6 +134,7 @@ function RootComponent() {
           <Outlet />
           {showFooter && <Footer />}
           <Toaster richColors position="top-right" />
+          <CookieConsent />
         </body>
       </html>
     </QueryClientProvider>
