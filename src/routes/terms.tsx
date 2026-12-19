@@ -211,9 +211,9 @@ function TermsPage() {
               <p className="mt-3">
                 You grant AutoSeedance a limited, non-exclusive, worldwide
                 license to receive, transmit, temporarily process, and use
-                your User Inputs only as reasonably necessary to provide,
-                secure, troubleshoot, and improve the Service, enforce these
-                Terms, and comply with legal obligations. This permission
+                your User Inputs only as reasonably necessary to provide and
+                secure the Service, troubleshoot generation requests, enforce
+                these Terms, and comply with legal obligations. This permission
                 includes sending relevant inputs to the AI model and
                 infrastructure providers used to fulfil your request. It does
                 not transfer ownership of your User Inputs to AutoSeedance.
@@ -657,14 +657,10 @@ function TermsPage() {
                 data arising from or related to your use of the Service.
               </p>
               <p className="mt-3">
-                To the fullest extent permitted by applicable law, our
-                aggregate liability for claims arising from the Service or
-                these Terms will be limited to the amount you paid directly
-                to AutoSeedance for the specific Service giving rise to the
-                claim during the three months immediately before the event
-                giving rise to the claim. If you have paid nothing for that
-                Service, the limit will be the maximum amount permitted by
-                applicable law.
+                Any liability that cannot be excluded will be limited to the fullest
+                extent permitted by the laws that apply to your claim. We do
+                not seek to exclude or restrict any mandatory right or remedy
+                available to you under applicable consumer protection law.
               </p>
               <p className="mt-3">
                 Nothing in these Terms excludes or limits liability, rights,
