@@ -13,10 +13,9 @@ export function Footer() {
         <div className="text-sm">
           <h4 className="font-semibold mb-3">Product</h4>
           <ul className="space-y-2 text-muted-foreground">
-            <li><Link to="/ai-image-generator" className="hover:text-foreground">AI Image Generator</Link></li>
-            <li><Link to="/ai-video-generator" className="hover:text-foreground">AI Video Generator</Link></li>
-            <li><Link to="/ai-reel-generator" className="hover:text-foreground">AI Reel Generator</Link></li>
-            <li><Link to="/tools/reel-studio" className="hover:text-foreground">Open Reel Studio</Link></li>
+            <li><Link to="/tools/image" className="hover:text-foreground">AI Image Generator</Link></li>
+            <li><Link to="/tools/video" className="hover:text-foreground">AI Video Generator</Link></li>
+            <li><Link to="/tools/reel-studio" className="hover:text-foreground">AI Reel Generator</Link></li>
             <li><Link to="/pricing" className="hover:text-foreground">Pricing</Link></li>
           </ul>
         </div>
