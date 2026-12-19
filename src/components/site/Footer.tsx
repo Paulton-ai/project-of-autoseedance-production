@@ -34,7 +34,7 @@ export function Footer() {
             <li><Link to="/login" className="hover:text-foreground">Sign in</Link></li>
             <li><Link to="/signup" className="hover:text-foreground">Sign up</Link></li>
             <li><Link to="/dashboard" className="hover:text-foreground">Dashboard</Link></li>
-            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground">Contact Us</Link></li>
           </ul>
         </div>
         <div className="text-sm">
@@ -42,7 +42,7 @@ export function Footer() {
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/about" className="hover:text-foreground">About Us</Link></li>
             <li><Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link></li>
-            <li><Link to="/terms" className="hover:text-foreground">Terms of Service</Link></li>
+            <li><Link to="/terms" className="hover:text-foreground">Terms of Use</Link></li>
             <li><Link to="/refund-policy" className="hover:text-foreground">Refund Policy</Link></li>
           </ul>
         </div>
