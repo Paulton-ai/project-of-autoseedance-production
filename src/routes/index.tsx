@@ -150,11 +150,9 @@ function CreatorOutcomes() {
 
 function SocialMediaStrip() {
   const channels = [
-    { name: "Facebook", icon: Facebook },
-    { name: "Instagram", icon: Instagram },
-    { name: "TikTok", icon: Music2 },
-    { name: "LinkedIn", icon: Linkedin },
-    { name: "YouTube", icon: Youtube },
+    { name: "Facebook", icon: Facebook, href: "https://www.facebook.com/autoseedance" },
+    { name: "TikTok", icon: Music2, href: "https://www.tiktok.com/@autoseedance" },
+    { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/company/auto-seedance/posts/?viewAsMember=true" },
   ];
   return (
     <section aria-label="Follow AutoSeedance on social media" className="overflow-hidden border-y border-border bg-white/70 py-8">
@@ -164,10 +162,10 @@ function SocialMediaStrip() {
         <div className="relative mt-6 overflow-hidden">
           <div className="flex w-max items-center gap-12 animate-social-marquee hover:[animation-play-state:paused]">
             {[...channels, ...channels, ...channels, ...channels].map((channel, index) => (
-              <div key={channel.name + index} className="flex items-center gap-3 text-foreground/75">
+              <a key={channel.name + index} href={channel.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow AutoSeedance on ${channel.name} (opens in a new tab)`} className="flex items-center gap-3 text-foreground/75 transition-colors hover:text-primary">
                 <channel.icon className="size-6 text-primary" />
                 <span className="text-sm font-semibold">{channel.name}</span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
