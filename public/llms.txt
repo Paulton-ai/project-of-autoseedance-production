@@ -11,9 +11,6 @@
 
 ## Public site pages
 
-- [AI Image Generator Guide](https://www.autoseedance.site/ai-image-generator) — Practical guidance for prompting, styles, references, and output choices.
-- [AI Video Generator Guide](https://www.autoseedance.site/ai-video-generator) — Practical guidance for text-to-video prompts, output settings, references, and review.
-- [AI Reel Generator Guide](https://www.autoseedance.site/ai-reel-generator) — A complete short-form workflow from idea and script to scenes, voiceover, captions, and export.
 - [How We Test AI Video Tools](https://www.autoseedance.site/how-we-test-ai-video-tools) — The evaluation framework used for transparent AI video testing and comparisons.
 - [Pricing](https://www.autoseedance.site/pricing) — Credit-based pricing for Auto Seedance generation tools.
 - [Auto Seedance Blog](https://www.autoseedance.site/blog) — AI image and video tutorials, prompt guides, tool explainers, and case studies.
