@@ -677,18 +677,22 @@ function TermsPage() {
                 20. Applicable Law and Disputes
               </h2>
               <p className="mt-3">
-                If you have a concern or dispute about AutoSeedance, please
-                contact us first so we can try to understand and resolve it.
-                These Terms are subject to the mandatory laws and consumer
-                protections that apply to you. Nothing in these Terms removes
-                your right to bring a claim before a court or authority where
-                that right cannot lawfully be waived.
+                These Terms and any non-contractual obligations arising out
+                of or relating to them are governed by the laws of the
+                Islamic Republic of Pakistan, without regard to conflict-of-law
+                principles. This choice of law does not remove any mandatory
+                consumer protection or other rights that apply to you under
+                the laws of your country or that cannot lawfully be waived.
               </p>
               <p className="mt-3">
-                Any dispute that cannot be resolved informally will be dealt
-                with by a court or other competent body with jurisdiction
-                under the applicable law. We do not impose a class-action
-                waiver or mandatory arbitration clause through these Terms.
+                If you have a concern or dispute about AutoSeedance, please
+                contact us first so we can try to resolve it informally. If
+                we cannot resolve the matter, it may be brought before the
+                competent courts in Pakistan, subject to any mandatory right
+                you may have to bring a claim before another court or
+                authority. Nothing in these Terms creates a mandatory
+                arbitration clause or prevents you from exercising a legal
+                right that cannot lawfully be waived.
               </p>
             </section>
 
@@ -749,6 +753,9 @@ function TermsPage() {
               <div className="mt-4 rounded-xl border border-border bg-card p-5">
                 <p className="font-semibold text-foreground">AutoSeedance</p>
                 <p className="mt-1">
+                  Service operator: Independently operated from Pakistan.
+                </p>
+                <p>
                   Email:{" "}
                   <a
                     href="mailto:paultonai26@gmail.com"
