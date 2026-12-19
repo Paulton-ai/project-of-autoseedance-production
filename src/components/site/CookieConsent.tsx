@@ -31,6 +31,7 @@ export function CookieConsent() {
     savedAt: "",
   });
   const [visible, setVisible] = useState(false);
+  const [ready, setReady] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [advertisingEnabled, setAdvertisingEnabled] = useState(false);
 
@@ -42,6 +43,7 @@ export function CookieConsent() {
     } else {
       setVisible(true);
     }
+    setReady(true);
   }, []);
 
   function saveChoice(advertising: boolean) {
@@ -62,6 +64,8 @@ export function CookieConsent() {
     setSettingsOpen(false);
     if (wasAdvertisingEnabled && !advertising) window.location.reload();
   }
+
+  if (!ready) return null;
 
   if (!visible) {
     return (
