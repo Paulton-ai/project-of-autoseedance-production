@@ -5,177 +5,267 @@ export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
   head: () => ({
     meta: [
-      { title: "Privacy Policy | Auto Seedance" },
-      { name: "description", content: "Learn how Auto Seedance collects, uses, protects, and shares information when you use our AI image, video, and reel creation services." },
+      { title: "Privacy Policy | AutoSeedance" },
+      { name: "description", content: "Learn how AutoSeedance collects, uses, and protects account information, AI prompts, uploaded files, and payment-related information." },
       { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "Privacy Policy | Auto Seedance" },
-      { property: "og:description", content: "How Auto Seedance handles account, generation, technical, cookie, and advertising information." },
+      { property: "og:title", content: "Privacy Policy | AutoSeedance" },
+      { property: "og:description", content: "How AutoSeedance handles account, AI generation, payment, cookie, and advertising information." },
       { property: "og:url", content: "https://www.autoseedance.site/privacy" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Privacy Policy | Auto Seedance" },
-      { name: "twitter:description", content: "How Auto Seedance handles information and protects user privacy." },
+      { name: "twitter:title", content: "Privacy Policy | AutoSeedance" },
+      { name: "twitter:description", content: "How AutoSeedance handles information and protects user privacy." },
     ],
     links: [{ rel: "canonical", href: "https://www.autoseedance.site/privacy" }],
   }),
 });
 
+const paragraphClass = "mt-3 text-sm leading-7 text-muted-foreground";
+const headingClass = "mt-9 font-display text-xl font-semibold text-foreground";
+const linkClass = "text-primary underline-offset-4 hover:underline";
+
 function PrivacyPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <section className="pt-40 pb-24">
+      <section className="pb-24 pt-36 sm:pt-40">
         <article className="mx-auto max-w-3xl px-4">
-          <h1 className="font-display text-4xl font-bold">Privacy Policy</h1>
-          <p className="text-xs text-muted-foreground">Last updated: August 25, 2026</p>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-foreground">Privacy Policy</h1>
+          <p className="mt-2 text-xs text-muted-foreground">Last updated: December 19, 2026</p>
 
-          <p className="mt-6 text-muted-foreground">
-            Auto Seedance ("Auto Seedance," "we," "us," or "our") respects your privacy. This Privacy Policy explains
-            what information may be collected when you visit our website, create an account, use our AI generation tools,
-            purchase credits or services, contact us, or otherwise interact with Auto Seedance. It also explains how we use,
-            protect, and share that information.
+          <p className="mt-6 text-sm leading-7 text-muted-foreground">
+            AutoSeedance ("AutoSeedance," "we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, process, and protect information when you visit{" "}
+            <a className={linkClass} href="https://www.autoseedance.site">autoseedance.site</a>, create an account, use our AI image, video, and reel creation tools, contact us, or otherwise interact with our website and services.
+          </p>
+          <p className={paragraphClass}>
+            We aim to explain our privacy practices in clear and straightforward language, including how account information, prompts, uploaded files, browser technologies, payment services, and third-party AI providers may be involved in providing our features.
+          </p>
+          <p className={paragraphClass}>
+            By using AutoSeedance, you acknowledge that you have read this Privacy Policy. Where applicable law requires consent for a particular activity, we will rely on the appropriate consent or other lawful basis.
           </p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">1. Information We Collect</h2>
-          <p className="mt-3 text-sm text-muted-foreground">Depending on how you use Auto Seedance, we may collect the following categories of information:</p>
-          <ul className="mt-3 list-disc pl-6 text-sm text-muted-foreground space-y-1">
-            <li><strong>Account information:</strong> such as your email address, display name, and account identifiers.</li>
-            <li><strong>Generation information:</strong> prompts, instructions, selected settings, generation status, and related metadata needed to provide AI creation features.</li>
-            <li><strong>User-provided content:</strong> images, videos, audio, text, or other files you choose to submit to our tools or save in your account.</li>
-            <li><strong>Creation history:</strong> generated media, thumbnails, URLs, metadata, and other information associated with creations you choose to save.</li>
-            <li><strong>Billing information:</strong> information needed to process purchases, subscriptions, or credits. Payment card details may be handled directly by our payment provider rather than stored by Auto Seedance.</li>
-            <li><strong>Support information:</strong> information you provide when contacting us, including your email address and the contents of your message.</li>
-            <li><strong>Technical information:</strong> IP address, browser type, device type, operating system, approximate location derived from IP, pages visited, referring pages, timestamps, and similar diagnostic information.</li>
-            <li><strong>Usage information:</strong> feature usage, generation activity, errors, performance information, and aggregated statistics used to operate and improve the Service.</li>
+          <h2 className={headingClass}>1. Who We Are and Who This Policy Covers</h2>
+          <p className={paragraphClass}>AutoSeedance is an online creative platform that provides AI-powered tools for creating images, videos, and social media reels.</p>
+          <p className={paragraphClass}>This Privacy Policy applies to information processed through:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Our website at <a className={linkClass} href="https://www.autoseedance.site">https://www.autoseedance.site</a>.</li>
+            <li>User registration and account-related features.</li>
+            <li>AI image, video, and reel creation tools.</li>
+            <li>Prompts, instructions, and files submitted through our tools.</li>
+            <li>Payment and credit-related transactions.</li>
+            <li>Support requests and other communications with us.</li>
+          </ul>
+          <p className={paragraphClass}>This policy does not govern independent third-party websites or services that you may visit through links on AutoSeedance. Those services have their own privacy policies and practices.</p>
+
+          <h2 className={headingClass}>2. Information We Collect</h2>
+          <p className={paragraphClass}>The information we process depends on how you use AutoSeedance.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Information You Provide</h3>
+          <p className={paragraphClass}>When you interact with our website, you may provide:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li><strong>Account information:</strong> Your email address and account-related information when you register or sign in.</li>
+            <li><strong>Prompts and instructions:</strong> Text prompts, creative instructions, and settings submitted to our AI tools.</li>
+            <li><strong>Uploaded content:</strong> Images, videos, audio, and other supported files that you submit for processing.</li>
+            <li><strong>Support communications:</strong> Your email address and the information included in messages you send to us.</li>
+            <li><strong>Transaction information:</strong> Information associated with purchases, credits, or paid services.</li>
+          </ul>
+          <p className={paragraphClass}>Please avoid including passwords, payment card details, government identification numbers, or other highly sensitive information in prompts or uploaded content unless a feature specifically requires it.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Information Collected Automatically</h3>
+          <p className={paragraphClass}>Certain technical information may be processed by our website infrastructure and service providers when you visit AutoSeedance. This may include:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>IP address and approximate location derived from it.</li>
+            <li>Browser type and version.</li>
+            <li>Device type and operating system.</li>
+            <li>Pages and features accessed.</li>
+            <li>Date and time of requests.</li>
+            <li>Referring pages or websites.</li>
+            <li>Technical errors and diagnostic information.</li>
+          </ul>
+          <p className={paragraphClass}>This information may be used to maintain website functionality, troubleshoot issues, and protect the platform.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Account and Session Information</h3>
+          <p className={paragraphClass}>AutoSeedance uses Supabase authentication services for account-related functionality. Information required to authenticate users and maintain account sessions may be processed through these services.</p>
+          <p className={paragraphClass}>Our website also uses browser storage for authentication sessions and related functionality. Clearing browser storage or disabling required browser features may affect your ability to remain signed in or use certain features.</p>
+
+          <h2 className={headingClass}>3. How We Use Information</h2>
+          <p className={paragraphClass}>We may use information for purposes such as:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Creating and maintaining user accounts.</li>
+            <li>Providing access to AI image, video, and reel creation tools.</li>
+            <li>Processing prompts and files submitted for generation.</li>
+            <li>Returning generated results and related generation information.</li>
+            <li>Managing applicable credits and transactions.</li>
+            <li>Processing and supporting purchases.</li>
+            <li>Responding to support requests and feedback.</li>
+            <li>Maintaining website functionality and reliability.</li>
+            <li>Diagnosing technical errors.</li>
+            <li>Protecting against fraud, abuse, and unauthorized access.</li>
+            <li>Enforcing our Terms of Service.</li>
+            <li>Meeting applicable legal obligations.</li>
           </ul>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">2. How We Use Information</h2>
-          <p className="mt-3 text-sm text-muted-foreground">We may use information to:</p>
-          <ul className="mt-3 list-disc pl-6 text-sm text-muted-foreground space-y-1">
-            <li>Provide, operate, maintain, and improve Auto Seedance.</li>
-            <li>Create and manage user accounts.</li>
-            <li>Process AI generation requests and deliver requested outputs.</li>
-            <li>Maintain credit balances, process payments, and provide billing support.</li>
-            <li>Save and display creation history when account features allow it.</li>
-            <li>Respond to questions, requests, and support inquiries.</li>
-            <li>Detect, investigate, and prevent fraud, abuse, security incidents, and violations of our Terms of Service.</li>
-            <li>Understand how the Service is used and improve reliability, performance, and user experience.</li>
-            <li>Comply with applicable laws, legal processes, and legitimate requests from authorities.</li>
-            <li>Deliver advertising and measure advertising performance where advertising is enabled.</li>
+          <h2 className={headingClass}>4. AI Prompts, Uploaded Files, and Generated Content</h2>
+          <p className={paragraphClass}>AutoSeedance provides tools that allow users to submit creative instructions and media for AI-assisted processing.</p>
+          <p className={paragraphClass}>When you use these tools:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Your prompts and selected generation settings are processed to fulfill your request.</li>
+            <li>Uploaded images, videos, audio, and other supported files may be transmitted to the relevant AI processing service.</li>
+            <li>Our AI processing provider, <strong>fal.ai</strong>, may process prompts, files, and other information necessary to perform the requested generation.</li>
+            <li>Generated results may be returned to your browser or made available through the relevant tool interface.</li>
           </ul>
+          <p className={paragraphClass}>Files submitted through our AI tools are handled for processing as part of the requested operation. AutoSeedance is not presented as a permanent file-storage or backup service.</p>
+          <p className={paragraphClass}>Some technical records, account information, transaction records, or security logs may be retained separately where reasonably necessary to operate the service, resolve issues, prevent abuse, or meet legal obligations.</p>
+          <p className={paragraphClass}>Processing and retention arrangements may depend on the feature and the third-party provider involved. We do not promise a universal deletion time for every uploaded file, generated result, or provider-side record.</p>
+          <p className={paragraphClass}>You are responsible for ensuring that you have the rights and permissions needed to upload and process the content you submit.</p>
+          <p className={paragraphClass}>For more information about fal.ai's practices, review its <a className={linkClass} href="https://fal.ai/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">3. AI Generation and Third-Party Providers</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Auto Seedance may use third-party AI model providers, APIs, cloud infrastructure, storage services, analytics
-            providers, payment processors, and other service providers to operate the platform. When you request a
-            generation, the information reasonably necessary to fulfill that request may be processed by the applicable
-            provider. The providers we use may change as the Service develops.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            We do not intentionally send unrelated account passwords to AI generation providers. You should not submit
-            passwords, payment credentials, government identification numbers, or other highly sensitive information in an
-            AI prompt or uploaded file unless the feature specifically requires it.
-          </p>
+          <h2 className={headingClass}>5. Third-Party Service Providers</h2>
+          <p className={paragraphClass}>AutoSeedance relies on third-party services to support parts of its operation.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Supabase</h3>
+          <p className={paragraphClass}>We use Supabase authentication services for account-related functionality, including authentication and session management. Information required to provide these functions may be processed through Supabase infrastructure.</p>
+          <p className={paragraphClass}>Review the <a className={linkClass} href="https://supabase.com/privacy" target="_blank" rel="noreferrer">Supabase Privacy Policy</a>.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">fal.ai</h3>
+          <p className={paragraphClass}>We use fal.ai for AI processing associated with our creative tools. When you submit a prompt, image, video, audio file, or other supported input for generation, the information necessary to fulfill that request may be transmitted to and processed by fal.ai. The processing of information by fal.ai is subject to its applicable terms and privacy practices.</p>
+          <p className={paragraphClass}>Review the <a className={linkClass} href="https://fal.ai/privacy" target="_blank" rel="noreferrer">fal.ai Privacy Policy</a>.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">PayPal</h3>
+          <p className={paragraphClass}>AutoSeedance uses PayPal as a payment provider for applicable purchases and transactions. When you make a payment, PayPal may collect and process payment information, transaction details, and other information necessary to complete the transaction, prevent fraud, and provide its payment services.</p>
+          <p className={paragraphClass}>Payment information collected directly by PayPal is subject to PayPal's own privacy practices and terms. AutoSeedance may receive transaction-related information necessary to confirm or support a purchase, such as payment status and transaction references.</p>
+          <p className={paragraphClass}>Review the <a className={linkClass} href="https://www.paypal.com/us/legalhub/privacy-full" target="_blank" rel="noreferrer">PayPal Privacy Statement</a>.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Other Operational Providers</h3>
+          <p className={paragraphClass}>Other service providers may support website hosting, security, technical operations, and customer support. We aim to limit the information involved to what is reasonably necessary for the relevant service or operation.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">4. Cookies and Similar Technologies</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Auto Seedance and our service providers may use cookies, local storage, pixels, web beacons, and similar
-            technologies. These technologies may be used to keep you signed in, remember preferences, maintain security,
-            understand website usage, measure performance, and support advertising.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            You can control or disable cookies through your browser settings. Some features may not function correctly if
-            essential cookies are disabled.
-          </p>
-
-          <h2 className="mt-8 font-display text-2xl font-semibold">5. Advertising and Google AdSense</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Auto Seedance may display advertisements from third-party advertising partners, including Google, if and when
-            advertising is enabled on the Service. Third-party vendors, including Google, may use cookies or similar
-            technologies to serve ads based on a user's prior visits to this website or other websites.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Where required, advertising personalization and the use of advertising cookies are subject to applicable user
-            consent choices. Users may be able to manage personalized advertising through Google's advertising settings or
-            other controls provided by the applicable advertising provider.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Google may use advertising identifiers, cookies, IP addresses, or similar information as described in Google's
-            own policies. For more information, please review Google's policies regarding advertising technologies and
-            how Google uses information from sites and apps that use its services.
-          </p>
-
-          <h2 className="mt-8 font-display text-2xl font-semibold">6. How We Share Information</h2>
-          <p className="mt-3 text-sm text-muted-foreground">We may share information with:</p>
-          <ul className="mt-3 list-disc pl-6 text-sm text-muted-foreground space-y-1">
-            <li>Service providers that host, secure, analyze, store, process, or otherwise support Auto Seedance.</li>
-            <li>AI model and API providers when needed to fulfill a requested generation.</li>
-            <li>Payment providers when processing purchases or subscriptions.</li>
-            <li>Advertising and analytics providers where those services are enabled.</li>
-            <li>Authorities or other parties when disclosure is required by law or reasonably necessary to protect rights, safety, or the Service.</li>
-            <li>Successors or transaction parties if Auto Seedance is involved in a merger, acquisition, financing, reorganization, or sale of assets.</li>
+          <h2 className={headingClass}>6. Cookies and Similar Technologies</h2>
+          <p className={paragraphClass}>Websites and online services may use cookies, browser storage, pixels, web beacons, and similar technologies.</p>
+          <p className={paragraphClass}>AutoSeedance uses browser storage for account and session functionality. Depending on the services enabled and how you interact with the website, other technologies may also be used by our website infrastructure or third-party providers.</p>
+          <p className={paragraphClass}>These technologies may serve purposes such as:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Maintaining account sessions.</li><li>Supporting security and essential website functions.</li><li>Remembering certain browser or user preferences.</li><li>Supporting technical operations.</li><li>Measuring website performance where applicable.</li><li>Supporting advertising technologies if advertising is introduced.</li>
           </ul>
-          <p className="mt-3 text-sm text-muted-foreground">
-            We do not sell or rent your personal information as a standalone product. We may use aggregated or de-identified
-            information for analytics, security, and product improvement where permitted by law.
-          </p>
+          <p className={paragraphClass}>You can manage or delete cookies and browser storage through your browser settings. Blocking essential storage may prevent some account or website features from working properly.</p>
+          <p className={paragraphClass}><strong>Cookie consent choices:</strong> AutoSeedance does not currently provide a site-wide cookie consent preference banner or preference-management interface. Browser settings can be used to manage stored cookies and browser data, but browser controls do not replace a consent mechanism where applicable law requires one.</p>
+          <p className={paragraphClass}>Before introducing advertising or other non-essential technologies in regions where prior consent is required, we intend to configure an appropriate consent mechanism and respect the choices users make.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">7. Data Retention</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            We retain information for as long as reasonably necessary to provide the Service, maintain accounts and records,
-            provide support, prevent abuse, resolve disputes, comply with legal obligations, and protect our legitimate
-            interests. Retention periods may differ depending on the type and purpose of the information.
-          </p>
+          <h2 className={headingClass}>7. Advertising, Google AdSense, and Advertising Cookies</h2>
+          <p className={paragraphClass}>AutoSeedance is preparing for potential advertising monetization. At the time of this Privacy Policy, AutoSeedance has not yet applied for Google AdSense approval and is not currently representing Google AdSense advertising as an active service on the website.</p>
+          <p className={paragraphClass}>If Google AdSense or another advertising service is introduced, advertising partners may use cookies, web beacons, IP addresses, browser information, or similar technologies to deliver advertisements, measure advertising performance, prevent fraud, and support advertising-related operations.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Google Advertising Cookies</h3>
+          <p className={paragraphClass}>If Google advertising services are enabled on AutoSeedance, third-party vendors, including Google, may use cookies to serve advertisements based on a user's previous visits to this website or other websites. Google's use of advertising cookies may enable Google and its partners to display advertisements based on visits to AutoSeedance and other websites.</p>
+          <p className={paragraphClass}>For more information, visit <a className={linkClass} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses information from sites or apps that use its services</a>.</p>
+          <h3 className="mt-5 text-base font-semibold text-foreground">Managing Personalized Advertising</h3>
+          <p className={paragraphClass}>Users may manage or opt out of personalized advertising through:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li><a className={linkClass} href="https://adssettings.google.com/" target="_blank" rel="noreferrer">Google Ads Settings</a>.</li>
+            <li><a className={linkClass} href="https://www.aboutads.info/choices" target="_blank" rel="noreferrer">AboutAds.info Choices</a>.</li>
+            <li><a className={linkClass} href="https://www.youronlinechoices.eu/" target="_blank" rel="noreferrer">Your Online Choices</a> for applicable European users.</li>
+          </ul>
+          <p className={paragraphClass}>Changing advertising preferences does not necessarily stop all advertising. Users may continue to see non-personalized or contextual advertisements.</p>
+          <p className={paragraphClass}>If AutoSeedance introduces additional advertising networks or vendors, their identities, relevant privacy information, and available opt-out choices will be disclosed as applicable.</p>
+          <p className={paragraphClass}>For further information, review Google's <a className={linkClass} href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer">Advertising Privacy Policy</a>.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">8. Data Security</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            We use reasonable administrative, technical, and organizational measures designed to protect information from
-            unauthorized access, alteration, disclosure, or destruction. No internet service can guarantee absolute security,
-            so you should use a strong password and avoid submitting information that you do not need to provide.
-          </p>
+          <h2 className={headingClass}>8. Analytics and Search Performance</h2>
+          <p className={paragraphClass}>AutoSeedance uses Google Search Console to monitor website search visibility and technical search performance.</p>
+          <p className={paragraphClass}>Search Console provides website owners with reports that may include:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Search queries associated with website visibility.</li><li>Search impressions and clicks.</li><li>Pages appearing in Google Search.</li><li>Search performance by country and device.</li><li>Indexing and technical search information.</li>
+          </ul>
+          <p className={paragraphClass}>These reports help us understand how our website appears in Google Search and identify potential indexing or visibility issues.</p>
+          <p className={paragraphClass}>Google Search Console is not the same as Google Analytics. This policy does not claim that Google Analytics is installed or used on AutoSeedance.</p>
+          <p className={paragraphClass}>For more information, review <a className={linkClass} href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's Privacy Policy</a>.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">9. Your Choices and Privacy Rights</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Depending on where you live, you may have rights to access, correct, export, delete, or otherwise control certain
-            personal information. You may also have rights relating to consent, objection, restriction, or withdrawal of
-            consent where applicable.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            To request access, correction, export, or deletion of account information, contact us through the Contact page.
-            We may need to verify your request and may retain information where required by law or reasonably necessary for
-            security, fraud prevention, billing, dispute resolution, or legal compliance.
-          </p>
+          <h2 className={headingClass}>9. How We Share Information</h2>
+          <p className={paragraphClass}>We do not sell personal information for money as a standalone product. Depending on applicable privacy laws, certain advertising or technology practices may be treated differently under specific legal definitions.</p>
+          <p className={paragraphClass}>We may disclose or make information available to third parties in circumstances such as:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li><strong>Service providers:</strong> To operate authentication, hosting, security, and technical infrastructure.</li>
+            <li><strong>AI processing providers:</strong> When information is needed to fulfill an AI generation request.</li>
+            <li><strong>Payment providers:</strong> When processing a purchase or other applicable transaction.</li>
+            <li><strong>Advertising providers:</strong> If advertising services are introduced and information processing is necessary to provide or measure advertisements.</li>
+            <li><strong>Legal and regulatory authorities:</strong> Where disclosure is required by applicable law or valid legal process.</li>
+            <li><strong>Business transfers:</strong> Where information is reasonably necessary in connection with a merger, acquisition, restructuring, or transfer of business assets.</li>
+          </ul>
+          <p className={paragraphClass}>We aim to limit disclosures to information reasonably necessary for the relevant purpose.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">10. Children's Privacy</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Auto Seedance is not directed to children who are not legally permitted to use the Service. We do not knowingly
-            collect personal information from children in violation of applicable law. If you believe a child has provided
-            personal information to us improperly, please contact us so that we can review the situation and take appropriate action.
-          </p>
+          <h2 className={headingClass}>10. Payment Information and Transactions</h2>
+          <p className={paragraphClass}>AutoSeedance uses PayPal for applicable payment transactions. When you complete a purchase, PayPal processes payment information under its own privacy policy and terms.</p>
+          <p className={paragraphClass}>AutoSeedance may receive transaction-related information needed to confirm a payment, manage applicable credits, provide purchase support, or resolve a transaction issue.</p>
+          <p className={paragraphClass}>We do not claim to store complete payment card details collected directly by PayPal.</p>
+          <p className={paragraphClass}>For more information, review the <a className={linkClass} href="https://www.paypal.com/us/legalhub/privacy-full" target="_blank" rel="noreferrer">PayPal Privacy Statement</a>.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">11. International Users</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Auto Seedance and its service providers may process information in countries other than the country in which you
-            live. Where required by applicable law, we take appropriate measures for international data transfers.
-          </p>
+          <h2 className={headingClass}>11. Data Retention and Deletion</h2>
+          <p className={paragraphClass}>We retain information only for as long as reasonably necessary for the purposes described in this Privacy Policy, subject to applicable legal obligations.</p>
+          <p className={paragraphClass}>Different categories of information may have different retention needs:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li><strong>Account information:</strong> May be retained while an account is active and for a reasonable period afterward where needed for security, support, or legal obligations.</li>
+            <li><strong>Prompts and uploaded files:</strong> May be processed temporarily to fulfill a requested generation. We do not promise a fixed deletion period for every processing provider.</li>
+            <li><strong>Technical and security records:</strong> May be retained where needed to diagnose problems and protect the service.</li>
+            <li><strong>Transaction-related information:</strong> May be retained where necessary for billing support, accounting, dispute resolution, or legal compliance.</li>
+            <li><strong>Support communications:</strong> May be retained as needed to respond to requests and maintain relevant support records.</li>
+          </ul>
+          <p className={paragraphClass}>If you want to request access to or deletion of information associated with your account, contact us using the details in the Contact Us section.</p>
+          <p className={paragraphClass}>Some information may need to be retained where required by law or reasonably necessary for security, fraud prevention, dispute resolution, or other permitted purposes.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">12. Third-Party Websites</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Our website may contain links to third-party websites or services. We are not responsible for the privacy practices
-            or content of third parties. We encourage you to review the privacy policy of each third-party service you use.
-          </p>
+          <h2 className={headingClass}>12. Data Security</h2>
+          <p className={paragraphClass}>We use reasonable technical and organizational measures designed to protect information processed through AutoSeedance. These measures are intended to reduce the risk of unauthorized access, disclosure, alteration, loss, or misuse.</p>
+          <p className={paragraphClass}>However, no website, internet transmission, or electronic storage method can be guaranteed to be completely secure.</p>
+          <p className={paragraphClass}>You should use a strong, unique password for your account and avoid submitting sensitive information through prompts or uploaded files.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">13. Changes to This Privacy Policy</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            We may update this Privacy Policy when our practices, services, or legal requirements change. We will publish the
-            updated policy on this page and revise the "Last updated" date. Your continued use of the Service after an update
-            becomes effective means that you acknowledge the updated policy to the extent permitted by law.
-          </p>
+          <h2 className={headingClass}>13. Your Privacy Rights and Choices</h2>
+          <p className={paragraphClass}>Depending on your location and applicable privacy laws, you may have rights relating to your personal information.</p>
+          <p className={paragraphClass}>These rights may include:</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-sm leading-7 text-muted-foreground">
+            <li>Requesting access to personal information.</li><li>Requesting correction of inaccurate information.</li><li>Requesting deletion of eligible information.</li><li>Requesting a copy or export of certain information.</li><li>Objecting to or restricting certain processing.</li><li>Withdrawing consent where processing relies on consent.</li><li>Exercising applicable rights relating to personalized advertising.</li>
+          </ul>
+          <p className={paragraphClass}>To make a privacy request, contact us through our <a className={linkClass} href="/contact">Contact page</a>.</p>
+          <p className={paragraphClass}>We may need to verify your identity before responding. Certain information may be retained where a legal obligation or permitted exception applies.</p>
 
-          <h2 className="mt-8 font-display text-2xl font-semibold">14. Contact Us</h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            If you have questions or requests regarding this Privacy Policy or your personal information, please contact us
-            through the <a href="/contact" className="text-primary hover:underline">Contact page</a>.
+          <h2 className={headingClass}>14. International Data Processing</h2>
+          <p className={paragraphClass}>AutoSeedance uses third-party services that may process information in locations outside the country where a user lives. As a result, information submitted through the website may be processed in countries with data-protection rules that differ from those in your location.</p>
+          <p className={paragraphClass}>Where applicable law requires safeguards for international transfers, the relevant safeguards should be applied by the responsible parties.</p>
+
+          <h2 className={headingClass}>15. Children's Privacy</h2>
+          <p className={paragraphClass}>AutoSeedance is not intended to encourage children to submit personal information or sensitive content.</p>
+          <p className={paragraphClass}>We do not knowingly collect personal information from children where doing so would violate applicable law.</p>
+          <p className={paragraphClass}>If you believe a child has provided personal information through our website in circumstances that are not permitted, please contact us so that we can review the request and take appropriate action.</p>
+
+          <h2 className={headingClass}>16. Third-Party Websites and External Links</h2>
+          <p className={paragraphClass}>AutoSeedance may contain links to external websites, services, or resources. These links are provided for convenience or to help users access relevant information.</p>
+          <p className={paragraphClass}>We do not control the privacy practices, security, or content of independent third-party websites. When you follow an external link, the privacy policy and terms of that third party apply. We encourage you to review those documents before submitting personal information or using an external service.</p>
+
+          <h2 className={headingClass}>17. Changes to This Privacy Policy</h2>
+          <p className={paragraphClass}>We may update this Privacy Policy when our website features, service providers, data practices, advertising arrangements, or legal obligations change.</p>
+          <p className={paragraphClass}>When we make changes, we will publish the revised policy on this page and update the "Last updated" date.</p>
+          <p className={paragraphClass}>We encourage users to review this page periodically to remain informed about how AutoSeedance handles information.</p>
+
+          <h2 className={headingClass}>18. Contact Us</h2>
+          <p className={paragraphClass}>If you have questions about this Privacy Policy, want to make a privacy-related request, or need help understanding how information is handled, contact us:</p>
+          <div className="mt-3 space-y-2 text-sm leading-7 text-muted-foreground">
+            <p><strong>Website:</strong> <a className={linkClass} href="https://www.autoseedance.site">https://www.autoseedance.site</a></p>
+            <p><strong>Contact page:</strong> <a className={linkClass} href="https://www.autoseedance.site/contact">https://www.autoseedance.site/contact</a></p>
+            <p><strong>Email:</strong> <a className={linkClass} href="mailto:paultonai26@gmail.com">paultonai26@gmail.com</a></p>
+          </div>
+          <p className={paragraphClass}>Please include enough information for us to understand your request, but do not send passwords, payment card details, or other sensitive credentials by email.</p>
+
+          <div className="mt-12 border-t border-border pt-8">
+            <h2 className="font-display text-2xl font-semibold text-foreground">Related Legal Pages</h2>
+            <p className="mt-2 text-sm text-muted-foreground">For additional information about using AutoSeedance, please review these pages.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <a href="/terms" className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <h3 className="font-semibold text-foreground group-hover:text-primary">Terms of Service</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Website usage, accounts, and service conditions.</p>
+                <span className="mt-4 inline-block text-sm font-medium text-primary">Read terms <span aria-hidden="true">→</span></span>
+              </a>
+              <a href="/refund-policy" className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <h3 className="font-semibold text-foreground group-hover:text-primary">Refund Policy</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Payments, credits, and refund conditions.</p>
+                <span className="mt-4 inline-block text-sm font-medium text-primary">Read policy <span aria-hidden="true">→</span></span>
+              </a>
+              <a href="/contact" className="group rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <h3 className="font-semibold text-foreground group-hover:text-primary">Contact Us</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Questions and privacy-related requests.</p>
+                <span className="mt-4 inline-block text-sm font-medium text-primary">Contact us <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+          <p className="mt-8 border-t border-border pt-6 text-xs leading-6 text-muted-foreground">
+            This Privacy Policy is intended to describe AutoSeedance's current practices and planned advertising disclosures. Third-party services remain subject to their own applicable privacy policies and terms.
           </p>
         </article>
       </section>
