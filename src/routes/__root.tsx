@@ -51,8 +51,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset?: () => void }
 }
 
 const SITE_URL = "https://www.autoseedance.site";
-const SITE_TITLE = "Auto Seedance — Free AI Image & Video Generator";
-const SITE_DESC = "Create stunning AI images and videos for free. Professional AI generation platform powered by Seedream, Veo 3, Meta AI, and Grok. Start with 30 free credits.";
+const SITE_TITLE = "Auto Seedance | AI Image, Video & Reel Creator";
+const SITE_DESC = "Create AI images, generate videos, and turn ideas into finished reels with Auto Seedance. Build social-ready content in one creator platform.";
 const APP_SHELL_PREFIXES = ["/dashboard", "/auth", "/payment"];
 const APP_SHELL_EXACT = new Set(["/login", "/signup", "/forgot-password", "/reset-password"]);
 

@@ -100,12 +100,39 @@ export function VideoGeneratorSeoContent() {
 
       <section><div className="mb-7 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Frequently asked questions</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">AI Video Generator FAQs</h2></div><div className="space-y-2">{faqs.map(([q,a])=><details key={q} className="group rounded-xl border border-border bg-card p-5"><summary className="cursor-pointer list-none pr-6 font-semibold">{q}<span className="float-right text-primary transition group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-muted-foreground">{a}</p></details>)}</div></section>
 
-      <section className="rounded-3xl border border-border bg-muted/30 p-7 md:p-10"><div className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore more creator tools</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">Build your content workflow with Auto Seedance</h2><p className="mt-3 leading-7 text-muted-foreground">Create supporting visuals and short-form edits with the other tools in the Auto Seedance workspace.</p></div><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Link to="/tools/image" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Image Generator <ArrowRight className="size-4 text-primary"/></Link>
-        <Link to="/tools/reel-studio" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">AI Reel Studio <ArrowRight className="size-4 text-primary"/></Link>
-        <Link to="/how-we-test-ai-video-tools" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">How We Test AI Video Tools <ArrowRight className="size-4 text-primary"/></Link>
-        <Link to="/blog" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">Creator Guides & Blogs <ArrowRight className="size-4 text-primary"/></Link>
-      </div></section>
+      
+<section className="rounded-3xl border border-border bg-muted/30 p-7 md:p-10">
+  <div className="max-w-3xl">
+    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+      Explore more creator tools
+    </p>
+    <h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">
+      Build your content workflow with Auto Seedance
+    </h2>
+    <p className="mt-3 leading-7 text-muted-foreground">
+      Create supporting visuals and short-form edits with the other tools in the Auto Seedance workspace.
+    </p>
+  </div>
+
+  <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <Link to="/tools/image" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">
+      AI Image Generator <ArrowRight className="size-4 text-primary" />
+    </Link>
+
+    <Link to="/tools/reel-studio" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">
+      AI Reel Studio <ArrowRight className="size-4 text-primary" />
+    </Link>
+
+    <Link to="/how-we-test-ai-video-tools" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">
+      How We Test AI Video Tools <ArrowRight className="size-4 text-primary" />
+    </Link>
+
+    <Link to="/blog" className="flex items-center justify-between rounded-xl border border-border bg-card p-4 text-sm font-semibold hover:border-primary/50">
+      Creator Guides & Blogs <ArrowRight className="size-4 text-primary" />
+    </Link>
+  </div>
+</section>
+
     </article>
   );
 }

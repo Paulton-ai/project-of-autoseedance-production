@@ -229,3 +229,8 @@
   font-display: swap;
   src: local("Inter");
 }
+
+
+@keyframes social-marquee { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+.animate-social-marquee { animation: social-marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .animate-social-marquee { animation: none; } }
