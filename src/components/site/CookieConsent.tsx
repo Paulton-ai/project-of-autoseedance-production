@@ -8,9 +8,6 @@ type ConsentChoice = {
 };
 
 const CONSENT_KEY = "autoseedance_cookie_consent_v1";
-const ADSENSE_SRC =
-  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2817573116229045";
-
 function readSavedChoice(): ConsentChoice | null {
   try {
     const raw = window.localStorage.getItem(CONSENT_KEY);
@@ -25,18 +22,6 @@ function readSavedChoice(): ConsentChoice | null {
   } catch {
     return null;
   }
-}
-
-function applyChoice(choice: ConsentChoice) {
-  if (!choice.advertising) return;
-  if (document.querySelector('script[data-autoseedance-adsense="true"]')) return;
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.crossOrigin = "anonymous";
-  script.dataset.autoseedanceAdsense = "true";
-  script.src = ADSENSE_SRC;
-  document.head.appendChild(script);
 }
 
 export function CookieConsent() {
@@ -54,7 +39,6 @@ export function CookieConsent() {
     if (saved) {
       setChoice(saved);
       setAdvertisingEnabled(saved.advertising);
-      applyChoice(saved);
     } else {
       setVisible(true);
     }
@@ -76,7 +60,6 @@ export function CookieConsent() {
     setAdvertisingEnabled(advertising);
     setVisible(false);
     setSettingsOpen(false);
-    if (advertising) applyChoice(next);
     if (wasAdvertisingEnabled && !advertising) window.location.reload();
   }
 
@@ -148,7 +131,7 @@ export function CookieConsent() {
               <div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-4">
                 <div>
                   <p className="text-sm font-semibold text-foreground">Advertising</p>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">Allows Google AdSense technologies to load if advertising is enabled on the website.</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">Saves your preference for advertising technologies. Google ads remain disabled until the required consent platform is configured.</p>
                 </div>
                 <button
                   type="button"
