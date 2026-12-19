@@ -385,19 +385,10 @@ function TermsPage() {
                 details before authorizing a payment.
               </p>
               <p className="mt-3">
-                AutoSeedance currently uses PayPal to process payments. When
-                you choose to pay, you may be redirected to PayPal or its
-                payment interface. Your payment is also subject to PayPal's
-                applicable terms and privacy practices. AutoSeedance does not
-                control PayPal's systems or payment decisions.
+                AutoSeedance currently uses PayPal to process plan purchases. The checkout flow creates a PayPal order in U.S. dollars and redirects you to PayPal to review and approve the displayed payment amount. PayPal processes the payment under the terms and privacy practices that apply to your PayPal account. AutoSeedance does not control PayPal's systems, account eligibility decisions, or payment processing decisions.
               </p>
               <p className="mt-3">
-                You authorize the payment provider to process the amount you
-                approve at checkout. Any recurring or renewal charge will
-                apply only where the plan and checkout flow clearly disclose
-                the recurring arrangement and you authorize it. Keep your
-                payment account details current and review your PayPal
-                account for payment or subscription controls.
+                You authorize PayPal to process the amount you approve at checkout. The current AutoSeedance plan checkout uses a PayPal order that you approve for the displayed purchase amount; it does not itself initiate an automatic recurring PayPal charge. If we introduce automatic renewals or recurring billing in the future, we will disclose the billing frequency, amount, cancellation process, and other material terms before you authorize it. Review the payment details shown by PayPal before approving a transaction.
               </p>
               <p className="mt-3">
                 You are responsible for applicable taxes, duties, or charges
@@ -577,12 +568,7 @@ function TermsPage() {
                 15. Advertising and External Links
               </h2>
               <p className="mt-3">
-                AutoSeedance may display advertising or sponsored content
-                through third-party advertising providers. If advertisements
-                are displayed, they are separate from AutoSeedance's own
-                editorial content and tools. Advertising availability and
-                personalization may depend on your location, consent choices,
-                and applicable privacy settings.
+                AutoSeedance may display advertising or sponsored content through third-party advertising providers. As of December 20, 2026, our Google AdSense application is under review and Google AdSense advertisements are not currently being served on this website. If advertising is enabled in the future, advertisements will be distinguishable from AutoSeedance's own tools and editorial content. Advertising availability and personalization may depend on your location, consent choices, and applicable privacy settings. We do not ask users to click advertisements or interact with them to support the Service.
               </p>
               <p className="mt-3">
                 The Service may link to third-party websites, products, or
