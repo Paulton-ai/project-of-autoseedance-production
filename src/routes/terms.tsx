@@ -48,7 +48,9 @@ export const Route = createFileRoute("/terms")({
       },
       { property: "og:url", content: `${SITE_URL}/terms` },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       { name: "twitter:title", content: "Terms of Service | AutoSeedance" },
       {
         name: "twitter:description",
@@ -142,11 +144,7 @@ function TermsPage() {
                 2. Our Services
               </h2>
               <p className="mt-3">
-                AutoSeedance provides online creative tools and resources,
-                including AI image generation, AI video generation, AI reel
-                creation, and related creator features, guides, and articles.
-                Available models, generation options, output formats, limits,
-                features, and supported regions may vary.
+                AutoSeedance provides online creative tools and resources, including AI image generation, AI video generation, AI reel creation, and related creator features, guides, and articles. Explore the available features on our <a href="/tools/image" className="text-primary hover:underline">AI Image Generator</a>, <a href="/tools/video" className="text-primary hover:underline">AI Video Generator</a>, and <a href="/tools/reel-studio" className="text-primary hover:underline">Reel Studio</a> pages. Models, generation options, output formats, credit costs, limits, and availability may vary by tool and may change over time.
               </p>
               <p className="mt-3">
                 We may introduce, update, restrict, replace, or discontinue
@@ -245,14 +243,7 @@ function TermsPage() {
                 5. AI-Generated Content and Output Rights
               </h2>
               <p className="mt-3">
-                You may use outputs generated through the Service ("Outputs")
-                subject to these Terms, applicable law, the plan or feature
-                terms displayed to you, and any applicable third-party model
-                or provider restrictions. Where a paid plan expressly lists a
-                Commercial Use License, that permission applies to eligible
-                Outputs under the terms presented with that plan. Do not
-                assume that every model, free feature, or Output carries the
-                same commercial rights.
+                You may use content generated through the Service ("Outputs") subject to these Terms, applicable law, the feature and plan details shown to you, and any restrictions that apply to the AI model used. Our paid plans currently list a Commercial Use License as a plan feature. If you purchase an eligible paid plan, the commercial-use permission applies to Outputs covered by that plan, subject to these Terms and any applicable model-provider restrictions. Do not assume that free access, every model, or every Output carries identical commercial rights. Check the plan and tool information that applies to your generation.
               </p>
               <p className="mt-3">
                 AI systems may generate results that are inaccurate,
@@ -360,19 +351,10 @@ function TermsPage() {
                 7. Credits, Plans, and Pricing
               </h2>
               <p className="mt-3">
-                Some tools and generation requests use credits or require a
-                paid plan. The credit cost of a generation, plan benefits,
-                usage limits, and prices are shown on the relevant tool,
-                pricing, or checkout screen. Costs may differ by model,
-                resolution, duration, settings, and processing requirements.
+                Some tools and generation requests use credits or require a paid plan. The credit cost of a generation, plan benefits, usage limits, and prices are shown on the relevant tool, <a href="/pricing" className="text-primary hover:underline">Pricing page</a>, or checkout screen. Costs may differ by model, resolution, duration, settings, and processing requirements.
               </p>
               <p className="mt-3">
-                Free, promotional, and paid credits may have different
-                conditions. Free credits and paid-plan credits may be subject
-                to the expiry, reset, renewal, and usage rules displayed on
-                the Pricing page or in your account. Paid-plan credits may
-                reset according to the plan cycle. Check your account and the
-                applicable plan details before purchasing.
+                Free, promotional, and paid credits may have different conditions. The Pricing page currently states that new users receive 30 free credits with no expiration, while paid-plan credit allocations reset monthly. The number of credits included in a paid plan, its price, and other plan details are shown on the Pricing page and at checkout. Check those details before purchasing because unused paid-plan credits may not carry over into a later monthly allocation unless the plan expressly says otherwise.
               </p>
               <p className="mt-3">
                 Credits are usage units for the Service, not money, a bank
@@ -465,12 +447,7 @@ function TermsPage() {
                 10. Third-Party Services
               </h2>
               <p className="mt-3">
-                Some features depend on independent providers. AI generation
-                requests are currently processed using fal.ai services and
-                may involve the models or infrastructure made available
-                through that provider. Account authentication and related
-                account functions are supported by Supabase. Payments are
-                processed through PayPal.
+                Some features depend on independent providers. AI generation requests are currently processed using fal.ai services and may involve the models or infrastructure made available through that provider. Account authentication and related account functions are supported by Supabase. Payments are processed through PayPal. These providers operate their own services under their respective terms and privacy notices. For more information, review the <a href="https://fal.ai/legal/terms-of-service" target="_blank" rel="noreferrer" className="text-primary hover:underline">fal.ai Terms of Service</a> and <a href="https://supabase.com/terms" target="_blank" rel="noreferrer" className="text-primary hover:underline">Supabase Terms of Service</a>.
               </p>
               <p className="mt-3">
                 Third-party providers operate under their own terms, privacy
