@@ -157,6 +157,22 @@ export function Navbar() {
           </div>
         </div>
       </div>
+      <nav
+        aria-label="Legal and company links"
+        className="mt-2 w-full border-y border-[#ea580c] bg-[#f97316] text-white shadow-sm"
+      >
+        <div className="mx-auto flex min-h-9 max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2 text-xs font-medium sm:text-sm">
+          <Link to="/privacy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Privacy Policy</Link>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
+          <Link to="/terms" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Terms &amp; Conditions</Link>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
+          <Link to="/refund-policy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Refund Policy</Link>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
+          <Link to="/contact" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">Contact</Link>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-white/40 sm:block" />
+          <Link to="/about" className="transition-colors hover:text-orange-100 hover:underline underline-offset-4">About Us</Link>
+        </div>
+      </nav>
     </header>
   );
 }
