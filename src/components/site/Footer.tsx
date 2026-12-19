@@ -1,4 +1,4 @@
-import { Sparkles, Facebook, Instagram, Linkedin, Music2, Youtube } from "lucide-react";
+import { Sparkles, Facebook, Linkedin, Music2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 export function Footer() {
@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2 font-display font-bold text-lg"><span className="size-8 rounded-lg btn-gradient grid place-items-center"><Sparkles className="size-4 text-white" /></span><span className="gradient-text">Auto Seedance</span></div>
           <p className="mt-3 text-sm text-muted-foreground max-w-xs">Professional AI image, video, and reel generation platform powered by advanced models.</p>
-          <div className="mt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Follow AutoSeedance</h4><div className="flex items-center gap-3 text-muted-foreground" aria-label="AutoSeedance social media profiles"><span title="Facebook"><Facebook className="size-5" /></span><span title="Instagram"><Instagram className="size-5" /></span><span title="TikTok"><Music2 className="size-5" /></span><span title="LinkedIn"><Linkedin className="size-5" /></span><span title="YouTube"><Youtube className="size-5" /></span></div></div>
+          <div className="mt-5"><h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Follow AutoSeedance</h4><div className="flex items-center gap-3 text-muted-foreground" aria-label="AutoSeedance social media profiles"><a href="https://www.facebook.com/autoseedance" target="_blank" rel="noopener noreferrer" aria-label="AutoSeedance on Facebook" title="Facebook" className="transition-colors hover:text-primary"><Facebook className="size-5" /></a><a href="https://www.tiktok.com/@autoseedance" target="_blank" rel="noopener noreferrer" aria-label="AutoSeedance on TikTok" title="TikTok" className="transition-colors hover:text-primary"><Music2 className="size-5" /></a><a href="https://www.linkedin.com/company/auto-seedance/posts/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="AutoSeedance on LinkedIn" title="LinkedIn" className="transition-colors hover:text-primary"><Linkedin className="size-5" /></a></div></div>
         </div>
         <div className="text-sm">
           <h4 className="font-semibold mb-3">Product</h4>
