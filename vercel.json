@@ -6,8 +6,28 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "autoseedance.site" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "autoseedance.site"
+        }
+      ],
       "destination": "https://www.autoseedance.site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ai-image-generator",
+      "destination": "/tools/image",
+      "permanent": true
+    },
+    {
+      "source": "/ai-video-generator",
+      "destination": "/tools/video",
+      "permanent": true
+    },
+    {
+      "source": "/ai-reel-generator",
+      "destination": "/tools/reel-studio",
       "permanent": true
     },
     {
@@ -37,57 +57,135 @@
     }
   ],
   "rewrites": [
-    { "source": "/login", "destination": "/login/index.html" },
-    { "source": "/signup", "destination": "/signup/index.html" },
-    { "source": "/forgot-password", "destination": "/forgot-password/index.html" },
-    { "source": "/reset-password", "destination": "/reset-password/index.html" },
-    { "source": "/auth", "destination": "/auth/index.html" },
-    { "source": "/auth/callback", "destination": "/auth/callback/index.html" },
-    { "source": "/auth/:path*", "destination": "/auth/index.html" },
-    { "source": "/dashboard", "destination": "/dashboard/index.html" },
-    { "source": "/dashboard/credits", "destination": "/dashboard/credits/index.html" },
-    { "source": "/dashboard/history", "destination": "/dashboard/history/index.html" },
-    { "source": "/dashboard/billing", "destination": "/dashboard/billing/index.html" },
-    { "source": "/dashboard/profile", "destination": "/dashboard/profile/index.html" },
-    { "source": "/dashboard/admin", "destination": "/dashboard/admin/index.html" },
-    { "source": "/dashboard/:path*", "destination": "/dashboard/index.html" },
-    { "source": "/payment/success", "destination": "/payment/success/index.html" },
-    { "source": "/payment/cancel", "destination": "/payment/cancel/index.html" },
-    { "source": "/blog/search", "destination": "/blog/search/index.html" }
+    {
+      "source": "/login",
+      "destination": "/login/index.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/signup/index.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/forgot-password/index.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/reset-password/index.html"
+    },
+    {
+      "source": "/auth",
+      "destination": "/auth/index.html"
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/auth/callback/index.html"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/auth/index.html"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard/index.html"
+    },
+    {
+      "source": "/dashboard/credits",
+      "destination": "/dashboard/credits/index.html"
+    },
+    {
+      "source": "/dashboard/history",
+      "destination": "/dashboard/history/index.html"
+    },
+    {
+      "source": "/dashboard/billing",
+      "destination": "/dashboard/billing/index.html"
+    },
+    {
+      "source": "/dashboard/profile",
+      "destination": "/dashboard/profile/index.html"
+    },
+    {
+      "source": "/dashboard/admin",
+      "destination": "/dashboard/admin/index.html"
+    },
+    {
+      "source": "/dashboard/:path*",
+      "destination": "/dashboard/index.html"
+    },
+    {
+      "source": "/payment/success",
+      "destination": "/payment/success/index.html"
+    },
+    {
+      "source": "/payment/cancel",
+      "destination": "/payment/cancel/index.html"
+    },
+    {
+      "source": "/blog/search",
+      "destination": "/blog/search/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/llms-full.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     }
   ]
