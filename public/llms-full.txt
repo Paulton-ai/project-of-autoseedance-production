@@ -25,6 +25,11 @@ Summary: Turn an idea into a short-form video with scenes, voiceover, captions, 
 
 
 
+## AI Cost Calculator
+
+URL: https://www.autoseedance.site/tools/ai-cost-calculator
+Summary: Free interactive calculator for estimating monthly AI image, video and Reel Studio credit usage based on Auto Seedance plan allowances and published base credit rates.
+
 ## How We Test AI Video Tools
 
 URL: https://www.autoseedance.site/how-we-test-ai-video-tools
