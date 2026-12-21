@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { Film, Sparkles, Upload, X, Coins, Wand2, ArrowLeft, Loader2, Pencil, Check, Download, Link as LinkIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ReelStudioSeoContent } from "@/components/tools/ReelStudioSeoContent";
+import { RelatedToolCards } from "@/components/tools/RelatedToolCards";
 
 export const Route = createFileRoute("/tools/reel-studio")({
   component: ReelStudioPage,
@@ -839,6 +840,7 @@ function ReelStudioPage() {
           )}
           {view === "input" && <ReelStudioSeoContent />}
         </div>
+        <RelatedToolCards current="reel" />
 
       </main>
     </div>
