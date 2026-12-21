@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { fetchAllPosts } from "@/lib/sanity";
+import type { PostListItem } from "@/lib/sanity";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ToolNavbar } from "@/components/tools/ToolNavbar";
 import { AuthGateDialog } from "@/components/tools/AuthGateDialog";
