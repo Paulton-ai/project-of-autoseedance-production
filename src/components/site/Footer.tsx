@@ -17,6 +17,7 @@ export function Footer() {
             <li><Link to="/tools/video" className="hover:text-foreground">AI Video Generator</Link></li>
             <li><Link to="/tools/reel-studio" className="hover:text-foreground">AI Reel Generator</Link></li>
             <li><Link to="/pricing" className="hover:text-foreground">Pricing</Link></li>
+            <li><Link to="/tools/ai-cost-calculator" className="hover:text-foreground">AI Cost Calculator</Link></li>
           </ul>
         </div>
         <div className="text-sm">
