@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Image as ImageIcon, Video, Film, LayoutDashboard, LogOut, ChevronDown, Coins, Calculator } from "lucide-react";
+import { Sparkles, Image as ImageIcon, Video, Film, LayoutDashboard, LogOut, ChevronDown, Coins } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import type { Tables } from "@/integrations/supabase/types";
