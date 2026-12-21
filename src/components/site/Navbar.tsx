@@ -143,10 +143,10 @@ export function Navbar() {
                   <Link to="/tools/image" className="flex items-center gap-2 px-4 py-3 hover:bg-muted transition"><ImageIcon className="size-4 text-muted-foreground" /> Image Generation</Link>
                   <Link to="/tools/video" className="flex items-center gap-2 px-4 py-3 hover:bg-muted transition"><Video className="size-4 text-muted-foreground" /> Video Generation</Link>
                   <Link to="/tools/reel-studio" className="flex items-center gap-2 px-4 py-3 hover:bg-muted transition"><Film className="size-4 text-muted-foreground" /> Reel Generator</Link>
-                  <Link to="/tools/ai-cost-calculator" className="flex items-center gap-2 px-4 py-3 hover:bg-muted transition"><Calculator className="size-4 text-muted-foreground" /> AI Cost Calculator</Link>
                 </div>
               </div>
             </div>
+            <Link to="/tools/ai-cost-calculator" className="hover:text-foreground transition">AI Cost Calculator</Link>
             <Link to="/blog" className="hover:text-foreground transition">Blog</Link>
             <Link to="/about" className="hover:text-foreground transition">About Us</Link>
           </nav>
