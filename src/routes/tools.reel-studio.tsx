@@ -840,7 +840,7 @@ function ReelStudioPage() {
           )}
           {view === "input" && <ReelStudioSeoContent />}
         </div>
-        <RelatedToolCards current="reel" />
+        <RelatedToolCards />
 
       </main>
     </div>
