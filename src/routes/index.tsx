@@ -177,7 +177,7 @@ function SocialMediaStrip() {
 
 
 function QuickCreditEstimate() {
-  const [plan, setPlan] = useState("Standard");
+  const [plan, setPlan] = useState<"Basic" | "Standard" | "Pro">("Standard");
   const [images, setImages] = useState(10);
   const [videos, setVideos] = useState(2);
   const [reels, setReels] = useState(1);
