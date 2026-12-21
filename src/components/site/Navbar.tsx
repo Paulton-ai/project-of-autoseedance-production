@@ -176,7 +176,7 @@ export function Navbar() {
         <div className="flex justify-end">
           <nav aria-label="Legal links" className="inline-flex min-h-7 flex-wrap items-center justify-end gap-x-3 gap-y-0.5 rounded-b-lg border-t border-[#ea580c] btn-gradient px-3 py-1 text-[10px] font-medium leading-none text-white sm:gap-x-4 sm:text-[11px]">
             <Link to="/privacy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Privacy Policy</Link>
-            <Link to="/terms" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Terms of Use</Link>
+            <Link to="/terms" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Terms of Service</Link>
             <Link to="/refund-policy" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Refund Policy</Link>
             <Link to="/contact" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">Contact Us</Link>
             <a href="/#faq" className="transition-colors hover:text-orange-100 hover:underline underline-offset-2">FAQS</a>
