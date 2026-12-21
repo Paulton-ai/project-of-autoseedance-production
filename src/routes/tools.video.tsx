@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ToolNavbar } from "@/components/tools/ToolNavbar";
 import { VideoGeneratorSeoContent } from "@/components/tools/VideoGeneratorSeoContent";
+import { RelatedToolCards } from "@/components/tools/RelatedToolCards";
 import { AuthGateDialog } from "@/components/tools/AuthGateDialog";
 import { InsufficientCreditsDialog } from "@/components/tools/InsufficientCreditsDialog";
 import { Card } from "@/components/ui/card";
@@ -600,6 +601,7 @@ function VideoToolPage() {
             </div>
           )}
       <VideoGeneratorSeoContent />
+        <RelatedToolCards current="video" />
         </div>
       </div>
     </div>
