@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 const stripMotionProps = ({ initial, animate, transition, whileInView, viewport, whileHover, ...props }: any) => props;
 const motion = {
@@ -174,13 +175,52 @@ function SocialMediaStrip() {
   );
 }
 
+
+function QuickCreditEstimate() {
+  const [plan, setPlan] = useState("Standard");
+  const [images, setImages] = useState(10);
+  const [videos, setVideos] = useState(2);
+  const [reels, setReels] = useState(1);
+  const planData = {
+    Basic: { price: 10, credits: 450 },
+    Standard: { price: 24.9, credits: 1600 },
+    Pro: { price: 49.9, credits: 4000 },
+  }[plan];
+  const total = images * 5 + videos * 30 + reels * 40;
+  const remaining = planData.credits - total;
+  const fits = remaining >= 0;
+  const fields = [
+    { label: "Images", value: images, set: setImages, max: 100, rate: 5 },
+    { label: "Videos", value: videos, set: setVideos, max: 50, rate: 30 },
+    { label: "Reels", value: reels, set: setReels, max: 40, rate: 40 },
+  ];
+  return <Card className="mb-12 overflow-hidden border-border bg-white/90 p-5 shadow-sm backdrop-blur md:p-7">
+    <div className="flex flex-wrap items-start justify-between gap-4">
+      <div><Badge variant="outline" className="bg-white/80"><Calculator className="mr-1.5 size-3.5 text-primary" />Quick credit estimate</Badge><h2 className="mt-3 font-display text-2xl font-bold md:text-3xl">Estimate your monthly AI usage</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Choose a plan and set rough quantities to see how many credits your content may use.</p></div>
+      <Link to="/tools/ai-cost-calculator" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Open detailed calculator <ArrowRight className="size-4" /></Link>
+    </div>
+    <div className="mt-6 grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
+      <div><label className="text-sm font-semibold" htmlFor="quick-estimate-plan">Select your plan</label><select id="quick-estimate-plan" value={plan} onChange={(e) => setPlan(e.target.value)} className="mt-2 w-full rounded-xl border border-border bg-background px-3 py-3 text-sm"><option>Basic</option><option>Standard</option><option>Pro</option></select><div className="mt-3 rounded-xl bg-muted/50 p-4"><p className="text-xs text-muted-foreground">Monthly plan allowance</p><p className="mt-1 font-display text-2xl font-bold">{planData.credits.toLocaleString()} credits</p><p className="text-xs text-muted-foreground">{"$" + planData.price.toFixed(2)} / month</p></div></div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {fields.map((field) => <div key={field.label} className="rounded-xl border border-border bg-white p-4"><div className="flex items-center justify-between gap-2"><label className="text-sm font-semibold">{field.label}</label><input aria-label={field.label + " quantity"} type="number" min={0} max={field.max} value={field.value} onChange={(e) => field.set(Math.min(field.max, Math.max(0, Number(e.target.value))))} className="w-16 rounded-lg border border-border bg-background px-2 py-1.5 text-right text-sm font-semibold" /></div><input aria-label={field.label + " slider"} type="range" min={0} max={field.max} value={field.value} onChange={(e) => field.set(Number(e.target.value))} className="mt-4 w-full accent-primary" /><p className="mt-2 text-xs text-muted-foreground">{field.rate} credits each</p></div>)}
+      </div>
+    </div>
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-gradient-to-r from-primary/5 to-secondary/10 p-4 md:p-5">
+      <div className="flex flex-wrap gap-x-8 gap-y-3"><div><p className="text-xs text-muted-foreground">Estimated credits</p><p className="font-display text-2xl font-bold tabular-nums">{total.toLocaleString()}</p></div><div><p className="text-xs text-muted-foreground">{fits ? "Credits remaining" : "Credits over plan"}</p><p className="font-display text-2xl font-bold tabular-nums">{Math.abs(remaining).toLocaleString()}</p></div><div className="self-center"><Badge variant="outline" className={fits ? "border-emerald-500/40 text-emerald-700" : "border-destructive/40 text-destructive"}>{fits ? "Fits your plan" : "Over plan allowance"}</Badge></div></div>
+      <Link to="/tools/ai-cost-calculator"><Button className="btn-gradient border-0 text-white">Calculate in detail <ArrowRight className="ml-1.5 size-4" /></Button></Link>
+    </div>
+    <p className="mt-3 text-xs leading-5 text-muted-foreground">Estimates use the published base rates: 5 credits per image, 30 per video and 40 per Reel Studio project. Actual charges shown in each tool take priority.</p>
+  </Card>;
+}
+
+
 function PricingPreview() {
   const plans = [
     { name: 'Basic', label: 'For regular creators', text: 'A practical starting plan for creators making content every week.', points: ['AI image generation', 'AI video generation', 'Multiple AI models'], featured: false },
     { name: 'Standard', label: 'For growing output', text: 'More room for frequent creation with priority generation and support.', points: ['AI image generation', 'AI video generation', 'Multiple AI models', 'Priority generation'], featured: false },
     { name: 'Pro', label: 'For active creators', text: 'The plan built for creators producing content frequently, including Reel Studio access.', points: ['AI image generation', 'AI video generation', 'Multiple AI models', 'Fastest generation speed', 'Reel Studio access'], featured: true },
   ];
-  return <section id="pricing" className="border-y border-border bg-gradient-to-r from-[#f3eef8] via-[#faf5f1] to-[#f5edf6] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><SectionIntro eyebrow="Plans for different creation needs" title="Choose the plan that fits your content volume" description="Explore the available creator plans below. Pricing, credit allowances and full plan details are available on the dedicated pricing page."/><div className="mt-12 grid gap-5 md:grid-cols-3">{plans.map((plan, i)=><motion.div key={plan.name} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-60px'}} transition={{delay:i*.07}} whileHover={{y:-5}}><Card className={`relative h-full border-border bg-white/80 p-7 shadow-sm backdrop-blur ${plan.featured ? 'ring-2 ring-primary/55 shadow-xl shadow-primary/20 before:absolute before:-inset-px before:-z-10 before:rounded-2xl before:bg-primary/15 before:blur-xl' : ''}`}>{plan.featured && <Badge className="absolute -top-3 left-6 border-0 bg-primary text-primary-foreground shadow-lg shadow-primary/30">Most popular</Badge>}<div className="flex items-start justify-between gap-3"><div><div className="text-xs font-bold uppercase tracking-[.16em] text-primary">{plan.label}</div><h3 className="mt-2 font-display text-2xl font-bold">{plan.name}</h3></div><div className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Sparkles className="size-5"/></div></div><p className="mt-4 text-sm leading-6 text-muted-foreground">{plan.text}</p><div className="mt-5 space-y-3">{plan.points.map(point=><div key={point} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary"/>{point}</div>)}</div><Link to="/pricing" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">View full pricing <ArrowRight className="size-4"/></Link></Card></motion.div>)}</div></div></section>;
+  return <section id="pricing" className="border-y border-border bg-gradient-to-r from-[#f3eef8] via-[#faf5f1] to-[#f5edf6] py-24 md:py-28"><div className="mx-auto max-w-6xl px-4"><QuickCreditEstimate /><SectionIntro eyebrow="Plans for different creation needs" title="Choose the plan that fits your content volume" description="Explore the available creator plans below. Pricing, credit allowances and full plan details are available on the dedicated pricing page."/><div className="mt-12 grid gap-5 md:grid-cols-3">{plans.map((plan, i)=><motion.div key={plan.name} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-60px'}} transition={{delay:i*.07}} whileHover={{y:-5}}><Card className={`relative h-full border-border bg-white/80 p-7 shadow-sm backdrop-blur ${plan.featured ? 'ring-2 ring-primary/55 shadow-xl shadow-primary/20 before:absolute before:-inset-px before:-z-10 before:rounded-2xl before:bg-primary/15 before:blur-xl' : ''}`}>{plan.featured && <Badge className="absolute -top-3 left-6 border-0 bg-primary text-primary-foreground shadow-lg shadow-primary/30">Most popular</Badge>}<div className="flex items-start justify-between gap-3"><div><div className="text-xs font-bold uppercase tracking-[.16em] text-primary">{plan.label}</div><h3 className="mt-2 font-display text-2xl font-bold">{plan.name}</h3></div><div className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Sparkles className="size-5"/></div></div><p className="mt-4 text-sm leading-6 text-muted-foreground">{plan.text}</p><div className="mt-5 space-y-3">{plan.points.map(point=><div key={point} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary"/>{point}</div>)}</div><Link to="/pricing" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all">View full pricing <ArrowRight className="size-4"/></Link></Card></motion.div>)}</div></div></section>;
 }
 
 function Comparison() {
