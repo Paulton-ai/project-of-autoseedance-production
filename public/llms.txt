@@ -8,6 +8,7 @@
 - [AI Image Generator](https://www.autoseedance.site/tools/image) — Generate AI images from text prompts and reference images.
 - [AI Video Generator](https://www.autoseedance.site/tools/video) — Generate AI video clips from text prompts with supported models and output settings.
 - [AI Reel Studio](https://www.autoseedance.site/tools/reel-studio) — Turn an idea into a short-form video with scenes, voiceover, captions, and export.
+- [AI Cost Calculator](https://www.autoseedance.site/tools/ai-cost-calculator) — Estimate monthly credits for AI images, videos and Reel Studio projects.
 
 ## Public site pages
 
