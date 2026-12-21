@@ -21,9 +21,9 @@ type PublicPlan = {
 };
 
 const FALLBACK_PLANS: PublicPlan[] = [
-  { id: "standard", name: "Standard", display_name: "Standard", price_monthly: 24.9, price_yearly: 249, monthly_credits: 1600, features: ["1,600 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Priority generation", "No watermark", "Private generation", "Priority customer support", "Commercial Use License"], sort_order: 1 },
-  { id: "pro", name: "Pro", display_name: "Pro", price_monthly: 49.9, price_yearly: 499, monthly_credits: 4000, features: ["4,000 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Fastest generation speed", "No watermark", "Private generation", "Expert team support", "Commercial Use License"], sort_order: 2 },
-  { id: "basic", name: "Basic", display_name: "Basic", price_monthly: 7.95, price_yearly: 79.5, monthly_credits: 500, features: ["500 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Standard generation speed", "No watermark", "Private generation", "Customer support", "Commercial Use License"], sort_order: 3 },
+  { id: "standard", name: "Standard", display_name: "Standard", price_monthly: 24.9, price_yearly: 298.8, monthly_credits: 1600, features: ["1,600 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Priority generation", "No watermark", "Private generation", "Priority customer support", "Commercial Use License"], sort_order: 1 },
+  { id: "pro", name: "Pro", display_name: "Pro", price_monthly: 49.9, price_yearly: 598.8, monthly_credits: 4000, features: ["4,000 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Fastest generation speed", "No watermark", "Private generation", "Expert team support", "Commercial Use License"], sort_order: 2 },
+  { id: "basic", name: "Basic", display_name: "Basic", price_monthly: 10, price_yearly: 80, monthly_credits: 450, features: ["500 credits/month", "AI image generation", "AI video generation", "Multiple AI models", "Standard generation speed", "No watermark", "Private generation", "Customer support", "Commercial Use License"], sort_order: 3 },
 ];
 
 async function fetchPublicPlans(): Promise<PublicPlan[]> {
