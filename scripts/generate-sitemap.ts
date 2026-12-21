@@ -11,6 +11,7 @@ const STATIC_PAGES = [
   { path: "/tools/image", title: "AI Image Generator", description: "Generate AI images from text prompts and reference images." },
   { path: "/tools/video", title: "AI Video Generator", description: "Generate AI video clips from text prompts with supported models and output settings." },
   { path: "/tools/reel-studio", title: "AI Reel Studio", description: "Turn an idea into a short-form video with scenes, voiceover, captions, and export." },
+  { path: "/tools/ai-cost-calculator", title: "AI Cost Calculator", description: "Estimate monthly AI image, video and Reel Studio credit usage with a free interactive calculator." },
   { path: "/how-we-test-ai-video-tools", title: "How We Test AI Video Tools", description: "The evaluation framework used for transparent AI video testing and comparisons." },
   { path: "/pricing", title: "Pricing", description: "Credit-based pricing for Auto Seedance generation tools." },
   { path: "/blog", title: "Auto Seedance Blog", description: "AI image and video tutorials, prompt guides, tool explainers, and case studies." },
