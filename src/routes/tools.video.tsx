@@ -601,7 +601,7 @@ function VideoToolPage() {
             </div>
           )}
       <VideoGeneratorSeoContent />
-        <RelatedToolCards current="video" />
+        <RelatedToolCards />
         </div>
       </div>
     </div>
