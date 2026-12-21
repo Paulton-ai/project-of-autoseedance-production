@@ -1,39 +1,31 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clapperboard, Video } from "lucide-react";
+import { ArrowRight, Calculator, Image as ImageIcon, BookOpen, ShieldCheck } from "lucide-react";
 
 const cards = [
-  {
-    title: "AI Video Generator",
-    description: "Create video content from text prompts with the Auto Seedance video tool.",
-    href: "/tools/video",
-    label: "Explore video generator",
-    icon: Video,
-  },
-  {
-    title: "AI Reel Studio",
-    description: "Explore the reel creation workflow for short-form video projects.",
-    href: "/tools/reel-studio",
-    label: "Explore Reel Studio",
-    icon: Clapperboard,
-  },
+  { title: "AI Image Generator", description: "Create original images, artwork and visual assets from prompts or reference images.", href: "/tools/image", icon: ImageIcon },
+  { title: "AI Cost Calculator", description: "Estimate monthly image, video and Reel Studio credits before choosing a plan.", href: "/tools/ai-cost-calculator", icon: Calculator },
+  { title: "How We Test AI Video Tools", description: "Read about our testing approach, evaluation criteria and review process.", href: "/how-we-test-ai-video-tools", icon: ShieldCheck },
+  { title: "Creator Guides & Blogs", description: "Explore practical tutorials, prompt ideas and updates for AI creators.", href: "/blog", icon: BookOpen },
 ];
 
 export function RelatedToolCards() {
   return (
-    <section aria-label="Explore other Auto Seedance tools" className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
-      {cards.map((card) => {
-        const Icon = card.icon;
-        return (
-          <article key={card.href} className="flex min-h-[210px] flex-col items-start rounded-2xl border border-border bg-white/90 p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md md:p-7">
-            <Icon className="size-6 text-primary" aria-hidden="true" />
-            <h2 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{card.title}</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">{card.description}</p>
-            <Link to={card.href} className="mt-auto inline-flex items-center gap-3 rounded-xl border border-border bg-[#fbf8f1] px-4 py-2.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:border-primary/40 hover:bg-primary/5">
-              {card.label}<ArrowRight className="size-4" />
+    <section aria-labelledby="related-tools-title" className="mx-auto mt-16 max-w-6xl px-4">
+      <div className="rounded-3xl border border-border bg-card p-7 md:p-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Explore related resources</p>
+        <h2 id="related-tools-title" className="mt-2 font-display text-2xl font-bold md:text-3xl">More tools and guides for your workflow</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">Find supporting tools, understand credit usage and explore practical resources to plan your next project.</p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map(({ title, description, href, icon: Icon }) => (
+            <Link key={href} to={href} className="group flex min-h-[156px] flex-col rounded-2xl border border-border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-primary/[0.03]">
+              <Icon className="size-5 text-primary" aria-hidden="true" />
+              <span className="mt-3 text-sm font-semibold">{title}</span>
+              <span className="mt-1 flex-1 text-xs leading-5 text-muted-foreground">{description}</span>
+              <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-primary">Explore <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" /></span>
             </Link>
-          </article>
-        );
-      })}
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
