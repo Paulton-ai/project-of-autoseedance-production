@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchAllPosts } from "@/lib/sanity";
+import type { PostListItem } from "@/lib/sanity";
 import { ToolNavbar } from "@/components/tools/ToolNavbar";
 import { VideoGeneratorSeoContent } from "@/components/tools/VideoGeneratorSeoContent";
-import { RelatedToolCards } from "@/components/tools/RelatedToolCards";
 import { AuthGateDialog } from "@/components/tools/AuthGateDialog";
 import { InsufficientCreditsDialog } from "@/components/tools/InsufficientCreditsDialog";
 import { Card } from "@/components/ui/card";
@@ -22,6 +23,10 @@ import { Video, Loader as Loader2, Download, Heart, Trash2, Sparkles, X, Image a
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/tools/video")({
+  loader: async (): Promise<{ latestPosts: PostListItem[] }> => {
+    try { return { latestPosts: (await fetchAllPosts()).slice(0, 3) }; }
+    catch { return { latestPosts: [] }; }
+  },
   component: VideoToolPage,
   head: () => ({
     meta: [
@@ -165,6 +170,7 @@ function QueueItemCard({
 }
 
 function VideoToolPage() {
+  const { latestPosts } = Route.useLoaderData();
   const navigate = useNavigate();
   const [userId, setUserId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -600,8 +606,7 @@ function VideoToolPage() {
               ))}
             </div>
           )}
-      <VideoGeneratorSeoContent />
-        <RelatedToolCards />
+      <VideoGeneratorSeoContent latestPosts={latestPosts} />
         </div>
       </div>
     </div>
