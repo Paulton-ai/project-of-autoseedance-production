@@ -18,10 +18,10 @@ const cards = [
   },
 ];
 
-export function RelatedToolCards({ current }: { current: "video" | "reel" }) {
+export function RelatedToolCards() {
   return (
     <section aria-label="Explore other Auto Seedance tools" className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
-      {cards.filter((card) => current === "video" ? card.href !== "/tools/video" : card.href !== "/tools/reel-studio").map((card) => {
+      {cards.map((card) => {
         const Icon = card.icon;
         return (
           <article key={card.href} className="flex min-h-[210px] flex-col items-start rounded-2xl border border-border bg-white/90 p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md md:p-7">
